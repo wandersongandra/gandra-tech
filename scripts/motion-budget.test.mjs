@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { shouldLoadDecorativeEffects } from '../lib/motion-budget.ts'
+import { decorativeEffectsStart } from '../lib/motion-budget.ts'
 
 const desktop = { reduced: false, fine: true, saveData: false }
-assert.equal(shouldLoadDecorativeEffects(desktop), true)
-assert.equal(shouldLoadDecorativeEffects({ ...desktop, reduced: true }), false)
-assert.equal(shouldLoadDecorativeEffects({ ...desktop, fine: false }), false)
-assert.equal(shouldLoadDecorativeEffects({ ...desktop, saveData: true }), false)
-console.log('Movimento decorativo respeita ponteiro, redução de movimento e economia de dados.')
+assert.equal(decorativeEffectsStart(desktop), 'idle')
+assert.equal(decorativeEffectsStart({ ...desktop, reduced: true }), 'off')
+assert.equal(decorativeEffectsStart({ ...desktop, fine: false }), 'interaction')
+assert.equal(decorativeEffectsStart({ ...desktop, saveData: true }), 'interaction')
+console.log('Movimento decorativo respeita preferências e aguarda interação em toque ou economia de dados.')

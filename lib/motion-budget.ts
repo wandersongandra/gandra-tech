@@ -1,8 +1,10 @@
-/** A camada decorativa é opcional e preserva a preferência do visitante. */
-export function shouldLoadDecorativeEffects(options: {
+/** Decide quando iniciar a camada decorativa sem bloquear conteúdo ou navegação. */
+export function decorativeEffectsStart(options: {
   reduced: boolean
   fine: boolean
   saveData: boolean
-}): boolean {
-  return !options.reduced && options.fine && !options.saveData
+}): 'off' | 'interaction' | 'idle' {
+  if (options.reduced) return 'off'
+  if (!options.fine || options.saveData) return 'interaction'
+  return 'idle'
 }

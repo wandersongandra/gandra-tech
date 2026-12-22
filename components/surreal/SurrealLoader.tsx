@@ -1,7 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { shouldLoadDecorativeEffects } from '@/lib/motion-budget'
+import { decorativeEffectsStart } from '@/lib/motion-budget'
 
 /**
  * Liga a camada surreal (components/surreal/engine.ts) só depois do `load`
@@ -22,7 +22,8 @@ export default function SurrealLoader() {
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     // O conteúdo e a navegação continuam disponíveis sem a camada decorativa.
-    if (!shouldLoadDecorativeEffects({ reduced, fine, saveData: connection?.saveData === true })) return
+    const loading = decorativeEffectsStart({ reduced, fine, saveData: connection?.saveData === true })
+    if (loading === 'off') return
 
     const start = () => {
       removeTriggers()
@@ -55,7 +56,7 @@ export default function SurrealLoader() {
         // Só após interação com o hero; não inicia por temporizador.
         let offFluid: (() => void) | undefined
         let cancelFluidSchedule = () => {}
-        if (pathname === '/' || pathname === '') {
+        if (fine && (pathname === '/' || pathname === '')) {
           const hero = document.querySelector('.m-hero')
           const onHero = () => bootFluid()
           cancelFluidSchedule = () => {
@@ -118,9 +119,11 @@ export default function SurrealLoader() {
     }
     triggers.forEach((t) => window.addEventListener(t, start, { once: true, passive: true }))
     // no 404 os dígitos caem já na chegada: a tinta precisa estar pronta
-    if (document.querySelector('.nf-play')) start()
-    else if (document.readyState === 'complete') schedule()
-    else window.addEventListener('load', schedule, { once: true })
+    if (loading === 'idle') {
+      if (document.querySelector('.nf-play')) start()
+      else if (document.readyState === 'complete') schedule()
+      else window.addEventListener('load', schedule, { once: true })
+    }
 
     return () => {
       cancelled = true
