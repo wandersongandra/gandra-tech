@@ -3,8 +3,8 @@ export function decorativeEffectsStart(options: {
   reduced: boolean
   fine: boolean
   saveData: boolean
-}): 'off' | 'interaction' | 'idle' {
-  if (options.reduced) return 'off'
+}): 'static' | 'interaction' | 'idle' {
+  if (options.reduced) return 'static'
   if (!options.fine || options.saveData) return 'interaction'
   return 'idle'
 }

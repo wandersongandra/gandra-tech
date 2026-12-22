@@ -23,7 +23,6 @@ export default function SurrealLoader() {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     // O conteúdo e a navegação continuam disponíveis sem a camada decorativa.
     const loading = decorativeEffectsStart({ reduced, fine, saveData: connection?.saveData === true })
-    if (loading === 'off') return
 
     const start = () => {
       removeTriggers()
@@ -119,7 +118,7 @@ export default function SurrealLoader() {
     }
     triggers.forEach((t) => window.addEventListener(t, start, { once: true, passive: true }))
     // no 404 os dígitos caem já na chegada: a tinta precisa estar pronta
-    if (loading === 'idle') {
+    if (loading === 'idle' || loading === 'static') {
       if (document.querySelector('.nf-play')) start()
       else if (document.readyState === 'complete') schedule()
       else window.addEventListener('load', schedule, { once: true })
