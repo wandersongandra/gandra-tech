@@ -34,6 +34,13 @@ export default function ServiceDetail({ service }: { service: Service }) {
           </div>
         </div>
 
+        <section className="service-detail__section" aria-labelledby="atendimento-title">
+          <p className="service-detail__label">ATENDIMENTO</p>
+          <h2 id="atendimento-title">Vespasiano, Grande BH e todo o Brasil.</h2>
+          <p className="service-detail__copy">{service.localContext}</p>
+          <p>O atendimento é remoto, com alinhamento de escopo e proposta para cada projeto.</p>
+        </section>
+
         <section className="service-detail__section" aria-labelledby="problemas-title">
           <p className="service-detail__label">CENÁRIOS COMUNS</p>
           <h2 id="problemas-title">Problemas que este tipo de projeto pode resolver.</h2>

@@ -230,6 +230,8 @@ async function regressions(browser) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
     const page = await ctx.newPage()
     await page.goto(html('servicos'), { waitUntil: 'load' })
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.press || ''), '', 'toque: camada decorativa iniciou antes da interação')
+    await page.touchscreen.tap(5, 120)
     await page.waitForFunction(() => document.documentElement.dataset.press === 'on', null, { timeout: 10000 })
     await page.evaluate(() => window.scrollTo(0, 600))
     await page.waitForTimeout(300)
@@ -317,6 +319,9 @@ async function touchMobileQa(browser) {
   const page = await ctx.newPage()
   await page.goto(origin, { waitUntil: 'domcontentloaded' })
   await page.waitForTimeout(1800)
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.surreal || ''), '', 'toque: efeitos iniciaram antes da interação')
+  await page.touchscreen.tap(5, 120)
+  await page.waitForFunction(() => document.documentElement.dataset.press === 'on', null, { timeout: 10000 })
   assert.equal(await page.locator('html').evaluate((element) => getComputedStyle(element).touchAction), 'pan-y pinch-zoom', 'pincel: toque não preserva rolagem vertical e zoom')
   const media = await page.evaluate(() => ({
     fine: matchMedia('(hover: hover) and (pointer: fine)').matches,
@@ -504,6 +509,7 @@ async function main() {
           } catch { return false }
         })
         if (hasGL) {
+          await page.mouse.move(200, 300)
           await page.waitForFunction(() => document.documentElement.dataset.fluid === 'on' || document.querySelector('canvas.m-ink-fluid'), null, { timeout: 12000 }).catch(() => {})
           const fluidOn = await page.evaluate(() => document.documentElement.dataset.fluid === 'on')
           if (fluidOn) {
