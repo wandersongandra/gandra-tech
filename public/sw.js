@@ -1,4 +1,5 @@
-const VERSION = 'materia-2026-11-seo-v1'
+const VERSION = 'materia-2026-12-cache-v2'
+const CACHE_PREFIXES = ['gandra-shell-', 'gandra-static-', 'gandra-runtime-']
 const STATIC_LIMIT = 120
 // Imagens e fontes (stale-while-revalidate): sem teto, o cache crescia a cada
 // variante AVIF/WebP baixada. Mantém só as mais recentes.
@@ -65,7 +66,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => !key.endsWith(VERSION))
+            .filter((key) => CACHE_PREFIXES.some((prefix) => key.startsWith(prefix)) && !key.endsWith(`-${VERSION}`))
             .map((key) => caches.delete(key))
         )
       )

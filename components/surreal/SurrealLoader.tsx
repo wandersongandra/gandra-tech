@@ -1,6 +1,7 @@
 'use client'
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
+import { shouldLoadDecorativeEffects } from '@/lib/motion-budget'
 
 /**
  * Liga a camada surreal (components/surreal/engine.ts) só depois do `load`
@@ -19,6 +20,9 @@ export default function SurrealLoader() {
     let started = false
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    // O conteúdo e a navegação continuam disponíveis sem a camada decorativa.
+    if (!shouldLoadDecorativeEffects({ reduced, fine, saveData: connection?.saveData === true })) return
 
     const start = () => {
       removeTriggers()
@@ -48,10 +52,8 @@ export default function SurrealLoader() {
         cleanup = offEngine
         document.documentElement.dataset.surreal = 'on'
         // Fluido de tinta no hero (home): chunk separado.
-        // Só sob pointer no hero (surpresa imediata) ou após 8s idle —
-        // fora da janela típica de LCP/TBT do Lighthouse mobile.
+        // Só após interação com o hero; não inicia por temporizador.
         let offFluid: (() => void) | undefined
-        let fluidTimer = 0
         let cancelFluidSchedule = () => {}
         if (pathname === '/' || pathname === '') {
           const hero = document.querySelector('.m-hero')
@@ -59,13 +61,11 @@ export default function SurrealLoader() {
           cancelFluidSchedule = () => {
             hero?.removeEventListener('pointerdown', onHero)
             hero?.removeEventListener('pointermove', onHero)
-            if (fluidTimer) {
-              window.clearTimeout(fluidTimer)
-              fluidTimer = 0
-            }
           }
+          let fluidStarted = false
           const bootFluid = () => {
-            if (cancelled || offFluid) return
+            if (cancelled || fluidStarted) return
+            fluidStarted = true
             cancelFluidSchedule()
             import('./fluid/mount').then((fluid) => {
               if (cancelled) return
@@ -74,7 +74,6 @@ export default function SurrealLoader() {
           }
           hero?.addEventListener('pointerdown', onHero, { once: true, passive: true })
           hero?.addEventListener('pointermove', onHero, { once: true, passive: true })
-          fluidTimer = window.setTimeout(bootFluid, 8000)
         }
         // fase 4: a prensa (meio-tom, rolo, pincel, som, modo tinta)
         import('./press').then((press) => {

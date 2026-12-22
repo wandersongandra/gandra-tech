@@ -33,8 +33,8 @@ export default function Hero() {
 
         <div className="m-hero__aside">
           <p className="m-hero__lead">
-            Desenvolvimento de sites institucionais, portfólios profissionais, sistemas sob medida,
-            automações e aplicações web para empresas e profissionais em todo o Brasil.
+            Criamos sites para apresentar seu negócio, sistemas para organizar a operação e
+            automações para reduzir tarefas manuais. Base em Vespasiano, com atendimento em todo o Brasil.
           </p>
           <div className="m-hero__actions">
             <MagneticButton strength={0.25}>

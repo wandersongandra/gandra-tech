@@ -14,6 +14,7 @@ export type Service = {
   shortDescription: string
   description: string
   idealFor: string
+  localContext: string
   deliverables: string[]
   relatedProjectSlug?: string
   relatedServiceSlugs: string[]
@@ -29,6 +30,7 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'sites-institucionais',
+    localContext: 'Para empresas de Vespasiano e da Grande BH, um site pode reunir serviços, localização e canais de contato em uma apresentação fácil de consultar.',
     title: 'Sites institucionais',
     shortDescription: 'Presença digital profissional para explicar o negócio e gerar confiança.',
     description:
@@ -91,6 +93,7 @@ export const services: Service[] = [
   },
   {
     slug: 'portfolios-profissionais',
+    localContext: 'Profissionais de Vespasiano e da Grande BH podem reunir projetos, trajetória e formas de contato em um portfólio acessível de qualquer lugar.',
     title: 'Portfólios profissionais',
     shortDescription: 'Uma apresentação digital autoral para mostrar trabalho, trajetória e serviços.',
     description:
@@ -153,6 +156,7 @@ export const services: Service[] = [
   },
   {
     slug: 'sistemas-sob-medida',
+    localContext: 'Empresas de Vespasiano e da Grande BH podem mapear controles feitos em planilhas e avaliar quais rotinas vale reunir em um sistema próprio.',
     title: 'Sistemas sob medida',
     shortDescription:
       'Software para organizar a operação interna, dashboards, fluxos de trabalho e regras de negócio.',
@@ -216,6 +220,7 @@ export const services: Service[] = [
   },
   {
     slug: 'aplicacoes-web',
+    localContext: 'Negócios da Grande BH que atendem pelo navegador podem planejar áreas de clientes e ferramentas de uso recorrente com uma equipe remota.',
     title: 'Aplicações web',
     shortDescription:
       'Produtos e experiências acessados pelo navegador por clientes, equipes ou usuários finais.',
@@ -280,6 +285,7 @@ export const services: Service[] = [
   },
   {
     slug: 'automacao-de-processos-e-integracoes',
+    localContext: 'Equipes de Vespasiano e da Grande BH podem identificar tarefas repetitivas entre planilhas e sistemas e avaliar integrações para reduzir retrabalho.',
     title: 'Automação de processos e integrações',
     shortDescription:
       'Conexão de ferramentas e sistemas para automatizar rotinas e sincronizar dados entre etapas.',
