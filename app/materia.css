@@ -3174,7 +3174,7 @@ html[data-tinta='on'] .m-press__wet {
 }
 
 /* === Fase 5: mergulho na retícula (fim dos trabalhos) ===================== */
-/* Padrão (e reduced-motion): uma faixa vermelha separa as seções. */
+/* Sem o fólio ativo, a faixa permanece compacta, inclusive durante o carregamento. */
 .m-dive {
   position: relative;
   height: 14px;
@@ -3186,12 +3186,12 @@ html[data-tinta='on'] .m-press__wet {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .m-dive {
+  :root[data-folio='on'] .m-dive {
     height: 220vh;
     background: var(--m-paper);
   }
 
-  .m-dive__stage {
+  :root[data-folio='on'] .m-dive__stage {
     position: sticky;
     top: 0;
     display: grid;
@@ -3231,7 +3231,7 @@ html[data-tinta='on'] .m-press__wet {
 
 @supports (height: 100svh) {
   @media (prefers-reduced-motion: no-preference) {
-    .m-dive__stage {
+    :root[data-folio='on'] .m-dive__stage {
       height: 100svh;
     }
   }
@@ -3239,7 +3239,7 @@ html[data-tinta='on'] .m-press__wet {
 
 /* No celular o mergulho é mais curto. */
 @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
-  .m-dive {
+  :root[data-folio='on'] .m-dive {
     height: 150vh;
   }
 }
