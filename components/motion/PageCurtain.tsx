@@ -21,6 +21,7 @@ const FLAT = exitD(0)
 const NAMED: Record<string, string> = {
   '/': 'Início',
   '/servicos': 'Serviços',
+  '/precos': 'Preços',
   '/trabalhos': 'Trabalhos',
   '/contato': 'Contato',
   '/termos-de-uso': 'Termos de uso',

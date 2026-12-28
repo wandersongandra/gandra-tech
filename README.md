@@ -51,6 +51,8 @@ Para verificar o domínio publicado sem alterar nada:
 A página principal é organizada em seções reutilizáveis: Hero, Services,
 WorkList, Manifesto e Contact. A página `/servicos` detalha os cinco serviços
 da empresa. O portfólio está em `/trabalhos` com páginas individuais por case.
+A tabela de preços fica em `/precos`; valores, prazos e itens de cada plano são
+editados só em `lib/pricing.ts`, que também alimenta o FAQ e o `llms.txt`.
 
 O site publica `/robots.txt`, `/sitemap.xml` e `/llms.txt`. Cada rota pública
 possui metadados e canonical próprios; a exportação pode ser conferida com

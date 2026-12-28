@@ -14,7 +14,7 @@ export const siteDescription =
   'Criação de sites, sistemas sob medida e automações em Vespasiano e Grande BH, com atendimento em todo o Brasil. Conheça os projetos e solicite um orçamento.'
 // Atualizar somente quando o conteúdo público ou seus metadados mudarem.
 // Não usar a data do build: um deploy sem alteração editorial não é modificação.
-export const siteLastModified = '2026-12-22'
+export const siteLastModified = '2026-12-28'
 
 export const contactEmail = 'contato@gandra.tech'
 export const contactSubject = 'Novo projeto - Gandra Tecnologia'
@@ -23,9 +23,13 @@ export const contactMailto = `mailto:${contactEmail}?subject=${encodeURIComponen
 /** DDI + DDD + número, sem símbolos; confirmado como canal comercial. */
 export const whatsappNumber = '5531991419734'
 const whatsappGreeting = 'Olá! Vim pelo site da Gandra Tech e gostaria de conversar sobre um projeto.'
-export const whatsappUrl = whatsappNumber
-  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappGreeting)}`
-  : ''
+
+/** Conversa no WhatsApp com a mensagem já escrita; vazio sem número comercial. */
+export function whatsappLink(message: string): string {
+  return whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` : ''
+}
+
+export const whatsappUrl = whatsappLink(whatsappGreeting)
 
 /** Orientações práticas exibidas na página de contato. */
 export const contactNotes = [

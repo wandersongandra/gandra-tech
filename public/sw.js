@@ -17,6 +17,7 @@ const NAVIGATION_PATHS = new Set([
   "/servicos/sistemas-sob-medida",
   "/servicos/aplicacoes-web",
   "/servicos/automacao-de-processos-e-integracoes",
+  "/precos",
   "/trabalhos",
   "/trabalhos/sgs",
   "/trabalhos/telma-santos",

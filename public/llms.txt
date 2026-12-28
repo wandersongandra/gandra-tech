@@ -20,6 +20,25 @@ O trabalho combina direção visual, engenharia web e produtos digitais sob medi
 - [Aplicações web](https://gandra.tech/servicos/aplicacoes-web): Produtos e experiências acessados pelo navegador por clientes, equipes ou usuários finais.
 - [Automação de processos e integrações](https://gandra.tech/servicos/automacao-de-processos-e-integracoes): Conexão de ferramentas e sistemas para automatizar rotinas e sincronizar dados entre etapas.
 
+## Preços
+
+Tabela de https://gandra.tech/precos, atualizada em 2026-12-28. Valores em reais.
+
+- Portfólio (1 página): R$ 990, em até 10 dias úteis. Para autônomo, profissional liberal e criador que precisa mostrar o próprio trabalho. Inclui: Apresentação, serviços e contato; Galeria com até 12 trabalhos; Botão de WhatsApp e links das redes.
+- Essencial (até 5 páginas): R$ 1.990, em até 15 dias úteis. Para empresa que está começando ou portfólio com uma página para cada projeto. Inclui: Formulário de contato, WhatsApp e mapa; Páginas de serviços ou de projetos; Site cadastrado no Google.
+- Institucional (até 10 páginas): R$ 3.490, em até 25 dias úteis. Para empresa que quer ser encontrada no Google. Inclui: Uma página para cada serviço; Blog ou catálogo que você mesmo atualiza; SEO local, voltado às buscas da sua região; Treinamento para a sua equipe.
+- Autoral (sob medida): a partir de R$ 5.900, em até 45 dias úteis. Para marca que quer um site só dela. Inclui: Design exclusivo, desenhado do zero; Animações e interações sob medida; Direção de arte.
+- Adicional, página extra: R$ 250. Em qualquer plano.
+- Adicional, texto escrito por nós: R$ 150 por página. A partir de uma conversa com você.
+- Adicional, blog ou painel de edição: R$ 1.200. Para o Portfólio e o Essencial. No Institucional já vem.
+- Mensal e opcional, hospedagem e manutenção: R$ 97 por mês. Certificado de segurança, backup e atualizações.
+- Mensal e opcional, hospedagem, manutenção e ajustes: R$ 247 por mês. O plano acima e até 2 horas de alterações por mês.
+- Em todos os planos: Site adaptado para celular, publicado no seu domínio e com duas rodadas de ajustes.
+- Prazo: Conta a partir do recebimento de textos, fotos e acessos.
+- Pagamento: 50% para começar e 50% na aprovação, antes de o site ir ao ar.
+- Domínio: Fica registrado no seu nome e é pago à parte, direto no Registro.br.
+- Sistemas, lojas virtuais e automações: valor definido em proposta, conforme o escopo.
+
 ## Projetos públicos
 
 - [SGS Segurança](https://gandra.tech/trabalhos/sgs) — Plataforma digital; 2026. Plataforma digital de segurança do trabalho concebida para centralizar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências.
@@ -32,6 +51,7 @@ O trabalho combina direção visual, engenharia web e produtos digitais sob medi
 
 - Início: https://gandra.tech/
 - Serviços: https://gandra.tech/servicos
+- Preços: https://gandra.tech/precos
 - Trabalhos: https://gandra.tech/trabalhos
 - Orçamento: https://gandra.tech/contato#orcamento — formulário para explicar objetivo, contexto e referências do projeto.
 - Sitemap: https://gandra.tech/sitemap.xml
@@ -45,5 +65,5 @@ O trabalho combina direção visual, engenharia web e produtos digitais sob medi
 
 ## Limites de interpretação
 
-- Prazos, investimento, manutenção e condições de titularidade são definidos caso a caso, depois do alinhamento de escopo.
+- Os preços e prazos da tabela valem para sites e portfólios. Nos demais projetos, prazo, investimento e manutenção são definidos em proposta, assim como as condições de titularidade de todos eles.
 - Cases sem endereço público ou sem resultado medido são apresentados com essa limitação explícita na página correspondente.

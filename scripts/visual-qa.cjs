@@ -239,7 +239,9 @@ async function regressions(browser) {
     await page.waitForTimeout(400)
     assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.m-sound')).visibility), 'hidden', 'menu: chave de som por cima do menu')
     const seq = []
-    for (let i = 0; i < 4; i++) {
+    // Um Tab por item do menu: a volta completa precisa passar pelo botão.
+    const menuLinks = await page.locator('.mobile-menu__link').count()
+    for (let i = 0; i < menuLinks; i++) {
       await page.keyboard.press('Tab')
       seq.push(await page.evaluate(() => document.activeElement?.classList.contains('site-header__menu-toggle')))
     }

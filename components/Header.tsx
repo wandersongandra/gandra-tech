@@ -165,6 +165,9 @@ export default function Header() {
         <Link href="/servicos" prefetch={false} className="site-header__link">
           Serviços
         </Link>
+        <Link href="/precos" prefetch={false} className="site-header__link">
+          Preços
+        </Link>
         {isHome ? (
           <a href="#trabalhos" onClick={(event) => { event.preventDefault(); scrollToSection('#trabalhos') }} className="site-header__link">
             Trabalhos
@@ -219,6 +222,9 @@ export default function Header() {
             </Link>
             <Link href="/servicos" prefetch={false} className="mobile-menu__link" onClick={closeMenu}>
               Serviços
+            </Link>
+            <Link href="/precos" prefetch={false} className="mobile-menu__link" onClick={closeMenu}>
+              Preços
             </Link>
             <Link
               href={isHome ? '#trabalhos' : '/#trabalhos'}

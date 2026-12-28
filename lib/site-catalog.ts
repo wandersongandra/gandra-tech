@@ -10,6 +10,7 @@ export const commercialRoutes = [
   '/',
   '/servicos',
   ...siteCatalog.services.map((service) => `/servicos/${service.slug}`),
+  '/precos',
   '/trabalhos',
   ...siteCatalog.projects.map((project) => `/trabalhos/${project.slug}`),
   '/contato',
