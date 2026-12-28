@@ -58,6 +58,7 @@ export default function Stack() {
     viewport.addEventListener('focusin', pause)
     viewport.addEventListener('focusout', resume)
 
+    const settle = tweens.map((tween) => gsap.quickTo(tween, 'timeScale', { duration: 0.9, ease: 'power3.out' }))
     const st = ScrollTrigger.create({
       trigger: section,
       start: 'top bottom',
@@ -65,9 +66,9 @@ export default function Stack() {
       onUpdate: (self) => {
         if (hovered) return
         const boost = Math.min(Math.abs(self.getVelocity()) / 420, 2.4)
-        tweens.forEach((tween) => {
+        tweens.forEach((tween, index) => {
           tween.timeScale(1 + boost)
-          gsap.to(tween, { timeScale: 1, duration: 0.9, ease: 'power3.out', overwrite: true })
+          settle[index](1)
         })
       },
     })

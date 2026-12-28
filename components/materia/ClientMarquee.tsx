@@ -31,12 +31,13 @@ export default function ClientMarquee() {
     const animation = track.getAnimations()[0]
     if (!animation) return
     let direction = 1
-    let settle: gsap.core.Tween | null = null
     const proxy = { rate: 1, skew: 0 }
     const apply = () => {
       animation.playbackRate = proxy.rate * direction
       track.style.setProperty('--skew', `${proxy.skew.toFixed(2)}deg`)
     }
+    const rateTo = gsap.quickTo(proxy, 'rate', { duration: 0.9, ease: 'power3.out', onUpdate: apply })
+    const skewTo = gsap.quickTo(proxy, 'skew', { duration: 0.9, ease: 'power3.out', onUpdate: apply })
     const st = ScrollTrigger.create({
       trigger: track,
       start: 'top bottom',
@@ -47,13 +48,12 @@ export default function ClientMarquee() {
         proxy.rate = 1 + v
         proxy.skew = Math.max(-6, Math.min(6, self.getVelocity() / -300))
         apply()
-        settle?.kill()
-        settle = gsap.to(proxy, { rate: 1, skew: 0, duration: 0.9, ease: 'power3.out', onUpdate: apply })
+        rateTo(1)
+        skewTo(0)
       },
     })
     return () => {
       st.kill()
-      settle?.kill()
       animation.playbackRate = 1
     }
   }), [ready, reduced])
