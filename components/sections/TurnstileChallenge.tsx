@@ -32,10 +32,17 @@ export default function TurnstileChallenge({ siteKey, onToken, resetKey }: Props
   const container = useRef<HTMLDivElement>(null)
   const widgetId = useRef<string | null>(null)
   const onTokenRef = useRef(onToken)
+  const mounted = useRef(true)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => { onTokenRef.current = onToken }, [onToken])
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!ready || !container.current || !window.turnstile || widgetId.current !== null) return
@@ -46,9 +53,9 @@ export default function TurnstileChallenge({ siteKey, onToken, resetKey }: Props
         sitekey: siteKey,
         action: 'gandra-lead',
         theme: 'light',
-        callback: (token) => { setFailed(false); onTokenRef.current(token) },
-        'expired-callback': () => onTokenRef.current(''),
-        'error-callback': () => { setFailed(true); onTokenRef.current('') },
+        callback: (token) => { if (active) { setFailed(false); onTokenRef.current(token) } },
+        'expired-callback': () => { if (active) onTokenRef.current('') },
+        'error-callback': () => { if (active) { setFailed(true); onTokenRef.current('') } },
       })
     } catch {
       onTokenRef.current('')
@@ -58,7 +65,11 @@ export default function TurnstileChallenge({ siteKey, onToken, resetKey }: Props
     }
     return () => {
       active = false
-      if (widgetId.current !== null) api.remove(widgetId.current)
+      if (widgetId.current !== null) {
+        try {
+          api.remove(widgetId.current)
+        } catch {}
+      }
       widgetId.current = null
     }
   }, [ready, siteKey])
@@ -75,8 +86,8 @@ export default function TurnstileChallenge({ siteKey, onToken, resetKey }: Props
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         strategy="afterInteractive"
-        onReady={() => setReady(true)}
-        onError={() => setFailed(true)}
+        onReady={() => { if (mounted.current) setReady(true) }}
+        onError={() => { if (mounted.current) setFailed(true) }}
       />
       <div ref={container} />
       {failed && <p className="cp-brief__warning" role="alert">Não foi possível completar a verificação. Você pode tentar novamente ou usar o envio por e-mail.</p>}
