@@ -47,6 +47,7 @@ export default function Marquee({ inverted = false, speed = 32 }: Props) {
     const track = trackRef.current
     const group = groupRef.current
     if (!root || !track || !group) return
+    const trackEl = track
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const compact = window.matchMedia('(max-width: 767px)').matches
     const coarsePointer = window.matchMedia('(pointer: coarse)').matches
@@ -58,6 +59,16 @@ export default function Marquee({ inverted = false, speed = 32 }: Props) {
     }
     window.addEventListener('resize', measure)
     document.fonts?.ready.then(measure)
+    let inView = true
+    let raf = 0
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      if (inView && !raf) {
+        lastT = performance.now()
+        raf = requestAnimationFrame(tick)
+      }
+    })
+    io.observe(root)
 
     // Estado do loop.
     let pos = 0
@@ -79,7 +90,9 @@ export default function Marquee({ inverted = false, speed = 32 }: Props) {
     const dir = inverted ? 1 : -1
     let currentSpeedFactor = 1
 
-    let raf = requestAnimationFrame(function tick(now) {
+    function tick(now: number) {
+      raf = 0
+      if (!inView) return
       const dt = Math.min((now - lastT) / 1000, 0.05)
       lastT = now
 
@@ -92,19 +105,23 @@ export default function Marquee({ inverted = false, speed = 32 }: Props) {
       // Aproxima o fator de velocidade do alvo (hover pausa com suavidade).
       currentSpeedFactor += (hoverFactor - currentSpeedFactor) * 0.08
 
-      const base = width / speed // px/s em repouso
-      // O scroll empurra a faixa: |vel| alta vira o próprio deslocamento,
-      // então rolar rápido para cima pode vencer a base e inverter o sentido.
-      const push = velSmooth * 0.12 * (inverted ? -1 : 1)
-      pos += (dir * base * currentSpeedFactor + push * currentSpeedFactor) * dt
-      pos = ((((pos + width) % width) + width) % width) - width
-      track.style.transform = `translate3d(${pos}px, 0, 0)`
+      if (width > 0) {
+        const base = width / speed // px/s em repouso
+        // O scroll empurra a faixa: |vel| alta vira o próprio deslocamento,
+        // então rolar rápido para cima pode vencer a base e inverter o sentido.
+        const push = velSmooth * 0.12 * (inverted ? -1 : 1)
+        pos += (dir * base * currentSpeedFactor + push * currentSpeedFactor) * dt
+        pos = ((((pos + width) % width) + width) % width) - width
+        trackEl.style.transform = `translate3d(${pos}px, 0, 0)`
+      }
 
       raf = requestAnimationFrame(tick)
-    })
+    }
+    raf = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(raf)
+      io.disconnect()
       window.removeEventListener('resize', measure)
       root.removeEventListener('mouseenter', onEnter)
       root.removeEventListener('mouseleave', onLeave)

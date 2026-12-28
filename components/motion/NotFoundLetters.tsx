@@ -17,10 +17,30 @@ export default function NotFoundLetters() {
     if (!els.length) return
 
     const mouse = { x: -9999, y: -9999 }
+    let raf = 0
+    let sleeping = false
+    const sizes = els.map((el) => ({ w: el.offsetWidth, h: el.offsetHeight }))
+    let boxW = box.clientWidth
+    let boxH = box.clientHeight
+
+    const measure = () => {
+      boxW = box.clientWidth
+      boxH = box.clientHeight
+      els.forEach((el, i) => {
+        sizes[i] = { w: el.offsetWidth, h: el.offsetHeight }
+      })
+    }
+
+    const wake = () => {
+      if (!sleeping && raf) return
+      sleeping = false
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
     const onMove = (e: PointerEvent) => {
       const r = box.getBoundingClientRect()
       mouse.x = e.clientX - r.left
       mouse.y = e.clientY - r.top
+      wake()
     }
     const onLeave = () => {
       mouse.x = -9999
@@ -30,14 +50,19 @@ export default function NotFoundLetters() {
     const onUp = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') onLeave()
     }
+    const onResize = () => {
+      measure()
+      wake()
+    }
     box.addEventListener('pointermove', onMove)
     box.addEventListener('pointerdown', onMove)
     box.addEventListener('pointerup', onUp)
     box.addEventListener('pointerleave', onLeave)
+    window.addEventListener('resize', onResize)
 
     const bodies = els.map((el, i) => ({
       el,
-      x: (i + 0.5) * (box.clientWidth / els.length) - el.offsetWidth / 2 + (Math.random() * 60 - 30),
+      x: (i + 0.5) * (boxW / els.length) - sizes[i].w / 2 + (Math.random() * 60 - 30),
       y: -220 - i * 180,
       vx: 0,
       vy: 0,
@@ -45,14 +70,18 @@ export default function NotFoundLetters() {
       vr: (Math.random() - 0.5) * 4,
     }))
 
-    let raf = requestAnimationFrame(function tick() {
-      const floor = box.clientHeight - els[0].offsetHeight
-      for (const b of bodies) {
+    function tick() {
+      raf = 0
+      const floor = boxH - sizes[0].h
+      let energy = 0
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i]
+        const size = sizes[i]
         b.vy += 0.5
 
         // Repulsão do cursor num raio de 150px.
-        const cx = b.x + b.el.offsetWidth / 2
-        const cy = b.y + b.el.offsetHeight / 2
+        const cx = b.x + size.w / 2
+        const cy = b.y + size.h / 2
         const dx = cx - mouse.x
         const dy = cy - mouse.y
         const d2 = dx * dx + dy * dy
@@ -77,7 +106,7 @@ export default function NotFoundLetters() {
           b.vx *= 0.9
           if (Math.abs(b.vy) < 1) b.vy = 0
         }
-        const maxX = box.clientWidth - b.el.offsetWidth
+        const maxX = boxW - size.w
         if (b.x < 0) {
           b.x = 0
           b.vx *= -0.6
@@ -86,10 +115,16 @@ export default function NotFoundLetters() {
           b.vx *= -0.6
         }
 
+        energy += Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr)
         b.el.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.r}deg)`
       }
+      if (energy < 0.05 && mouse.x < -9000) {
+        sleeping = true
+        return
+      }
       raf = requestAnimationFrame(tick)
-    })
+    }
+    raf = requestAnimationFrame(tick)
 
     return () => {
       cancelAnimationFrame(raf)
@@ -97,6 +132,7 @@ export default function NotFoundLetters() {
       box.removeEventListener('pointerdown', onMove)
       box.removeEventListener('pointerup', onUp)
       box.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('resize', onResize)
     }
   }, [])
 
