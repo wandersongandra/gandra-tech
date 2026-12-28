@@ -3,6 +3,7 @@ import path from 'node:path'
 import { siteDescription, siteName, brandName, siteUrl, contactEmail } from '../lib/site.ts'
 import { siteCatalog } from '../lib/site-catalog.ts'
 import { contactSteps } from '../lib/process.ts'
+import { addOns, formatPrice, monthlyPlans, plans, pricingTerms, pricingUpdatedAt } from '../lib/pricing.ts'
 
 const root = process.cwd()
 const target = path.join(root, 'public', 'llms.txt')
@@ -30,6 +31,16 @@ const lines = [
   '',
   ...siteCatalog.services.map((service) => `- [${oneLine(service.title)}](${siteUrl}/servicos/${service.slug}): ${oneLine(service.shortDescription)}`),
   '',
+  '## Preços',
+  '',
+  `Tabela de ${siteUrl}/precos, atualizada em ${pricingUpdatedAt}. Valores em reais.`,
+  '',
+  ...plans.map((plan) => `- ${plan.name} (${plan.scope.toLowerCase()}): ${plan.startingAt ? 'a partir de ' : ''}${formatPrice(plan.price)}, em até ${plan.businessDays} dias úteis. ${oneLine(plan.audience)} Inclui: ${plan.includes.join('; ')}.`),
+  ...addOns.map((item) => `- Adicional, ${item.name.toLowerCase()}: ${formatPrice(item.price)}${item.unit ? ` ${item.unit}` : ''}. ${oneLine(item.note)}`),
+  ...monthlyPlans.map((item) => `- Mensal e opcional, ${item.name.toLowerCase()}: ${formatPrice(item.price)} ${item.unit}. ${oneLine(item.note)}`),
+  ...pricingTerms.map((term) => `- ${term.title}: ${oneLine(term.text)}`),
+  '- Sistemas, lojas virtuais e automações: valor definido em proposta, conforme o escopo.',
+  '',
   '## Projetos públicos',
   '',
   ...siteCatalog.projects.map((project) => `- [${oneLine(project.name)}](${siteUrl}/trabalhos/${project.slug}) — ${project.category}; ${project.year}. ${oneLine(project.overview)}`),
@@ -38,6 +49,7 @@ const lines = [
   '',
   `- Início: ${siteUrl}/`,
   `- Serviços: ${siteUrl}/servicos`,
+  `- Preços: ${siteUrl}/precos`,
   `- Trabalhos: ${siteUrl}/trabalhos`,
   `- Orçamento: ${siteUrl}/contato#orcamento — formulário para explicar objetivo, contexto e referências do projeto.`,
   `- Sitemap: ${siteUrl}/sitemap.xml`,
@@ -49,7 +61,7 @@ const lines = [
   '',
   '## Limites de interpretação',
   '',
-  '- Prazos, investimento, manutenção e condições de titularidade são definidos caso a caso, depois do alinhamento de escopo.',
+  '- Os preços e prazos da tabela valem para sites e portfólios. Nos demais projetos, prazo, investimento e manutenção são definidos em proposta, assim como as condições de titularidade de todos eles.',
   '- Cases sem endereço público ou sem resultado medido são apresentados com essa limitação explícita na página correspondente.',
   '',
 ]

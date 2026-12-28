@@ -1,0 +1,407 @@
+/* ==========================================================================
+   PREÇOS (/precos)
+   Usa os tokens e as peças de app/materia.css (m-shell, m-display, m-link…).
+   ========================================================================== */
+.m-pricing {
+  padding: clamp(32px, 4vw, 56px) 0 clamp(80px, 10vw, 140px);
+  background: var(--m-paper);
+}
+
+.m-pricing .m-section-head {
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.m-pricing__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(20px, 4vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.m-pricing__title {
+  max-width: 14ch;
+}
+
+.m-pricing__lead {
+  max-width: 34ch;
+  color: var(--m-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* --- Planos ----------------------------------------------------------- */
+.m-plans {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.m-plan {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 3.7fr) minmax(0, 3.6fr) minmax(0, 3.2fr);
+  column-gap: clamp(20px, 2.4vw, 40px);
+  align-items: start;
+  padding: clamp(28px, 3vw, 44px) 0;
+  border-top: 1px solid var(--m-line);
+}
+
+/* A tinta sangra até a borda da tela, como no hover da lista de serviços. */
+.m-plan--inked {
+  color: var(--m-paper);
+}
+
+.m-plan--inked,
+.m-plan--inked + .m-plan {
+  border-top-color: transparent;
+}
+
+.m-plan--inked::before {
+  content: '';
+  position: absolute;
+  inset: -1px calc(-1 * var(--m-gutter)) 0;
+  z-index: -1;
+  background: var(--m-ink);
+}
+
+.m-plan__scope {
+  padding-top: 0.9em;
+  color: var(--m-muted);
+}
+
+.m-plan__name {
+  font-size: clamp(30px, 3.5vw, 60px);
+  font-weight: 520;
+  font-stretch: 84%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.m-plan__tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.m-plan__tag::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--m-signal);
+}
+
+.m-plan__audience {
+  max-width: 34ch;
+  margin-top: 12px;
+  color: var(--m-muted);
+  font-size: 15px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.m-plan__includes {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0.5em 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.m-plan__includes li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.m-plan__includes li::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  font-family: var(--m-mono);
+  color: var(--m-signal-ink);
+}
+
+.m-plan__buy {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+
+.m-plan__price {
+  display: grid;
+}
+
+.m-plan__from {
+  font-family: var(--m-italic);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.m-plan__amount {
+  font-size: clamp(44px, 5.2vw, 88px);
+  font-weight: 540;
+  font-stretch: 84%;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  transition: font-stretch 0.7s var(--m-ease-out);
+}
+
+.m-plan__currency {
+  font-size: 0.36em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  vertical-align: 1.05em;
+}
+
+.m-plan__days {
+  margin-top: 14px;
+  color: var(--m-muted);
+}
+
+.m-plan__cta {
+  margin-top: 6px;
+}
+
+.m-plan--inked .m-plan__scope,
+.m-plan--inked .m-plan__audience,
+.m-plan--inked .m-plan__days {
+  color: var(--m-muted-dark);
+}
+
+.m-plan--inked .m-plan__includes li::before {
+  color: var(--m-signal);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-plan:hover .m-plan__amount {
+    font-stretch: 100%;
+  }
+}
+
+/* --- Adicionais e mensais --------------------------------------------- */
+.m-pricing__more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 96px);
+  margin-top: clamp(64px, 8vw, 120px);
+}
+
+.m-pricing__subtitle {
+  margin-bottom: 20px;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 540;
+  font-stretch: 88%;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.m-priced {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.m-priced__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--m-line);
+}
+
+.m-priced__name {
+  font-size: 17px;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+.m-priced__note {
+  grid-column: 1;
+  max-width: 44ch;
+  color: var(--m-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.m-priced__price {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: clamp(22px, 1.8vw, 28px);
+  font-weight: 540;
+  font-stretch: 88%;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.m-priced__price span {
+  display: block;
+  margin-top: 4px;
+  color: var(--m-muted);
+  font-size: 14px;
+  font-weight: 400;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+
+.m-pricing__aside {
+  max-width: 52ch;
+  margin-top: 18px;
+  color: var(--m-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* --- O que vale para todos -------------------------------------------- */
+.m-pricing__terms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(20px, 2.4vw, 40px);
+  margin: clamp(64px, 8vw, 120px) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--m-ink);
+}
+
+.m-pricing__terms dt {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 560;
+}
+
+.m-pricing__terms dd {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--m-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* --- Fora da tabela ---------------------------------------------------- */
+.m-pricing__custom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 28px 48px;
+  margin-top: clamp(64px, 8vw, 120px);
+}
+
+.m-pricing__custom-title {
+  font-family: var(--m-italic);
+  font-style: italic;
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.m-pricing__custom-text {
+  max-width: 46ch;
+  margin-top: 12px;
+  color: var(--m-muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .m-pricing__intro {
+    grid-template-columns: 1fr;
+  }
+  .m-plan {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 20px;
+  }
+  .m-plan__scope {
+    grid-column: 1 / -1;
+    padding-top: 0;
+    margin-bottom: -8px;
+  }
+  .m-plan__includes {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding-top: 0;
+  }
+  .m-pricing__more {
+    grid-template-columns: 1fr;
+  }
+  .m-pricing__terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Celular: nome e preço na mesma linha; o resto desce em leitura única. */
+@media (max-width: 767px) {
+  .m-plan {
+    grid-template-areas:
+      'scope from'
+      'name amount'
+      'tag tag'
+      'audience audience'
+      'includes includes'
+      'days cta';
+    row-gap: 0;
+    align-items: end;
+  }
+  .m-plan__head,
+  .m-plan__buy,
+  .m-plan__price {
+    display: contents;
+  }
+  .m-plan__scope {
+    grid-area: scope;
+    margin-bottom: 12px;
+  }
+  .m-plan__from {
+    grid-area: from;
+    justify-self: end;
+    margin-bottom: 8px;
+  }
+  .m-plan__name {
+    grid-area: name;
+    font-size: clamp(29px, 8.4vw, 40px);
+  }
+  .m-plan__amount {
+    grid-area: amount;
+    font-size: clamp(34px, 9.8vw, 46px);
+  }
+  .m-plan__tag {
+    grid-area: tag;
+  }
+  .m-plan__audience {
+    grid-area: audience;
+    max-width: none;
+    text-align: left;
+  }
+  .m-plan__includes {
+    grid-area: includes;
+    margin-top: 18px;
+  }
+  .m-plan__days {
+    grid-area: days;
+    align-self: center;
+    text-align: left;
+  }
+  .m-plan__cta {
+    grid-area: cta;
+    margin-top: 14px;
+  }
+  .m-plan__days {
+    margin-top: 14px;
+  }
+  .m-pricing__terms {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

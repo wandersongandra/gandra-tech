@@ -9,6 +9,7 @@ import { contactEmail, contactMailto, siteLastModified } from '@/lib/site'
 
 const navigation = [
   { href: '/servicos', label: 'Serviços' },
+  { href: '/precos', label: 'Preços' },
   { href: '/trabalhos', label: 'Trabalhos' },
   { href: '/contato', label: 'Contato' },
 ]

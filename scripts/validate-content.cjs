@@ -21,6 +21,7 @@ const { projects, getNextProject, getProject } = loadTypeScriptModule('lib/proje
 const { services, getService } = loadTypeScriptModule('lib/services.ts')
 const { legalData } = loadTypeScriptModule('lib/legal.ts')
 const { stackGroups, stackItems } = loadTypeScriptModule('lib/stack.ts')
+const pricing = loadTypeScriptModule('lib/pricing.ts')
 
 assert.match(legalData.endereco, /Nova Pampulha.*Vespasiano/, 'localidade pública da Gandra deve refletir a base atual')
 assert.doesNotMatch(legalData.endereco, /apartamento|apto\.?|\bap\s*\d+|bloco|\b\d{4}\b/i,
@@ -110,6 +111,28 @@ for (const project of projects) {
 
 assert.equal(getService('não-existe'), undefined)
 
+// Preço publicado é oferta: um zero a mais ou a menos aqui vira compromisso.
+assert.deepEqual(pricing.plans.map((plan) => plan.id), ['portfolio', 'essencial', 'institucional', 'autoral'])
+for (const plan of pricing.plans) {
+  for (const field of ['name', 'scope', 'audience']) assert.ok(plan[field]?.trim(), `plano ${plan.id}: ${field} vazio`)
+  assert.ok(plan.includes.length >= 3, `plano ${plan.id}: poucos itens`)
+  assert.ok(Number.isInteger(plan.price) && plan.price >= 500 && plan.price <= 20000, `plano ${plan.id}: preço fora do esperado: ${plan.price}`)
+  assert.ok(Number.isInteger(plan.businessDays) && plan.businessDays > 0, `plano ${plan.id}: prazo inválido`)
+  assert.match(pricing.planMessage(plan), new RegExp(plan.name), `plano ${plan.id}: mensagem do WhatsApp sem o nome do plano`)
+}
+for (const [index, plan] of pricing.plans.entries()) {
+  if (index) assert.ok(plan.price > pricing.plans[index - 1].price, `plano ${plan.id}: deve custar mais que o anterior`)
+}
+// Comprar avulso não pode sair mais barato que o plano seguinte com o mesmo tamanho.
+const extraPage = pricing.addOns[0].price
+assert.ok(pricing.getPlan('portfolio').price + 4 * extraPage >= pricing.getPlan('essencial').price, 'Portfólio + 4 páginas extras ficou mais barato que o Essencial')
+for (const item of [...pricing.addOns, ...pricing.monthlyPlans]) {
+  assert.ok(item.name.trim() && item.note.trim(), 'item de preço sem nome ou descrição')
+  assert.ok(Number.isInteger(item.price) && item.price > 0, `${item.name}: preço inválido`)
+}
+assert.match(pricing.pricingUpdatedAt, /^\d{4}-\d{2}-\d{2}$/, 'data da tabela de preços inválida')
+assert.equal(pricing.formatPrice(1990), 'R$\u00a01.990')
+
 const expectedStack = [
   'HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Astro', 'GSAP', 'Lenis', 'Tailwind', 'Vite', 'Motion', 'OGL', 'WordPress',
   'Node.js', 'PHP', 'Laravel', 'Python', 'NestJS', 'FastAPI', 'Fastify',
@@ -127,4 +150,4 @@ for (const group of stackGroups) {
   assert.ok(group.items.length > 0, `grupo ${group.id}: sem itens`)
 }
 
-console.log(`Testes de conteúdo passaram: ${projects.length} projetos, ${services.length} serviços e ${stackItems.length} stacks válidos.`)
+console.log(`Testes de conteúdo passaram: ${projects.length} projetos, ${services.length} serviços, ${pricing.plans.length} planos e ${stackItems.length} stacks válidos.`)

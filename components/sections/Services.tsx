@@ -184,6 +184,9 @@ export default function Services() {
             <Link href="/servicos" prefetch={false} className="m-link">
               Conheça cada serviço <span aria-hidden="true">→</span>
             </Link>
+            <Link href="/precos" prefetch={false} className="m-link">
+              Ver preços <span aria-hidden="true">→</span>
+            </Link>
             <MagneticButton strength={0.25}>
               <Link href="/contato#orcamento" prefetch={false} className="m-button m-button--outline">
                 <span className="m-button__label" data-text="Vamos conversar">Vamos conversar</span>
