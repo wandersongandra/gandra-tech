@@ -39,11 +39,13 @@ export default function HashScroll() {
     // A seção de trabalhos avisa quando o pin existe; sem movimento (ou se o
     // aviso não vier), um tempo-limite curto garante a rolagem.
     window.addEventListener('gt:works-ready', once, { once: true })
+    window.addEventListener('gt:folio-ready', go)
     const timer = window.setTimeout(once, 900)
     return () => {
       cancelled = true
       window.clearTimeout(timer)
       window.removeEventListener('gt:works-ready', once)
+      window.removeEventListener('gt:folio-ready', go)
     }
   }), [])
   return null
