@@ -15,6 +15,8 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     let disposed = false
     let loading = false
     let stUpdate: (() => void) | null = null
+    let tickerFn: ((time: number) => void) | null = null
+    let gsapTicker: { add: (fn: (time: number) => void) => void; remove: (fn: (time: number) => void) => void; lagSmoothing: (threshold: number, adjustedLag?: number) => void } | null = null
 
     const shouldUseNativeScroll = () =>
       motionQuery.matches || compactQuery.matches || coarseQuery.matches
@@ -24,6 +26,11 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
         cancelAnimationFrame(rafId)
         rafId = null
       }
+      if (tickerFn && gsapTicker) {
+        gsapTicker.remove(tickerFn)
+        gsapTicker.lagSmoothing(500, 33)
+      }
+      tickerFn = null
 
       if (!lenis) return
       if (stUpdate) lenis.off('scroll', stUpdate)
@@ -55,18 +62,26 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
 
       ;(window as unknown as LenisGlobal).__lenis = instance
 
-      void loadGsap().then(({ ScrollTrigger }) => {
-        if (lenis !== instance) return
-        stUpdate = ScrollTrigger.update
-        instance.on('scroll', stUpdate)
-      })
-
       const raf = (time: number) => {
         if (!lenis) return
         lenis.raf(time)
         rafId = requestAnimationFrame(raf)
       }
       rafId = requestAnimationFrame(raf)
+
+      void loadGsap().then(({ gsap, ScrollTrigger }) => {
+        if (lenis !== instance) return
+        stUpdate = ScrollTrigger.update
+        instance.on('scroll', stUpdate)
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId)
+          rafId = null
+        }
+        gsapTicker = gsap.ticker
+        gsap.ticker.lagSmoothing(0)
+        tickerFn = (time: number) => instance.raf(time * 1000)
+        gsap.ticker.add(tickerFn)
+      })
     }
 
     const syncScrollMode = () => {

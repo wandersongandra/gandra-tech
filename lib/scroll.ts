@@ -6,7 +6,7 @@
 
 declare global {
   interface Window {
-    __lenis?: { scrollTo: (target: unknown, options?: Record<string, unknown>) => void; resize?: () => void }
+    __lenis?: { scroll: number; scrollTo: (target: unknown, options?: Record<string, unknown>) => void; resize?: () => void }
   }
 }
 
