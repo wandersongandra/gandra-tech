@@ -34,6 +34,7 @@ export default function Process() {
           end: 'bottom 62%',
           toggleClass: { targets: step, className: 'is-lit' },
           onLeave: () => step.classList.add('is-lit'),
+          onLeaveBack: () => step.classList.remove('is-lit'),
         })
         gsap.from(step.querySelector('.m-process__text'), {
           yPercent: 40,

@@ -136,13 +136,14 @@ function swing(list: HTMLElement, ctx: Ctx): Effect {
       const r = list.getBoundingClientRect()
       if (r.bottom < -200 || r.top > window.innerHeight + 200) return false
       const v = ctx.vel()
-      const acc = (v - lastV) / Math.max(dt, 1)
+      const step = Math.min(dt, 32)
+      const acc = clamp((v - lastV) / Math.max(step, 1), -0.08, 0.08)
       lastV = v
       let moving = false
       for (const p of pend) {
         // aceleração do scroll empurra o peso; mola e atrito trazem de volta
-        p.w += (-p.a * p.k - p.w * 0.05 - acc * 16 * p.m) * (dt / 16)
-        p.a += p.w * (dt / 16)
+        p.w += (-p.a * p.k - p.w * 0.05 - acc * 16 * p.m) * (step / 16)
+        p.a += p.w * (step / 16)
         p.a = clamp(p.a, -12, 12)
         if (Math.abs(p.a) > 0.02 || Math.abs(p.w) > 0.01) moving = true
         p.el.style.transform = `rotate(${p.a.toFixed(2)}deg)`
@@ -255,12 +256,15 @@ function melt(mark: HTMLElement, ctx: Ctx, defs: SVGElement): Effect | null {
         root.classList.add('is-molten')
         molten = true
       }
+      const boxes = letters.map((l) =>
+        l ? { left: l.offsetLeft, width: l.offsetWidth, top: l.offsetTop, height: l.offsetHeight } : null
+      )
       for (const d of drips) {
-        const l = letters[d.i]
-        if (!l) continue
+        const box = boxes[d.i]
+        if (!box) continue
         // base das maiúsculas dentro da caixa da letra (medida na Archivo)
-        const x = l.offsetLeft + l.offsetWidth * d.fx
-        const baseY = l.offsetTop + l.offsetHeight * BASE
+        const x = box.left + box.width * d.fx
+        const baseY = box.top + box.height * BASE
         if (energy > 0.04) d.L += (d.max - d.L) * 0.07 * energy * d.gain * (dt / 16)
         else d.L *= Math.pow(0.965, dt / 16) // tensão superficial: a gota volta
         if (d.L > 0.5) alive = true
@@ -458,6 +462,7 @@ function notFound(box: HTMLElement, ctx: Ctx, defs: SVGElement): Effect {
   return {
     frame() {
       const floor = box.clientHeight - (els[0]?.offsetHeight ?? 0)
+      let moving = false
       els.forEach((el, i) => {
         const m = /translate\(([-\d.]+)px, ([-\d.]+)px\)/.exec(el.style.transform)
         if (!m) return
@@ -465,6 +470,7 @@ function notFound(box: HTMLElement, ctx: Ctx, defs: SVGElement): Effect {
         const y = +m[2]
         const p = prev[i]
         const vy = y - p.y
+        if (Math.hypot(x - p.x, vy) > 0.05) moving = true
         energy = Math.min(2, energy + Math.hypot(x - p.x, vy) / 600)
         // bateu no chão vindo rápido: deixa uma poça
         if (vy > 5 && y >= floor - 1 && p.y > -9000) {
@@ -502,7 +508,7 @@ function notFound(box: HTMLElement, ctx: Ctx, defs: SVGElement): Effect {
           on = false
         }
       }
-      return true
+      return moving || energy > 0.01
     },
     destroy() {
       box.style.filter = ''
@@ -540,13 +546,28 @@ export function mount(opts: { fine: boolean }): () => void {
   document.body.appendChild(defs)
   cleanups.push(() => defs.remove())
 
-  const mark = document.querySelector<HTMLElement>('.m-hero__mark')
-  if (mark) {
-    const m = melt(mark, ctx, defs)
-    if (m) effects.push(m)
+  let meltFx: Effect | null = null
+  let fallFx: Effect | null = null
+  const attachLate = () => {
+    if (!meltFx) {
+      const mark = document.querySelector<HTMLElement>('.m-hero__mark')
+      if (mark) {
+        const m = melt(mark, ctx, defs)
+        if (m) {
+          meltFx = m
+          effects.push(m)
+        }
+      }
+    }
+    if (!fallFx) {
+      const statement = document.querySelector<HTMLElement>('.m-manifesto__statement')
+      if (statement) {
+        fallFx = fallUp(statement)
+        effects.push(fallFx)
+      }
+    }
   }
-  const statement = document.querySelector<HTMLElement>('.m-manifesto__statement')
-  if (statement) effects.push(fallUp(statement))
+  attachLate()
   const steps = document.querySelector<HTMLElement>('.m-process__steps')
   if (steps) effects.push(swing(steps, ctx))
   document.querySelectorAll<HTMLElement>('.m-contact, .m-case__finale').forEach((el) => effects.push(flood(el)))
@@ -582,6 +603,14 @@ export function mount(opts: { fine: boolean }): () => void {
     raf = requestAnimationFrame(loop)
   }
   wakeLoop = wake
+  const late = new MutationObserver(() => {
+    const before = effects.length
+    attachLate()
+    if (effects.length !== before) wake()
+    if (meltFx && fallFx) late.disconnect()
+  })
+  if (!meltFx || !fallFx) late.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] })
+  const stopLate = window.setTimeout(() => late.disconnect(), 5000)
   window.addEventListener('scroll', wake, { passive: true })
   window.addEventListener('pointermove', wake, { passive: true })
   window.addEventListener('resize', wake)
@@ -590,6 +619,8 @@ export function mount(opts: { fine: boolean }): () => void {
   return () => {
     cancelAnimationFrame(raf)
     running = false
+    late.disconnect()
+    window.clearTimeout(stopLate)
     window.removeEventListener('scroll', wake)
     window.removeEventListener('pointermove', wake)
     window.removeEventListener('resize', wake)
