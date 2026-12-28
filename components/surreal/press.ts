@@ -351,6 +351,15 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
   let count = 0
   let paintedFlag = false
 
+  const onTouchMove = (e: TouchEvent) => {
+    if (cur) e.preventDefault()
+  }
+  const armTouchLock = () => {
+    window.addEventListener('touchmove', onTouchMove, { passive: false })
+  }
+  const releaseTouchLock = () => {
+    window.removeEventListener('touchmove', onTouchMove)
+  }
   const onDown = (e: PointerEvent) => {
     // zera sempre: um traço que terminou sem "click" (soltou fora da janela,
     // em cima de um link) não pode engolir o próximo clique num link
@@ -362,6 +371,7 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
     const t = e.target as Element | null
     if (!t || t.closest(NO_PAINT) || hasOwnText(t)) return
     down = { x: e.clientX, y: e.clientY }
+    if (e.pointerType === 'touch') armTouchLock()
   }
   const onMove = (e: PointerEvent) => {
     if (!down) return
@@ -379,6 +389,7 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
       if (dist < (touch ? 28 : 5)) return
       if (touch && Math.abs(dy) >= Math.abs(dx) * 0.85) {
         down = null
+        releaseTouchLock()
         return
       }
       document.documentElement.classList.add('is-painting')
@@ -406,6 +417,7 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
     down = null
     last = null
     document.documentElement.classList.remove('is-painting')
+    releaseTouchLock()
     sfx.brush(0)
     // o "click" (se vier) chega na mesma tarefa do pointerup; depois disso a
     // trava não vale mais
@@ -419,15 +431,10 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
       paintedFlag = false
     }
   }
-  // touchmove não-passivo só enquanto pinta: segura o scroll da página
-  const onTouchMove = (e: TouchEvent) => {
-    if (cur) e.preventDefault()
-  }
   window.addEventListener('pointerdown', onDown, { passive: true })
   window.addEventListener('pointermove', onMove, { passive: true })
   window.addEventListener('pointerup', onUp, { passive: true })
   window.addEventListener('pointercancel', onUp, { passive: true })
-  window.addEventListener('touchmove', onTouchMove, { passive: false })
   window.addEventListener('click', onClick, true)
   window.addEventListener('resize', size)
 
@@ -484,7 +491,7 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onUp)
-      window.removeEventListener('touchmove', onTouchMove)
+      releaseTouchLock()
       window.removeEventListener('click', onClick, true)
       window.removeEventListener('resize', size)
       document.documentElement.classList.remove('is-painting')
