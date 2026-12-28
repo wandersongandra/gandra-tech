@@ -45,7 +45,7 @@ export const plans: Plan[] = [
       'Galeria com até 12 trabalhos',
       'Botão de WhatsApp e links das redes',
     ],
-    price: 990,
+    price: 590,
     startingAt: false,
     businessDays: 10,
   },
@@ -59,7 +59,7 @@ export const plans: Plan[] = [
       'Páginas de serviços ou de projetos',
       'Site cadastrado no Google',
     ],
-    price: 1990,
+    price: 1190,
     startingAt: false,
     businessDays: 15,
   },
@@ -74,7 +74,7 @@ export const plans: Plan[] = [
       'SEO local, voltado às buscas da sua região',
       'Treinamento para a sua equipe',
     ],
-    price: 3490,
+    price: 1990,
     startingAt: false,
     businessDays: 25,
     recommendation: 'Recomendado para empresas',
@@ -89,16 +89,16 @@ export const plans: Plan[] = [
       'Animações e interações sob medida',
       'Direção de arte',
     ],
-    price: 5900,
+    price: 3900,
     startingAt: true,
     businessDays: 45,
   },
 ]
 
 export const addOns: PricedItem[] = [
-  { name: 'Página extra', note: 'Em qualquer plano.', price: 250 },
-  { name: 'Texto escrito por nós', note: 'A partir de uma conversa com você.', price: 150, unit: 'por página' },
-  { name: 'Blog ou painel de edição', note: 'Para o Portfólio e o Essencial. No Institucional já vem.', price: 1200 },
+  { name: 'Página extra', note: 'Em qualquer plano.', price: 150 },
+  { name: 'Texto escrito por nós', note: 'A partir de uma conversa com você.', price: 90, unit: 'por página' },
+  { name: 'Blog ou painel de edição', note: 'Para o Portfólio e o Essencial. No Institucional já vem.', price: 690 },
 ]
 
 export const monthlyPlans: PricedItem[] = [
