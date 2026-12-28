@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 
-type LenisLike = { scrollTo: (y: number, o?: { immediate?: boolean; force?: boolean }) => void; resize?: () => void }
+type LenisLike = { scroll: number; scrollTo: (y: number, o?: { immediate?: boolean; force?: boolean }) => void; resize?: () => void }
 
 const KEY = 'gt-scroll'
 const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p) || '/'
@@ -51,11 +51,29 @@ export default function ScrollMemory() {
         sessionStorage.setItem(KEY, JSON.stringify(map.current))
       } catch {}
     }
+    const readY = () => Math.round(window.__lenis?.scroll ?? window.scrollY)
     const onScroll = () => {
       // Só grava enquanto a URL ainda é a da rota rastreada: logo após um
       // pushState/popstate o scroll pertence à transição, não à página antiga.
       const cur = current.current
-      if (cur && norm(location.pathname) === cur) map.current[cur] = Math.round(window.scrollY)
+      if (cur && norm(location.pathname) === cur) map.current[cur] = readY()
+    }
+    const onNavClick = (e: MouseEvent) => {
+      if (!(e.target instanceof Element) || e.defaultPrevented || e.button !== 0) return
+      const a = e.target.closest('a[href]') as HTMLAnchorElement | null
+      if (!a || (a.target && a.target !== '_self')) return
+      let url: URL
+      try {
+        url = new URL(a.href, window.location.href)
+      } catch {
+        return
+      }
+      if (url.origin !== window.location.origin) return
+      const from = norm(location.pathname)
+      map.current[from] = readY()
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify(map.current))
+      } catch {}
     }
     const onPop = () => {
       popPath.current = norm(location.pathname)
@@ -65,6 +83,7 @@ export default function ScrollMemory() {
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('popstate', onPop)
+    document.addEventListener('click', onNavClick, true)
     window.addEventListener('pagehide', save)
     window.addEventListener('wheel', onUser, { passive: true })
     window.addEventListener('touchstart', onUser, { passive: true })
@@ -72,6 +91,7 @@ export default function ScrollMemory() {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('popstate', onPop)
+      document.removeEventListener('click', onNavClick, true)
       window.removeEventListener('pagehide', save)
       window.removeEventListener('wheel', onUser)
       window.removeEventListener('touchstart', onUser)
