@@ -1,11 +1,11 @@
 # Gandra Tecnologia
 
-> Criação de sites, sistemas sob medida e automações em Vespasiano e Grande BH, com atendimento em todo o Brasil. Conheça os projetos e solicite um orçamento.
+> Crio sites, portfólios, sistemas sob medida e automações em Vespasiano, na Grande BH, com atendimento em todo o Brasil. Veja os trabalhos e peça um orçamento.
 
 ## Sobre
 
-Gandra Tech é um estúdio de software digital com base em Vespasiano, na Grande BH, e atendimento remoto em todo o Brasil.
-O trabalho combina direção visual, engenharia web e produtos digitais sob medida.
+Gandra Tecnologia é o trabalho de Wanderson Rodrigues Gandra, com base em Vespasiano, Minas Gerais (Grande BH), e atendimento remoto em todo o Brasil.
+Faço sites institucionais, portfólios, sistemas sob medida, aplicações web e automações.
 
 - Site: https://gandra.tech
 - Base: Vespasiano, Minas Gerais (Grande BH)
@@ -14,11 +14,11 @@ O trabalho combina direção visual, engenharia web e produtos digitais sob medi
 
 ## Serviços
 
-- [Sites institucionais](https://gandra.tech/servicos/sites-institucionais): Presença digital profissional para explicar o negócio e gerar confiança.
-- [Portfólios profissionais](https://gandra.tech/servicos/portfolios-profissionais): Uma apresentação digital autoral para mostrar trabalho, trajetória e serviços.
-- [Sistemas sob medida](https://gandra.tech/servicos/sistemas-sob-medida): Software para organizar a operação interna, dashboards, fluxos de trabalho e regras de negócio.
-- [Aplicações web](https://gandra.tech/servicos/aplicacoes-web): Produtos e experiências acessados pelo navegador por clientes, equipes ou usuários finais.
-- [Automação de processos e integrações](https://gandra.tech/servicos/automacao-de-processos-e-integracoes): Conexão de ferramentas e sistemas para automatizar rotinas e sincronizar dados entre etapas.
+- [Sites institucionais](https://gandra.tech/servicos/sites-institucionais): Site da empresa, com serviços, contato e leitura fácil no celular.
+- [Portfólios profissionais](https://gandra.tech/servicos/portfolios-profissionais): Página para mostrar trabalho, trajetória e como falar com você.
+- [Sistemas sob medida](https://gandra.tech/servicos/sistemas-sob-medida): Sistema próprio para a operação que hoje vive em planilha e retrabalho.
+- [Aplicações web](https://gandra.tech/servicos/aplicacoes-web): Ferramenta no navegador para cliente, equipe ou os dois.
+- [Automação de processos e integrações](https://gandra.tech/servicos/automacao-de-processos-e-integracoes): Ligar ferramentas para a equipe parar de copiar dado na mão.
 
 ## Preços
 
@@ -41,10 +41,10 @@ Tabela de https://gandra.tech/precos, atualizada em 2026-12-28. Valores em reais
 
 ## Projetos públicos
 
-- [SGS Segurança](https://gandra.tech/trabalhos/sgs) — Plataforma digital; 2026. Plataforma digital de segurança do trabalho concebida para centralizar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências.
-- [Portfólio Telma Santos](https://gandra.tech/trabalhos/telma-santos) — Portfólio profissional; 2026. Projeto de portfólio desenvolvido para apresentar trabalho, identidade visual e serviços.
+- [SGS Segurança](https://gandra.tech/trabalhos/sgs) — Plataforma digital; 2026. Plataforma de segurança do trabalho para juntar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências.
+- [Portfólio Telma Santos](https://gandra.tech/trabalhos/telma-santos) — Portfólio profissional; 2026. Portfólio para apresentar o trabalho, a identidade visual e os serviços de Telma Santos.
 - [Gisley Nunes Imóveis](https://gandra.tech/trabalhos/gisley-nunes-imoveis) — Site e painel administrativo; 2026. Site imobiliário com busca de imóveis, páginas detalhadas e um painel de gestão para a equipe cadastrar anúncios, organizar imagens e acompanhar contatos.
-- [AJN Consultoria e Engenharia](https://gandra.tech/trabalhos/ajn-consultoria-engenharia) — Site institucional; 2026. Reconstrução do site institucional da AJN, migrando a estrutura legada em WordPress para páginas estáticas em Astro, com catálogo de serviços, conteúdo técnico e blog.
+- [AJN Consultoria e Engenharia](https://gandra.tech/trabalhos/ajn-consultoria-engenharia) — Site institucional; 2026. Reconstrução do site da AJN: saiu do WordPress e foi para páginas estáticas em Astro, com serviços, conteúdo técnico e blog.
 - [Laboratório Dental Araújo](https://gandra.tech/trabalhos/laboratorio-dental-araujo) — Site institucional e SEO; 2026. Site institucional do Laboratório Dental Araújo, em Belo Horizonte, criado para apresentar serviços de prótese dentária a cirurgiões-dentistas e clínicas, com conteúdo técnico, trabalhos e canais de contato.
 
 ## Páginas principais
@@ -53,15 +53,15 @@ Tabela de https://gandra.tech/precos, atualizada em 2026-12-28. Valores em reais
 - Serviços: https://gandra.tech/servicos
 - Preços: https://gandra.tech/precos
 - Trabalhos: https://gandra.tech/trabalhos
-- Orçamento: https://gandra.tech/contato#orcamento — formulário para explicar objetivo, contexto e referências do projeto.
+- Orçamento: https://gandra.tech/contato#orcamento. Formulário para explicar objetivo, contexto e referências do projeto.
 - Sitemap: https://gandra.tech/sitemap.xml
 - Políticas: https://gandra.tech/politica-de-privacidade, https://gandra.tech/politica-de-cookies e https://gandra.tech/termos-de-uso
 
 ## Processo de contato
 
-1. Você envia o contexto e o objetivo do projeto.
-2. Retornamos com perguntas de alinhamento de escopo.
-3. Você recebe uma proposta com escopo, etapas e investimento.
+1. Você conta o que precisa e o objetivo do projeto.
+2. Eu volto com perguntas para fechar o escopo.
+3. Você recebe uma proposta com etapas, prazo e valor.
 
 ## Limites de interpretação
 

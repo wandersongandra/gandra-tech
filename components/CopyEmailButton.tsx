@@ -48,7 +48,7 @@ export default function CopyEmailButton({ email }: { email: string }) {
 
   return (
     <div className="cp-email-fallback">
-      <p>Se o seu aplicativo de email não abrir, copie o endereço:</p>
+      <p>Se o seu aplicativo de e-mail não abrir, copie o endereço:</p>
       <div className="cp-email-fallback__row">
         <span className="cp-email-fallback__address">{email}</span>
         <button type="button" onClick={copyEmail} aria-label={`Copiar ${email}`}>

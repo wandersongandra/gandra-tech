@@ -30,319 +30,315 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: 'sites-institucionais',
-    localContext: 'Para empresas de Vespasiano e da Grande BH, um site pode reunir serviços, localização e canais de contato em uma apresentação fácil de consultar.',
+    localContext: 'Atendo empresas de Vespasiano, Belo Horizonte e da Grande BH, e também quem está em outra cidade. O site reúne serviços, endereço e formas de contato.',
     title: 'Sites institucionais',
-    shortDescription: 'Presença digital profissional para explicar o negócio e gerar confiança.',
+    shortDescription: 'Site da empresa, com serviços, contato e leitura fácil no celular.',
     description:
-      'A Gandra Tecnologia desenvolve sites institucionais que organizam a mensagem da empresa, apresentam seus diferenciais e facilitam o próximo contato.',
+      'Faço o site da empresa para explicar o que vocês fazem, mostrar os serviços e deixar o contato fácil de achar.',
     idealFor:
-      'Empresas que precisam apresentar sua atuação com clareza, credibilidade e uma experiência consistente em qualquer tela.',
+      'Empresas que precisam de um endereço próprio na internet, com texto claro e o mesmo conteúdo no celular e no computador.',
     deliverables: [
-      'Arquitetura de conteúdo orientada ao público e ao objetivo do negócio.',
-      'Interface responsiva com identidade visual coerente.',
-      'Implementação web com conteúdo acessível aos mecanismos de busca.',
-      'Publicação e orientações para a continuidade do site.',
+      'Páginas organizadas pelo que o visitante precisa saber.',
+      'Layout que funciona no celular e no computador.',
+      'Textos e títulos que o Google consegue ler.',
+      'Site no ar e orientação para o dia a dia depois da publicação.',
     ],
     relatedProjectSlug: 'laboratorio-dental-araujo',
     relatedServiceSlugs: ['portfolios-profissionais', 'aplicacoes-web'],
-    seoTitle: 'Criação de Sites Institucionais para Empresas',
+    seoTitle: 'Criação de Sites Institucionais em BH',
     seoDescription:
-      'Criamos sites institucionais responsivos e preparados para o Google, com conteúdo claro e identidade própria. Apresente sua empresa e solicite um orçamento.',
-    headline: 'Sites institucionais para explicar melhor o negócio e transformar visita em contato.',
+      'Crio sites institucionais para empresas de Vespasiano, BH e de todo o Brasil. Páginas claras, leitura no celular e base para o Google. Peça um orçamento.',
+    headline: 'Site institucional para explicar o negócio e facilitar o contato.',
     lead:
-      'Um site institucional precisa responder com clareza o que a empresa faz, para quem faz e como o visitante pode avançar. O projeto combina conteúdo, design e engenharia para criar uma presença digital profissional, rápida e fácil de manter.',
+      'O visitante precisa entender o que a empresa faz, para quem faz e como falar com vocês. Eu monto o texto, o visual e o código para o site ficar rápido e fácil de manter.',
     painPoints: [
-      'Site antigo, lento ou difícil de usar no celular.',
-      'Mensagem comercial confusa, com serviços e diferenciais pouco claros.',
-      'Dependência de páginas genéricas que não representam a identidade da empresa.',
+      'Site antigo, lento ou ruim de usar no celular.',
+      'Serviços e diferenciais espalhados, sem uma mensagem clara.',
+      'Página genérica, que poderia ser de qualquer empresa.',
     ],
     process: [
       {
-        title: 'Estrutura e mensagem',
+        title: 'Texto e páginas',
         description:
-          'Organizamos páginas, prioridades e conteúdo a partir do público, do posicionamento e do objetivo comercial do site.',
+          'Defino quais páginas entram e o que cada uma precisa dizer, a partir do público e do objetivo do site.',
       },
       {
-        title: 'Design responsivo',
+        title: 'Visual no celular e no computador',
         description:
-          'Construímos a interface para funcionar com consistência em celular e desktop, sem depender de um template genérico.',
+          'Desenho a interface para os dois tamanhos de tela, sem partir de um modelo pronto.',
       },
       {
-        title: 'Implementação e publicação',
+        title: 'Código e publicação',
         description:
-          'Entregamos a aplicação web preparada para indexação, desempenho, acessibilidade e continuidade do conteúdo.',
+          'Coloco o site no ar com título, descrição, sitemap e cuidados de velocidade e acessibilidade.',
       },
     ],
     faq: [
       {
-        question: 'Quanto tempo leva para desenvolver um site institucional?',
+        question: 'Quanto tempo leva para fazer um site institucional?',
         answer:
-          'O prazo depende da quantidade de páginas, do conteúdo disponível e do nível de personalização. O cronograma é definido depois de entender o escopo e as prioridades do projeto.',
+          'Depende do número de páginas, do material que vocês já têm e do quanto o visual foge do padrão. Os prazos dos planos de site estão em gandra.tech/precos. Fora disso, o cronograma vai na proposta.',
       },
       {
-        question: 'O site é preparado para aparecer no Google?',
+        question: 'O site fica preparado para aparecer no Google?',
         answer:
-          'A implementação inclui base técnica para indexação, metadados, estrutura semântica, sitemap e boas práticas de desempenho. Posicionamento orgânico também depende de conteúdo, autoridade e concorrência.',
+          'Sim, na parte técnica: títulos, descrição, estrutura das páginas, sitemap e velocidade. Aparecer bem também depende do conteúdo, da concorrência e do tempo. Eu não prometo posição.',
       },
       {
-        question: 'Vocês atendem empresas fora da cidade?',
+        question: 'Vocês atendem empresas fora de Vespasiano?',
         answer:
-          'Sim. O atendimento é remoto e os projetos podem ser conduzidos com empresas e profissionais em qualquer região do Brasil.',
+          'Sim. A base é em Vespasiano, na Grande BH, e o atendimento é remoto para empresas e profissionais em qualquer região do Brasil.',
       },
     ],
   },
   {
     slug: 'portfolios-profissionais',
-    localContext: 'Profissionais de Vespasiano e da Grande BH podem reunir projetos, trajetória e formas de contato em um portfólio acessível de qualquer lugar.',
+    localContext: 'Profissionais de Vespasiano e da Grande BH podem juntar trabalhos, trajetória e contato em um endereço só, aberto de qualquer lugar.',
     title: 'Portfólios profissionais',
-    shortDescription: 'Uma apresentação digital autoral para mostrar trabalho, trajetória e serviços.',
+    shortDescription: 'Página para mostrar trabalho, trajetória e como falar com você.',
     description:
-      'A Gandra Tecnologia cria portfólios profissionais para transformar experiência e projetos em uma presença digital clara, memorável e fácil de consultar.',
+      'Faço portfólios para reunir trabalhos, experiência e serviços em um endereço próprio, fácil de mandar para quem pediu.',
     idealFor:
-      'Profissionais liberais, especialistas e criadores que precisam apresentar trabalho, repertório e formas de contato.',
+      'Profissionais liberais, especialistas e criadores que precisam mostrar o trabalho e um jeito claro de entrar em contato.',
     deliverables: [
-      'Estrutura narrativa para destacar projetos e experiência.',
-      'Direção visual alinhada à personalidade profissional.',
-      'Galeria ou arquivo de trabalhos com navegação objetiva.',
-      'Experiência responsiva para leitura em celular e desktop.',
+      'Ordem de leitura para destacar projetos e experiência.',
+      'Visual alinhado ao jeito de trabalhar de quem está se apresentando.',
+      'Galeria ou lista de trabalhos com navegação simples.',
+      'Leitura confortável no celular e no computador.',
     ],
     relatedProjectSlug: 'telma-santos',
     relatedServiceSlugs: ['sites-institucionais', 'aplicacoes-web'],
-    seoTitle: 'Criação de Portfólios Profissionais Online',
+    seoTitle: 'Criação de Portfólio Profissional Online',
     seoDescription:
-      'Portfólios profissionais com design autoral, navegação responsiva e estrutura para apresentar serviços e projetos. Mostre seu trabalho e peça uma proposta.',
-    headline: 'Portfólios profissionais para apresentar trabalho, repertório e posicionamento.',
+      'Crio portfólios profissionais com visual próprio, leitura no celular e espaço para serviços e projetos. Mostre o trabalho e peça uma proposta de orçamento.',
+    headline: 'Portfólio para mostrar o trabalho e abrir conversa.',
     lead:
-      'Um bom portfólio não é apenas uma galeria. Ele organiza trajetória, projetos, serviços e contexto para que quem chega entenda rapidamente o valor do trabalho e encontre um caminho claro para entrar em contato.',
+      'Um portfólio útil não é só uma galeria. Ele conta a trajetória, mostra os projetos e deixa claro como contratar. Quem chega entende o trabalho e acha o contato.',
     painPoints: [
-      'Trabalhos relevantes espalhados entre redes sociais, PDFs e links soltos.',
-      'Dificuldade de apresentar experiência e serviços em uma narrativa única.',
-      'Portfólio visualmente genérico ou pouco confortável de consultar no celular.',
+      'Trabalhos espalhados entre rede social, PDF e link solto.',
+      'Dificuldade de explicar experiência e serviço no mesmo lugar.',
+      'Página genérica ou cansativa de ler no celular.',
     ],
     process: [
       {
-        title: 'Curadoria',
+        title: 'O que entra',
         description:
-          'Selecionamos o que precisa ser apresentado e definimos uma hierarquia que favoreça leitura, contexto e continuidade.',
+          'Escolhemos o que precisa aparecer e a ordem de leitura, para o visitante não se perder.',
       },
       {
-        title: 'Direção visual',
+        title: 'Visual',
         description:
-          'A interface é desenhada para reforçar a identidade profissional sem competir com os trabalhos apresentados.',
+          'A página ganha identidade sem competir com os trabalhos que estão sendo mostrados.',
       },
       {
         title: 'Publicação',
         description:
-          'O portfólio é implementado de forma responsiva, com estrutura técnica para compartilhamento, indexação e manutenção.',
+          'O portfólio vai ao ar no celular e no computador, com título, compartilhamento e espaço para novos trabalhos.',
       },
     ],
     faq: [
       {
         question: 'O portfólio pode ter domínio próprio?',
         answer:
-          'Sim. O projeto pode ser publicado em domínio próprio, com configuração de metadados, compartilhamento social e páginas específicas para trabalhos ou serviços.',
+          'Sim. Publico no domínio de vocês, com título, descrição, imagem de compartilhamento e páginas extras se o trabalho pedir.',
       },
       {
         question: 'Preciso ter todos os textos e projetos prontos antes de começar?',
         answer:
-          'Não necessariamente. O levantamento inicial ajuda a definir o que já existe, o que precisa ser organizado e quais materiais faltam antes da implementação.',
+          'Não. Na primeira conversa eu vejo o que já existe, o que falta organizar e o que ainda precisa ser escrito ou fotografado.',
       },
       {
-        question: 'É possível adicionar novos trabalhos depois?',
+        question: 'Dá para incluir trabalhos novos depois?',
         answer:
-          'Sim. A estrutura pode ser planejada para receber novos projetos sem comprometer a navegação ou a consistência visual.',
+          'Sim. A estrutura pode nascer pronta para receber projetos novos sem bagunçar a navegação.',
       },
     ],
   },
   {
     slug: 'sistemas-sob-medida',
-    localContext: 'Empresas de Vespasiano e da Grande BH podem mapear controles feitos em planilhas e avaliar quais rotinas vale reunir em um sistema próprio.',
+    localContext: 'Empresas de Vespasiano e da Grande BH podem olhar o que hoje está em planilha e decidir o que vale juntar em um sistema próprio.',
     title: 'Sistemas sob medida',
-    shortDescription:
-      'Software para organizar a operação interna, dashboards, fluxos de trabalho e regras de negócio.',
+    shortDescription: 'Sistema próprio para a operação que hoje vive em planilha e retrabalho.',
     description:
-      'A Gandra Tecnologia desenvolve sistemas sob medida para a operação interna de empresas, organizando gestão, dashboards, fluxos de trabalho e regras de negócio em experiências web alinhadas ao processo real.',
+      'Faço sistemas para a operação interna: cadastro, permissão, painel e as regras que o software pronto não cobre.',
     idealFor:
-      'Empresas com processos próprios, regras de negócio específicas ou necessidade de integrar operação e informação.',
+      'Empresas com processo próprio, regra específica ou informação espalhada em várias ferramentas.',
     deliverables: [
-      'Entendimento do processo e definição do escopo do produto.',
-      'Modelagem de fluxos, permissões e experiências de uso.',
-      'Implementação web orientada ao contexto operacional.',
-      'Evolução planejada conforme as prioridades do negócio.',
+      'Conversa sobre o processo e o recorte da primeira versão.',
+      'Telas, fluxos e permissões de quem vai usar.',
+      'Sistema web feito para o dia a dia da operação.',
+      'Próximas etapas combinadas depois que o uso real aparecer.',
     ],
     relatedProjectSlug: 'sgs',
     relatedServiceSlugs: ['aplicacoes-web', 'automacao-de-processos-e-integracoes'],
     seoTitle: 'Desenvolvimento de Sistemas Sob Medida',
     seoDescription:
-      'Desenvolvemos sistemas sob medida para processos, permissões, dashboards e rotinas empresariais. Organize sua operação com software próprio. Solicite proposta.',
-    headline: 'Sistemas sob medida para processos que não cabem em software genérico.',
+      'Desenvolvo sistemas sob medida para processo, permissão, painel e rotina da empresa. Organize a operação com software próprio. Peça uma proposta de projeto.',
+    headline: 'Sistema sob medida quando o software pronto não serve.',
     lead:
-      'Quando a operação depende de regras, documentos, aprovações, indicadores ou fluxos muito específicos, adaptar o negócio a uma ferramenta pronta pode criar mais atrito. Um sistema sob medida parte do processo real e evolui conforme a prioridade da empresa.',
+      'Quando a operação depende de regra, documento, aprovação ou indicador específico, adaptar o trabalho a uma ferramenta pronta costuma gerar improviso. Eu parto do processo real e avanço por etapas.',
     painPoints: [
-      'Planilhas e ferramentas isoladas usadas para controlar uma mesma operação.',
-      'Processos dependentes de conferência manual, retrabalho ou informações duplicadas.',
-      'Software pronto que exige contornos porque não representa as regras do negócio.',
+      'A mesma operação controlada em planilha e em ferramenta solta.',
+      'Conferência manual, retrabalho ou dado digitado duas vezes.',
+      'Software pronto que obriga a contornar a regra do negócio.',
     ],
     process: [
       {
-        title: 'Mapeamento da operação',
+        title: 'Como a operação funciona',
         description:
-          'Levantamos usuários, etapas, permissões, dados e exceções antes de transformar o processo em telas e regras.',
+          'Levanto quem usa, quais etapas existem, quem pode ver o quê e onde estão as exceções, antes de desenhar tela.',
       },
       {
-        title: 'Produto e arquitetura',
+        title: 'Primeira versão e estrutura',
         description:
-          'Definimos fluxos principais, modelo de informação e prioridades para construir uma base que possa evoluir sem perder controle.',
+          'Defino os fluxos principais e o que precisa ficar gravado, para o sistema poder crescer sem perder o controle.',
       },
       {
-        title: 'Entrega incremental',
+        title: 'Entrega por etapas',
         description:
-          'A implementação é organizada por etapas verificáveis, permitindo validar o produto com o contexto real de uso.',
+          'Cada etapa pode ser testada no uso real, antes de abrir a próxima frente.',
       },
     ],
     faq: [
       {
-        question: 'Quando vale a pena desenvolver um sistema sob medida?',
+        question: 'Quando vale a pena fazer um sistema sob medida?',
         answer:
-          'Faz sentido quando o processo é específico, há muita adaptação manual nas ferramentas atuais ou o software pronto limita regras importantes da operação.',
+          'Quando o processo é específico, quando a equipe adapta demais a ferramenta atual ou quando o software pronto impede uma regra importante da operação.',
       },
       {
-        question: 'O sistema pode ter diferentes níveis de acesso?',
+        question: 'O sistema pode ter níveis diferentes de acesso?',
         answer:
-          'Sim. Perfis, permissões e regras de acesso podem fazer parte da arquitetura quando o processo exige separação de responsabilidades.',
+          'Sim. Perfil e permissão entram quando cada pessoa precisa ver ou alterar só a parte que lhe cabe.',
       },
       {
-        question: 'É possível começar por uma versão menor e evoluir depois?',
+        question: 'Dá para começar menor e crescer depois?',
         answer:
-          'Sim. Um escopo inicial bem definido permite validar os fluxos mais importantes primeiro e planejar novas etapas conforme o uso e as prioridades do negócio.',
+          'Sim. Uma primeira versão bem recortada testa o fluxo principal. As etapas seguintes entram conforme o uso e a prioridade.',
       },
     ],
   },
   {
     slug: 'aplicacoes-web',
-    localContext: 'Negócios da Grande BH que atendem pelo navegador podem planejar áreas de clientes e ferramentas de uso recorrente com uma equipe remota.',
+    localContext: 'Negócios da Grande BH que atendem pelo navegador podem planejar área de cliente ou ferramenta de uso diário, com conversa remota.',
     title: 'Aplicações web',
-    shortDescription:
-      'Produtos e experiências acessados pelo navegador por clientes, equipes ou usuários finais.',
+    shortDescription: 'Ferramenta no navegador para cliente, equipe ou os dois.',
     description:
-      'A Gandra Tecnologia cria aplicações web para entregar produtos e experiências acessadas pelo navegador, com interface voltada a clientes ou usuários finais.',
+      'Faço aplicações web: o produto ou a ferramenta que a pessoa abre no navegador, sem instalar programa.',
     idealFor:
-      'Negócios que precisam oferecer uma ferramenta digital, uma área de trabalho ou uma experiência interativa na web.',
+      'Negócios que precisam oferecer uma ferramenta, uma área de trabalho ou um fluxo interativo na internet.',
     deliverables: [
-      'Definição da jornada principal e das informações necessárias.',
-      'Interface para tarefas frequentes e diferentes tamanhos de tela.',
-      'Construção do front-end e integração com os serviços necessários.',
-      'Base técnica preparada para manutenção e novas etapas.',
+      'Definição da tarefa principal e dos dados que ela usa.',
+      'Interface para o uso frequente, no celular e no computador.',
+      'Front-end e ligação com os serviços que o produto precisa.',
+      'Código organizado para manutenção e próximas etapas.',
     ],
     relatedProjectSlug: 'sgs',
     relatedServiceSlugs: ['sistemas-sob-medida', 'automacao-de-processos-e-integracoes'],
-    seoTitle: 'Desenvolvimento de Aplicações Web Sob Medida',
+    seoTitle: 'Desenvolvimento de Aplicações Web',
     seoDescription:
-      'Criamos aplicações web responsivas para áreas de cliente, ferramentas internas e produtos digitais, com foco em usabilidade e evolução. Apresente seu projeto.',
-    headline:
-      'Aplicações web para produtos, áreas de cliente e operações acessadas pelo navegador.',
+      'Crio aplicações web para área de cliente, ferramenta interna e produto digital, com uso no celular e espaço para crescer. Conte o projeto e peça uma proposta.',
+    headline: 'Aplicação web para produto, área de cliente ou operação.',
     lead:
-      'Aplicações web combinam interface, regras e integrações em uma experiência acessível pelo navegador. O projeto pode atender usuários externos, equipes internas ou ambos, sempre partindo das tarefas que precisam ser resolvidas com clareza.',
+      'Aplicação web junta tela, regra e integração no navegador. Pode atender cliente, equipe interna ou os dois. O ponto de partida é a tarefa que precisa ficar clara.',
     painPoints: [
-      'Processo que precisa sair de planilhas ou ferramentas improvisadas.',
-      'Produto digital que precisa funcionar em diferentes dispositivos sem instalação local.',
-      'Jornada de usuário fragmentada entre várias ferramentas e etapas manuais.',
+      'Processo que ainda depende de planilha ou ferramenta improvisada.',
+      'Produto que precisa funcionar em vários aparelhos, sem instalação.',
+      'Uso espalhado em várias ferramentas e etapas manuais.',
     ],
     process: [
       {
-        title: 'Jornada principal',
+        title: 'A tarefa principal',
         description:
-          'Definimos quem usa o produto, quais tarefas são prioritárias e quais informações precisam estar disponíveis em cada etapa.',
+          'Defino quem usa, o que essa pessoa precisa fazer primeiro e quais dados entram em cada etapa.',
       },
       {
-        title: 'Interface e integrações',
+        title: 'Tela e integração',
         description:
-          'A aplicação é desenhada para o fluxo real e conectada aos serviços necessários por APIs, autenticação ou outras integrações.',
+          'Desenho o fluxo real e ligo a aplicação aos serviços necessários, por API, login ou outro meio que o projeto tiver.',
       },
       {
-        title: 'Base para evolução',
+        title: 'Base para continuar',
         description:
-          'A implementação considera manutenção, observabilidade e crescimento do produto conforme novas necessidades aparecem.',
+          'O código fica pronto para manutenção e para as necessidades que aparecerem depois do primeiro uso.',
       },
     ],
     faq: [
       {
         question: 'Aplicação web é a mesma coisa que um site?',
         answer:
-          'Não. Um site normalmente apresenta conteúdo e conduz o visitante, enquanto uma aplicação web executa tarefas, manipula dados e oferece fluxos de uso mais interativos.',
+          'Não. O site apresenta conteúdo e leva ao contato. A aplicação executa tarefa, grava dado e tem fluxo de uso mais longo.',
       },
       {
-        question: 'A aplicação pode funcionar no celular?',
+        question: 'A aplicação funciona no celular?',
         answer:
-          'Sim. A experiência pode ser planejada para telas menores desde o início, respeitando as tarefas e limitações de uso em dispositivos móveis.',
+          'Sim. Posso planejar a tela menor desde o início, de acordo com a tarefa que a pessoa faz no aparelho.',
       },
       {
-        question: 'É possível integrar a aplicação com outros sistemas?',
+        question: 'Dá para ligar a aplicação a outros sistemas?',
         answer:
-          'Sim, quando os sistemas envolvidos disponibilizam APIs, webhooks ou outros meios de integração adequados ao projeto.',
+          'Sim, quando os sistemas envolvidos oferecem API, webhook ou outro meio de integração adequado ao projeto.',
       },
     ],
   },
   {
     slug: 'automacao-de-processos-e-integracoes',
-    localContext: 'Equipes de Vespasiano e da Grande BH podem identificar tarefas repetitivas entre planilhas e sistemas e avaliar integrações para reduzir retrabalho.',
+    localContext: 'Equipes de Vespasiano e da Grande BH podem listar a tarefa repetida entre planilha e sistema e ver o que vale automatizar.',
     title: 'Automação de processos e integrações',
-    shortDescription:
-      'Conexão de ferramentas e sistemas para automatizar rotinas e sincronizar dados entre etapas.',
+    shortDescription: 'Ligar ferramentas para a equipe parar de copiar dado na mão.',
     description:
-      'A Gandra Tecnologia conecta ferramentas e sistemas para eliminar tarefas manuais repetitivas e sincronizar dados entre etapas do negócio.',
+      'Ligo ferramentas e sistemas para cortar tarefa repetida e manter o dado igual nas etapas do trabalho.',
     idealFor:
-      'Empresas que usam diferentes ferramentas e precisam conectar rotinas, informações e etapas operacionais.',
+      'Empresas que usam várias ferramentas e precisam que elas troquem informação sem copiar e colar.',
     deliverables: [
-      'Integrações via API e webhooks.',
-      'Automação de rotinas administrativas e operacionais.',
-      'Sincronização entre sistemas e planilhas.',
-      'Pipelines de dados e relatórios automáticos.',
+      'Integração por API e webhook.',
+      'Rotina administrativa ou operacional rodando sozinha.',
+      'Sincronização entre sistema e planilha.',
+      'Relatório ou envio de dado em horário combinado.',
     ],
     relatedServiceSlugs: ['sistemas-sob-medida', 'aplicacoes-web'],
     seoTitle: 'Automação de Processos e Integrações',
     seoDescription:
-      'Automatize processos empresariais e conecte APIs, sistemas, planilhas e rotinas com integrações sob medida. Reduza tarefas manuais. Fale sobre seu projeto.',
-    headline: 'Automação de processos para reduzir tarefas manuais e conectar ferramentas.',
+      'Automatizo rotina e ligo API, sistema, planilha e ferramenta com integração sob medida. Menos tarefa manual no dia a dia. Conte o processo e peça uma proposta.',
+    headline: 'Automação para cortar tarefa manual e ligar ferramentas.',
     lead:
-      'Automação faz sentido quando uma equipe repete os mesmos passos, copia dados entre sistemas ou depende de conferências manuais para manter a operação atualizada. O objetivo é remover atrito sem criar uma solução mais difícil de manter do que o processo original.',
+      'Automação faz sentido quando a equipe repete o mesmo passo, copia dado de um sistema para outro ou confere tudo na mão. O objetivo é tirar o atrito sem criar uma rotina mais difícil de manter do que a original.',
     painPoints: [
-      'Dados copiados manualmente entre planilhas, sistemas e plataformas.',
-      'Rotinas repetitivas que consomem tempo e aumentam a chance de inconsistência.',
-      'Ferramentas que funcionam bem isoladamente, mas não trocam informações entre si.',
+      'Dado copiado na mão entre planilha, sistema e plataforma.',
+      'Rotina repetida que toma tempo e aumenta erro.',
+      'Ferramenta que funciona sozinha, mas não conversa com a outra.',
     ],
     process: [
       {
-        title: 'Mapeamento da rotina',
+        title: 'A rotina como ela é',
         description:
-          'Identificamos entradas, saídas, responsáveis, exceções e pontos em que a automação realmente reduz trabalho manual.',
+          'Mapeio entrada, saída, responsável, exceção e o ponto em que a automação realmente tira trabalho manual.',
       },
       {
-        title: 'Integração segura',
+        title: 'Ligação entre as ferramentas',
         description:
-          'Conectamos serviços por APIs, webhooks ou outros mecanismos suportados, respeitando autenticação e limites de cada plataforma.',
+          'Conecto os serviços por API, webhook ou outro meio que a plataforma ofereça, com login e limite de cada uma.',
       },
       {
-        title: 'Validação e monitoramento',
+        title: 'Teste e acompanhamento',
         description:
-          'A automação é testada com cenários reais e preparada para lidar com falhas, reprocessamentos e mudanças de integração.',
+          'A rotina é testada com caso real e preparada para falha, nova tentativa e mudança na integração.',
       },
     ],
     faq: [
       {
-        question: 'Que tipos de processo podem ser automatizados?',
+        question: 'Que tipo de processo pode ser automatizado?',
         answer:
-          'Rotinas de sincronização de dados, notificações, geração de relatórios, atualização de registros e integração entre sistemas são exemplos comuns. A viabilidade depende das ferramentas envolvidas.',
+          'Sincronizar dado, avisar alguém, gerar relatório, atualizar cadastro e ligar um sistema ao outro são exemplos comuns. A viabilidade depende das ferramentas envolvidas.',
       },
       {
         question: 'Vocês integram sistemas por API?',
         answer:
-          'Sim. Quando os serviços oferecem APIs ou webhooks adequados, a integração pode ser projetada para trocar dados e acionar rotinas automaticamente.',
+          'Sim. Quando o serviço oferece API ou webhook adequado, a integração pode trocar dado e disparar a rotina sozinha.',
       },
       {
         question: 'Automação substitui um sistema sob medida?',
         answer:
-          'Nem sempre. Às vezes basta conectar ferramentas existentes; em outros casos, o processo precisa de uma aplicação própria. A decisão depende da regra de negócio, volume e manutenção esperada.',
+          'Nem sempre. Às vezes basta ligar o que já existe. Em outros casos o processo pede uma aplicação própria. A decisão depende da regra, do volume e da manutenção.',
       },
     ],
   },

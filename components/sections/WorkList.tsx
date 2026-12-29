@@ -159,14 +159,14 @@ export default function WorkList() {
       <div className="m-shell m-works__head">
         <div className="m-section-head mono">
           <span>(02) Trabalhos selecionados</span>
-          <span>Cada case reúne contexto, decisões de projeto e o site no ar.</span>
+          <span>Cada case traz o contexto, as decisões e o site no ar.</span>
           <span className="work-list__aside">
             <span className="work-list__count">({pad(projects.length)})</span>
           </span>
         </div>
         <div className="m-works__title-row">
           <h2 id="works-title" className="m-display m-works__title">
-            Projetos com <em className="m-italic">direção</em> e código.
+            Sites e sistemas <em className="m-italic">publicados.</em>
           </h2>
           <Link href="/trabalhos" prefetch={false} className="m-link work-list__archive" data-cursor="Arquivo">
             Ver arquivo completo <span aria-hidden="true">↗</span>

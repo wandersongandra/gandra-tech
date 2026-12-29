@@ -3,27 +3,27 @@
     {
       "slug": "sites-institucionais",
       "title": "Sites institucionais",
-      "shortDescription": "Presença digital profissional para explicar o negócio e gerar confiança."
+      "shortDescription": "Site da empresa, com serviços, contato e leitura fácil no celular."
     },
     {
       "slug": "portfolios-profissionais",
       "title": "Portfólios profissionais",
-      "shortDescription": "Uma apresentação digital autoral para mostrar trabalho, trajetória e serviços."
+      "shortDescription": "Página para mostrar trabalho, trajetória e como falar com você."
     },
     {
       "slug": "sistemas-sob-medida",
       "title": "Sistemas sob medida",
-      "shortDescription": "Software para organizar a operação interna, dashboards, fluxos de trabalho e regras de negócio."
+      "shortDescription": "Sistema próprio para a operação que hoje vive em planilha e retrabalho."
     },
     {
       "slug": "aplicacoes-web",
       "title": "Aplicações web",
-      "shortDescription": "Produtos e experiências acessados pelo navegador por clientes, equipes ou usuários finais."
+      "shortDescription": "Ferramenta no navegador para cliente, equipe ou os dois."
     },
     {
       "slug": "automacao-de-processos-e-integracoes",
       "title": "Automação de processos e integrações",
-      "shortDescription": "Conexão de ferramentas e sistemas para automatizar rotinas e sincronizar dados entre etapas."
+      "shortDescription": "Ligar ferramentas para a equipe parar de copiar dado na mão."
     }
   ],
   "projects": [
@@ -32,14 +32,14 @@
       "name": "SGS Segurança",
       "category": "Plataforma digital",
       "year": "2026",
-      "overview": "Plataforma digital de segurança do trabalho concebida para centralizar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências."
+      "overview": "Plataforma de segurança do trabalho para juntar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências."
     },
     {
       "slug": "telma-santos",
       "name": "Portfólio Telma Santos",
       "category": "Portfólio profissional",
       "year": "2026",
-      "overview": "Projeto de portfólio desenvolvido para apresentar trabalho, identidade visual e serviços."
+      "overview": "Portfólio para apresentar o trabalho, a identidade visual e os serviços de Telma Santos."
     },
     {
       "slug": "gisley-nunes-imoveis",
@@ -53,7 +53,7 @@
       "name": "AJN Consultoria e Engenharia",
       "category": "Site institucional",
       "year": "2026",
-      "overview": "Reconstrução do site institucional da AJN, migrando a estrutura legada em WordPress para páginas estáticas em Astro, com catálogo de serviços, conteúdo técnico e blog."
+      "overview": "Reconstrução do site da AJN: saiu do WordPress e foi para páginas estáticas em Astro, com serviços, conteúdo técnico e blog."
     },
     {
       "slug": "laboratorio-dental-araujo",

@@ -9,12 +9,12 @@
 export const siteName = 'Gandra Tecnologia'
 export const brandName = 'Gandra Tech'
 export const siteUrl = 'https://gandra.tech'
-export const siteTitle = 'Sites e Sistemas Web em Vespasiano | Gandra Tech'
+export const siteTitle = 'Criação de Sites em Vespasiano e BH | Gandra Tech'
 export const siteDescription =
-  'Criação de sites, sistemas sob medida e automações em Vespasiano e Grande BH, com atendimento em todo o Brasil. Conheça os projetos e solicite um orçamento.'
+  'Crio sites, portfólios, sistemas sob medida e automações em Vespasiano, na Grande BH, com atendimento em todo o Brasil. Veja os trabalhos e peça um orçamento.'
 // Atualizar somente quando o conteúdo público ou seus metadados mudarem.
 // Não usar a data do build: um deploy sem alteração editorial não é modificação.
-export const siteLastModified = '2026-12-28'
+export const siteLastModified = '2026-12-29'
 
 export const contactEmail = 'contato@gandra.tech'
 export const contactSubject = 'Novo projeto - Gandra Tecnologia'
@@ -33,9 +33,9 @@ export const whatsappUrl = whatsappLink(whatsappGreeting)
 
 /** Orientações práticas exibidas na página de contato. */
 export const contactNotes = [
-  'Conte o que precisa resolver.',
-  'Traga referências, se tiver.',
-  'Indique prioridades ou datas importantes.',
+  'Diga o que precisa resolver.',
+  'Mande referências, se tiver.',
+  'Avise se houver data ou prioridade.',
 ]
 
 export type SocialLink = {

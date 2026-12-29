@@ -26,7 +26,7 @@ export default function Home() {
           {
             '@context': 'https://schema.org',
             '@type': 'WebPage',
-            name: 'Gandra Tecnologia — Sites, sistemas e automações sob medida',
+            name: 'Gandra Tecnologia: sites, sistemas e automações sob medida',
             url: siteUrl,
             description: siteDescription,
             inLanguage: 'pt-BR',

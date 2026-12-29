@@ -138,18 +138,18 @@ export default function Services() {
       <div className="m-shell">
         <div className="m-section-head mono">
           <span>(01) Serviços</span>
-          <span>Do primeiro rabisco ao produto no ar</span>
+          <span>Do pedido ao site no ar</span>
           <span aria-hidden="true">{String(services.length).padStart(2, '0')} frentes</span>
         </div>
 
         <div className="m-services__intro">
           <h2 id="services-title" className="m-display m-services__title">
-            Sites, sistemas, automações e aplicações web para colocar negócios em{' '}
-            <em className="m-italic">movimento.</em>
+            Sites, sistemas, automações e aplicações web para empresas em todo o{' '}
+            <em className="m-italic">Brasil.</em>
           </h2>
           <p className="m-services__desc">
-            Experiências digitais para empresas, profissionais e empreendedores em todo o Brasil,
-            com atendimento remoto e uma abordagem que conecta estratégia, design e engenharia.
+            Atendo empresas, profissionais e quem está começando, de Vespasiano e da Grande BH
+            até qualquer cidade do país. Cada serviço tem página própria, com o que entra e para quem serve.
           </p>
         </div>
 
@@ -185,7 +185,7 @@ export default function Services() {
         </div>
 
         <div className="m-services__footer">
-          <p className="m-services__footnote">Precisa tirar um projeto do papel?</p>
+          <p className="m-services__footnote">Quer conversar sobre um projeto?</p>
           <div className="m-services__ctas">
             <Link href="/servicos" prefetch={false} className="m-link">
               Conheça cada serviço <span aria-hidden="true">→</span>

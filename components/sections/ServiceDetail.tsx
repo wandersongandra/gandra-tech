@@ -38,7 +38,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
           <p className="service-detail__label">ATENDIMENTO</p>
           <h2 id="atendimento-title">Vespasiano, Grande BH e todo o Brasil.</h2>
           <p className="service-detail__copy">{service.localContext}</p>
-          <p>O atendimento é remoto, com alinhamento de escopo e proposta para cada projeto.</p>
+          <p>O atendimento é remoto. Eu alinho o escopo e envio proposta para cada projeto.</p>
         </section>
 
         <section className="service-detail__section" aria-labelledby="problemas-title">
@@ -53,7 +53,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
         <section className="service-detail__section" aria-labelledby="processo-title">
           <p className="service-detail__label">COMO ESTRUTURAMOS</p>
-          <h2 id="processo-title">Do contexto à implementação.</h2>
+          <h2 id="processo-title">Do pedido ao código no ar.</h2>
           <ol className="service-detail__steps">
             {service.process.map((step, index) => (
               <li key={step.title}>
@@ -124,10 +124,9 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
         <section className="service-detail__contact">
           <p className="service-detail__label">NOVO PROJETO</p>
-          <h2>Tem um contexto parecido com esse?</h2>
+          <h2>Tem um pedido parecido com este?</h2>
           <p>
-            Conte o que precisa ser resolvido. O primeiro passo é entender o cenário antes de
-            definir escopo, prazo e tecnologia.
+            Conte o que precisa resolver. Primeiro eu entendo o cenário. Depois vêm escopo, prazo e tecnologia.
           </p>
           <Link href={`/contato?servico=${service.slug}#orcamento`} prefetch={false} className="link-arrow service-detail__primary-cta">
             Falar sobre o projeto ↗

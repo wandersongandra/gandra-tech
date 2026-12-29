@@ -202,10 +202,10 @@ export default function ContactBrief() {
       <div className="container cp-brief__layout">
         <div className="cp-brief__intro">
           <span className="cp-grid__label">SEU PRÓXIMO PROJETO / 01</span>
-          <h2 id="cp-brief-title">Vamos começar <em>pelo essencial.</em></h2>
+          <h2 id="cp-brief-title">Pode começar <em>pelo essencial.</em></h2>
           <p>
-            Você não precisa ter um briefing pronto. Conte o que pretende resolver;
-            nós alinhamos o escopo na conversa.
+            Você não precisa de um briefing pronto. Conte o que pretende resolver;
+            eu fecho o escopo na conversa.
           </p>
           <p className="cp-brief__response-time">Respondo em até 1 dia útil.</p>
           <div className="cp-brief__guidance">
@@ -244,8 +244,8 @@ export default function ContactBrief() {
               <div>
                 <span className="cp-grid__label">CASE QUE INSPIROU SEU CONTATO</span>
                 <p>
-                  <strong>{brief.referenceName}</strong> será citado como referência na sua mensagem.
-                  Podemos conversar sobre necessidades semelhantes, com uma solução própria para o seu negócio.
+                  <strong>{brief.referenceName}</strong> entra como referência na sua mensagem.
+                  Dá para conversar sobre um pedido parecido, com solução própria para o seu negócio.
                 </p>
               </div>
               <button

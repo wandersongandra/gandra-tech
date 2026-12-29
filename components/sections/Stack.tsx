@@ -88,11 +88,11 @@ export default function Stack() {
       <div className="m-shell">
         <div className="m-section-head mono">
           <span>(04) Stack</span>
-          <span>Só o que já usamos nos projetos</span>
+          <span>Só o que já usei nos projetos</span>
           <span aria-hidden="true">{String(stackItems.length).padStart(2, '0')} tecnologias</span>
         </div>
         <h2 id="stack-title" className="m-display m-stack__title">
-          As tecnologias com que <em className="m-italic">construímos.</em>
+          As tecnologias com que <em className="m-italic">eu construo.</em>
         </h2>
         <ul className="m-stack__index">
           {stackGroups.map((group) => (

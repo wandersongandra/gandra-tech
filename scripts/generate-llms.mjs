@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { siteDescription, siteName, brandName, siteUrl, contactEmail } from '../lib/site.ts'
+import { siteDescription, siteName, siteUrl, contactEmail } from '../lib/site.ts'
 import { siteCatalog } from '../lib/site-catalog.ts'
 import { contactSteps } from '../lib/process.ts'
 import { addOns, formatPrice, monthlyPlans, plans, pricingTerms, pricingUpdatedAt } from '../lib/pricing.ts'
@@ -19,8 +19,8 @@ const lines = [
   '',
   '## Sobre',
   '',
-  `${brandName} é um estúdio de software digital com base em Vespasiano, na Grande BH, e atendimento remoto em todo o Brasil.`,
-  'O trabalho combina direção visual, engenharia web e produtos digitais sob medida.',
+  `${siteName} é o trabalho de Wanderson Rodrigues Gandra, com base em Vespasiano, Minas Gerais (Grande BH), e atendimento remoto em todo o Brasil.`,
+  'Faço sites institucionais, portfólios, sistemas sob medida, aplicações web e automações.',
   '',
   `- Site: ${siteUrl}`,
   '- Base: Vespasiano, Minas Gerais (Grande BH)',
@@ -51,7 +51,7 @@ const lines = [
   `- Serviços: ${siteUrl}/servicos`,
   `- Preços: ${siteUrl}/precos`,
   `- Trabalhos: ${siteUrl}/trabalhos`,
-  `- Orçamento: ${siteUrl}/contato#orcamento — formulário para explicar objetivo, contexto e referências do projeto.`,
+  `- Orçamento: ${siteUrl}/contato#orcamento. Formulário para explicar objetivo, contexto e referências do projeto.`,
   `- Sitemap: ${siteUrl}/sitemap.xml`,
   `- Políticas: ${siteUrl}/politica-de-privacidade, ${siteUrl}/politica-de-cookies e ${siteUrl}/termos-de-uso`,
   '',

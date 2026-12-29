@@ -4,7 +4,7 @@
  * originalmente em /contato.
  */
 export const contactSteps = [
-  'Você envia o contexto e o objetivo do projeto.',
-  'Retornamos com perguntas de alinhamento de escopo.',
-  'Você recebe uma proposta com escopo, etapas e investimento.',
+  'Você conta o que precisa e o objetivo do projeto.',
+  'Eu volto com perguntas para fechar o escopo.',
+  'Você recebe uma proposta com etapas, prazo e valor.',
 ] as const

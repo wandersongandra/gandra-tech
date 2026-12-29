@@ -29,7 +29,7 @@ export function composeContactBrief(fields: ContactBriefFields) {
     : 'Pedido de orçamento | Gandra Tech'
 
   const body = [
-    'Olá, equipe Gandra Tecnologia!',
+    'Olá! Vim pelo site da Gandra Tecnologia.',
     '',
     'Gostaria de conversar sobre um projeto e solicitar uma proposta.',
     `Serviço de interesse: ${service?.title ?? 'Ainda estou definindo'}`,

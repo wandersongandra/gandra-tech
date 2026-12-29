@@ -35,7 +35,7 @@ export function createPageMetadata({
       siteName,
       title: fullTitle,
       description,
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: `${siteName} — ${title}` }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: `${siteName}: ${title}` }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -56,7 +56,12 @@ export function createServiceJsonLd(service: Service) {
     description: service.description,
     url: `${siteUrl}/servicos/${service.slug}`,
     provider: { '@id': `${siteUrl}#organization` },
-    areaServed: { '@type': 'Country', name: 'Brasil' },
+    areaServed: [
+      { '@type': 'City', name: 'Vespasiano' },
+      { '@type': 'City', name: 'Belo Horizonte' },
+      { '@type': 'AdministrativeArea', name: 'Minas Gerais' },
+      { '@type': 'Country', name: 'Brasil' },
+    ],
     availableLanguage: 'pt-BR',
   }
 }

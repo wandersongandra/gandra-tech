@@ -5,21 +5,21 @@ import { withGsap } from '@/lib/gsap'
 
 const capabilities = [
   {
-    title: 'Clareza para comunicar',
-    description: 'Sites e portfólios que organizam a mensagem e apresentam o trabalho.',
+    title: 'Site e portfólio',
+    description: 'Páginas que explicam o negócio e mostram o trabalho.',
   },
   {
-    title: 'Processos para operar',
-    description: 'Sistemas sob medida alinhados às regras e rotinas da empresa.',
+    title: 'Sistema sob medida',
+    description: 'Software alinhado à regra e à rotina da empresa.',
   },
   {
-    title: 'Produtos para evoluir',
-    description: 'Aplicações web construídas para uso recorrente e novas etapas.',
+    title: 'Aplicação e automação',
+    description: 'Ferramenta no navegador e rotina que deixa de ser manual.',
   },
 ]
 
 const statement =
-  'Antes de escolher a tecnologia, entendemos o que precisa ser comunicado, simplificado ou colocado para funcionar melhor. A solução nasce desse contexto e evolui com o negócio.'
+  'Antes de escolher a tecnologia, eu pergunto o que precisa ser dito, simplificado ou colocado para funcionar. O trabalho sai desse contexto e acompanha o negócio.'
 
 /**
  * Manifesto. O texto já está completo e legível no HTML; com movimento
@@ -67,11 +67,11 @@ export default function Manifesto() {
       <div className="m-shell">
         <div className="m-section-head mono">
           <span>(03) Abordagem</span>
-          <span>Da ideia ao produto no ar</span>
+          <span>Do pedido ao site no ar</span>
           <span aria-hidden="true">Atendimento remoto / Brasil</span>
         </div>
         <h2 id="manifesto-title" className="m-manifesto__title mono">
-          Produtos digitais que fazem sentido para o negócio.
+          Trabalho feito para o dia a dia do negócio.
         </h2>
         <p className="m-manifesto__statement">
           {statement.split(' ').map((word, index) => (

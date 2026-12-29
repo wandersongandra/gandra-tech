@@ -15,7 +15,7 @@ export default function Hero() {
     <section className="m-hero" aria-labelledby="hero-title">
       <div className="m-hero__meta mono">
         <span className="m-hero__meta-item">(GT—26)</span>
-        <span className="m-hero__meta-item">Estúdio de software digital</span>
+        <span className="m-hero__meta-item">Sites e sistemas · Vespasiano</span>
         <span className="m-hero__meta-item m-hero__meta-item--hide-sm">Atendimento remoto · Brasil</span>
         <LocalClock className="m-hero__meta-item m-hero__meta-item--hide-sm" />
       </div>
@@ -25,16 +25,16 @@ export default function Hero() {
           as="h1"
           id="hero-title"
           className="m-hero__title"
-          text="Sites e sistemas sob medida para negócios que querem evoluir."
-          accent={['evoluir']}
+          text="Sites e sistemas sob medida para empresas em todo o Brasil."
+          accent={['Brasil']}
           delay={0.05}
           step={0.045}
         />
 
         <div className="m-hero__aside">
           <p className="m-hero__lead">
-            Criamos sites para apresentar seu negócio, sistemas para organizar a operação e
-            automações para reduzir tarefas manuais. Base em Vespasiano, com atendimento em todo o Brasil.
+            Faço sites para apresentar o negócio, sistemas para organizar a operação e
+            automações para cortar tarefa manual. Base em Vespasiano, com atendimento em todo o Brasil.
           </p>
           <div className="m-hero__actions">
             <MagneticButton strength={0.25}>

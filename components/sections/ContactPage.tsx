@@ -27,11 +27,10 @@ export default function ContactPage() {
             duration={0.95}
             animateOpacity={false}
           >
-            Vamos conversar sobre seu site, sistema ou automação.
+            Conte o site, o sistema ou a automação que você precisa.
           </WordReveal>
           <FadeIn as="p" className="cp-hero__sub" trigger="load" delay={0.3} y={20} duration={0.7} animateOpacity={false}>
-            Conta o que você tem em mente. A gente responde com atenção — sem roteiro de vendas,
-            sem promessa vazia.
+            Escreva do seu jeito. Eu leio o pedido e respondo em até 1 dia útil.
           </FadeIn>
           <a href="#orcamento" className="cp-hero__brief-link">
             Preencha o formulário de orçamento ↓
@@ -92,7 +91,7 @@ export default function ContactPage() {
             <div className="cp-grid__col">
               <div className="cp-grid__label">LOCALIZAÇÃO</div>
               <p className="cp-grid__location">
-                Vespasiano — MG<br />
+                Vespasiano, MG<br />
                 Atendimento remoto em todo o Brasil
               </p>
               <div className="cp-grid__label" style={{ marginTop: 40 }}>DISPONIBILIDADE</div>
@@ -128,8 +127,8 @@ export default function ContactPage() {
         <div className="container">
           <div className="cp-faq__intro">
             <div className="cp-grid__label">ANTES DE COMEÇAR</div>
-            <h2 id="faq-title">Perguntas frequentes sobre projetos digitais.</h2>
-            <p>Estas são as respostas diretas para as dúvidas mais comuns antes do primeiro contato.</p>
+            <h2 id="faq-title">Perguntas frequentes antes de pedir orçamento.</h2>
+            <p>Respostas diretas sobre prazo, código, manutenção e atendimento.</p>
           </div>
           <dl className="cp-faq__list">
             {faqItems.map((item) => (

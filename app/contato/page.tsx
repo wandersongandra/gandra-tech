@@ -10,7 +10,7 @@ import { createPageMetadata } from '@/lib/seo'
 
 export const metadata = createPageMetadata({
   title: 'Orçamento de Site, Sistema e Automação',
-  description: 'Precisa de um site institucional, sistema sob medida ou automação? Conte seu projeto à Gandra Tecnologia e solicite uma proposta com atendimento no Brasil.',
+  description: 'Peça orçamento de site, sistema sob medida ou automação. A Gandra Tecnologia atende de Vespasiano, na Grande BH, e em todo o Brasil. Resposta em 1 dia útil.',
   path: '/contato',
 })
 
