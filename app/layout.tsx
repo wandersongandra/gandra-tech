@@ -35,7 +35,7 @@ const archivo = Archivo({
  * Instrument Serif itálico: a voz humana, usada só em palavras de acento.
  * Todas as regras com var(--m-italic)/var(--font-italic) são itálicas (o <em>
  * do formulário herda o itálico do navegador), então só esse estilo é baixado.
- * Pré-carregada porque aparece no H1 da home ("evoluir") e nos títulos dos
+ * Pré-carregada porque aparece no H1 da home ("Brasil.") e nos títulos dos
  * cases: chegando cedo, não troca de fonte depois do primeiro paint (CLS).
  */
 const instrumentSerif = Instrument_Serif({
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     siteName,
     title: siteTitle,
     description: siteDescription,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `${siteName} — Sites, sistemas e automações sob medida` }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `${siteName}: sites, sistemas e automações sob medida` }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -113,7 +113,30 @@ const structuredData = [
     url: siteUrl,
     description: siteDescription,
     logo: `${siteUrl}/apple-touch-icon.png`,
-    areaServed: { '@type': 'Country', name: 'Brasil' },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Vespasiano',
+      addressRegion: 'MG',
+      addressCountry: 'BR',
+    },
+    founder: {
+      '@type': 'Person',
+      name: 'Wanderson Rodrigues Gandra',
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Vespasiano' },
+      { '@type': 'City', name: 'Belo Horizonte' },
+      { '@type': 'AdministrativeArea', name: 'Minas Gerais' },
+      { '@type': 'Country', name: 'Brasil' },
+    ],
+    knowsAbout: [
+      'Criação de sites',
+      'Sites institucionais',
+      'Portfólios profissionais',
+      'Sistemas sob medida',
+      'Aplicações web',
+      'Automação de processos',
+    ],
     availableLanguage: 'pt-BR',
     contactPoint: {
       '@type': 'ContactPoint',

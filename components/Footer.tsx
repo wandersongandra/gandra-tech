@@ -38,7 +38,7 @@ export default function Footer() {
           <div className="m-footer__col">
             <span className="m-label">Estúdio</span>
             <p className="m-footer__about">
-              Gandra Tecnologia — sites, sistemas sob medida, aplicações web e automações.
+              Gandra Tecnologia: sites, sistemas sob medida, aplicações web e automações.
               Base em Vespasiano (Grande BH) e atendimento remoto em todo o Brasil.
             </p>
           </div>

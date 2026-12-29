@@ -8,9 +8,9 @@ import { createPageMetadata, createServiceJsonLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 
 export const metadata = createPageMetadata({
-  title: 'Criação de Sites e Sistemas Web em Vespasiano e BH',
+  title: 'Criação de Sites e Sistemas em Vespasiano',
   description:
-    'Criação de sites, sistemas web e automações com base em Vespasiano, na Grande BH, e atendimento nacional. Conheça os serviços da Gandra e solicite uma proposta.',
+    'Criação de sites, sistemas sob medida e automações com base em Vespasiano, na Grande BH, e atendimento em todo o Brasil. Veja os serviços e peça uma proposta.',
   path: '/servicos',
 })
 
@@ -22,10 +22,10 @@ export default function Servicos() {
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
-            name: 'Desenvolvimento de sites, sistemas e automações',
+            name: 'Criação de sites, sistemas e automações',
             url: `${siteUrl}/servicos`,
             description:
-              'Sites institucionais, portfólios profissionais, sistemas sob medida, automações e aplicações web para empresas e profissionais em todo o Brasil.',
+              'Sites institucionais, portfólios, sistemas sob medida, aplicações web e automações para empresas e profissionais em Vespasiano, BH e todo o Brasil.',
             inLanguage: 'pt-BR',
             hasPart: services.map(createServiceJsonLd),
           },

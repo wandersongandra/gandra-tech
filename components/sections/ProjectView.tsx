@@ -126,7 +126,7 @@ export default function ProjectView({ project, next }: { project: Project; next:
           <div className="m-case__plate-img" data-depth={layout === 'stage' ? '0.06' : '0.12'}>
             <Picture
               src={project.coverImage}
-              alt={project.coverImageAlt ?? `${project.name} — capa do projeto`}
+              alt={project.coverImageAlt ?? `${project.name}: capa do projeto`}
               sizes={layout === 'stage' ? (cover?.orientation === 'portrait' ? '(min-width: 768px) 40vw, 80vw' : '(min-width: 1680px) 1500px, 92vw') : '100vw'}
               fit={layout === 'stage' ? 'contain' : 'cover'}
               priority
@@ -320,8 +320,7 @@ export default function ProjectView({ project, next }: { project: Project; next:
                 Veja o site <span className="m-italic">funcionando.</span>
               </h2>
               <p className="m-case__live-text">
-                Este case conta o processo e as decisões. O resultado está publicado: abra o site e navegue como qualquer
-                visitante.
+                Este case conta o processo e as decisões. O site está publicado: abra e navegue como qualquer visitante.
               </p>
               <p className="m-case__live-domain mono">
                 <span>Endereço</span> {domain}
@@ -385,7 +384,7 @@ export default function ProjectView({ project, next }: { project: Project; next:
           <div className="m-shell m-case__finale-inner">
             <span className="m-label">Tem um projeto em mente?</span>
             <h2 id="case-finale-title" className="m-case__finale-title">
-              Vamos desenhar o <span className="m-italic">próximo.</span>
+              Conte o <span className="m-italic">próximo.</span>
             </h2>
             <div className="m-case__finale-actions">
               <MagneticButton>

@@ -12,12 +12,12 @@ export default function ServicesPage() {
         </div>
 
         <header className="service-page__header">
-          <p className="service-page__eyebrow">DO ESCOPO AO PRODUTO NO AR</p>
-          <h1>Desenvolvimento de sites, sistemas e aplicações web.</h1>
+          <p className="service-page__eyebrow">DO PEDIDO AO SITE NO AR</p>
+          <h1>Criação de sites, sistemas e aplicações web.</h1>
           <p className="service-page__intro">
-            Com base em Vespasiano (Grande BH) e atendimento remoto para todo o Brasil,
-            a Gandra Tecnologia cria experiências digitais para empresas, profissionais
-            e empreendedores. Cada projeto conecta estratégia, design e engenharia.
+            Trabalho a partir de Vespasiano, na Grande BH, com atendimento remoto em todo o Brasil.
+            Faço sites institucionais, portfólios, sistemas sob medida, aplicações web e automações
+            para empresas e profissionais.
           </p>
         </header>
 
@@ -81,11 +81,10 @@ export default function ServicesPage() {
 
         <section className="service-page__process" aria-labelledby="processo-title">
           <p className="service-page__eyebrow">COMO COMEÇAMOS</p>
-          <h2 id="processo-title">Cada projeto começa pelo contexto certo.</h2>
+          <h2 id="processo-title">O projeto começa pelo que precisa ser resolvido.</h2>
           <p>
-            O primeiro passo é entender o objetivo, o público, o momento do negócio e o que precisa
-            ser resolvido. A partir disso, definimos o escopo, as etapas e a melhor forma de construir
-            a solução.
+            Primeiro eu entendo o objetivo, o público e o momento do negócio. Depois fecho o escopo,
+            as etapas e o jeito de construir.
           </p>
           <Link href="/contato#orcamento" prefetch={false} className="link-arrow service-page__cta">
             Falar sobre um projeto ↗

@@ -186,7 +186,7 @@ export default function PoliticaDePrivacidade() {
             <h2 id="privacidade-contato">11. Canal de privacidade</h2>
             <p>
               Para dúvidas, solicitações de titulares ou assuntos relacionados à privacidade,
-              entre em contato pelo email{' '}
+              entre em contato pelo e-mail{' '}
               <a href="mailto:contato@gandra.tech">contato@gandra.tech</a>. Este canal
               funciona como canal de privacidade enquanto não houver outro canal formalmente
               divulgado.

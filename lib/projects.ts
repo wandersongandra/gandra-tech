@@ -72,36 +72,36 @@ export const projects: Project[] = [
     ownership: 'Produto próprio da Gandra Tecnologia',
     headline: 'SGS Segurança: gestão de SST em uma plataforma digital.',
     seoTitle: 'SGS Segurança: Sistema de Gestão SST',
-    seoDescription: 'Conheça o case SGS Segurança, plataforma de gestão de SST com inspeções, APR, permissões e indicadores. Veja a arquitetura e as decisões do projeto.',
+    seoDescription: 'Case SGS Segurança: plataforma de gestão de SST com inspeções, APR, permissões de trabalho e indicadores. Veja o contexto e as decisões deste projeto.',
     overview:
-      'Plataforma digital de segurança do trabalho concebida para centralizar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências.',
+      'Plataforma de segurança do trabalho para juntar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências.',
     services: ['Produto', 'UX / UI', 'Engenharia web', 'Mobile'],
     relatedServiceSlugs: ['sistemas-sob-medida', 'aplicacoes-web', 'automacao-de-processos-e-integracoes'],
     contexto:
-      'O SGS é uma plataforma digital de segurança do trabalho para empresas que precisam centralizar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências.',
+      'O SGS é uma plataforma de segurança do trabalho para empresas que precisam consultar inspeções, APRs, permissões de trabalho, auditorias, indicadores, documentos e evidências no mesmo lugar.',
     desafio:
-      'Reunir, em uma única experiência, informações e rotinas que precisam ser consultadas no dia a dia da operação.',
+      'Juntar, em uma só interface, informações e rotinas que a operação consulta no dia a dia.',
     solucao:
-      'Foi desenvolvida uma plataforma web com uma operação centralizada para organizar essas frentes e dar forma digital aos fluxos do produto.',
+      'Fiz uma plataforma web com a operação centralizada, para organizar essas frentes e dar forma digital aos fluxos do produto.',
     resultado:
-      'Objetivo operacional: apoiar a centralização da gestão de segurança do trabalho, oferecendo uma base única para acompanhar informações, documentos e evidências.',
+      'Objetivo operacional: apoiar a centralização da gestão de segurança do trabalho, com uma base única para acompanhar informações, documentos e evidências.',
     papel:
-      'A Gandra Tecnologia atuou em produto, UX / UI, engenharia web e experiência mobile.',
+      'Atuei em produto, UX / UI, engenharia web e experiência mobile.',
     details: [
       {
         title: 'Centralização da operação',
         description:
-          'A proposta do produto parte de um problema recorrente em operações de segurança do trabalho: informações importantes podem ficar espalhadas entre documentos, controles e rotinas diferentes. O SGS organiza essas frentes em uma experiência única, reduzindo a necessidade de alternar entre vários pontos de consulta para acompanhar o que está acontecendo.',
+          'Em segurança do trabalho, informação importante costuma ficar espalhada entre documento, controle e rotina. O SGS junta essas frentes em uma interface só, para a equipe consultar o andamento sem pular de um ponto a outro.',
       },
       {
         title: 'Fluxos de segurança do trabalho',
         description:
-          'Inspeções, análises preliminares de risco, permissões de trabalho, auditorias, indicadores, documentos e evidências têm naturezas diferentes, mas fazem parte do mesmo contexto operacional. A interface foi estruturada para dar coerência a esses fluxos sem tratar tudo como uma tela genérica, mantendo o foco nas tarefas e informações que cada etapa exige.',
+          'Inspeção, APR, permissão de trabalho, auditoria, indicador, documento e evidência são coisas diferentes, mas pertencem à mesma operação. A interface trata cada fluxo pela tarefa que ele pede, sem jogar tudo numa tela genérica.',
       },
       {
         title: 'Experiência para diferentes contextos de uso',
         description:
-          'O projeto também considera uso em telas menores porque parte das consultas e registros pode acontecer longe de uma estação de trabalho. A experiência mobile foi tratada como parte do produto, com hierarquia de informação e navegação pensadas para preservar clareza quando o espaço de tela é mais limitado.',
+          'Parte das consultas e dos registros acontece longe do computador. Por isso o celular entrou como parte do produto, com hierarquia e navegação pensadas para tela menor.',
       },
     ],
     accessNote: 'Plataforma com acesso restrito',
@@ -124,38 +124,38 @@ export const projects: Project[] = [
     name: 'Portfólio Telma Santos',
     category: 'Portfólio profissional',
     year: '2026',
-    headline: 'Portfólio de Telma Santos: presença digital sob medida.',
+    headline: 'Portfólio de Telma Santos: trabalho e serviços no mesmo site.',
     seoTitle: 'Portfólio de Telma Santos: Site Autoral',
-    seoDescription: 'Veja como foi criado o portfólio de Telma Santos: uma presença digital responsiva com identidade visual, apresentação de serviços e navegação clara.',
+    seoDescription: 'Como foi feito o portfólio de Telma Santos: site com identidade visual, apresentação de serviços e navegação clara no celular e no computador. Veja o case.',
     overview:
-      'Projeto de portfólio desenvolvido para apresentar trabalho, identidade visual e serviços.',
+      'Portfólio para apresentar o trabalho, a identidade visual e os serviços de Telma Santos.',
     services: ['Estratégia visual', 'Design de interface', 'Engenharia web'],
     relatedServiceSlugs: ['sites-institucionais', 'portfolios-profissionais'],
     contexto:
-      'Um portfólio profissional para reunir, em um só endereço, o trabalho, a identidade visual e os serviços de Telma Santos.',
+      'Um portfólio para reunir, em um só endereço, o trabalho, a identidade visual e os serviços de Telma Santos.',
     desafio:
-      'Organizar a apresentação do trabalho e tornar mais clara a consulta da experiência e dos serviços.',
+      'Organizar a apresentação do trabalho e deixar mais clara a consulta da experiência e dos serviços.',
     solucao:
-      'A solução apresenta uma presença digital com estrutura narrativa, direção visual e interface web voltadas à apresentação profissional.',
+      'Montei um site com ordem de leitura, direção visual e interface pensadas para a apresentação profissional.',
     resultado:
-      'Objetivo do projeto: oferecer uma presença digital clara para apresentar trabalho, identidade visual e serviços.',
+      'Objetivo do projeto: oferecer um endereço claro para apresentar trabalho, identidade visual e serviços.',
     papel:
-      'A Gandra Tecnologia atuou em estratégia visual, design de interface e engenharia web.',
+      'Atuei em estratégia visual, design de interface e engenharia web.',
     details: [
       {
         title: 'Uma narrativa para o trabalho',
         description:
-          'O portfólio foi pensado para organizar a apresentação profissional como uma sequência de leitura, e não apenas como uma coleção de blocos soltos. A estrutura ajuda quem chega ao site a entender trajetória, atuação e serviços com continuidade, sem depender de contexto externo para compreender o trabalho apresentado.',
+          'O portfólio organiza a apresentação como uma sequência de leitura, não como blocos soltos. Quem chega entende trajetória, atuação e serviços sem precisar de contexto de fora.',
       },
       {
         title: 'Identidade visual a serviço do conteúdo',
         description:
-          'A direção visual foi construída para dar personalidade à página sem competir com o conteúdo. Tipografia, composição e ritmo ajudam a criar uma presença própria, enquanto a hierarquia mantém as informações profissionais legíveis e fáceis de localizar ao longo da navegação.',
+          'O visual dá personalidade à página sem competir com o conteúdo. Tipografia, composição e ritmo criam uma cara própria, e a hierarquia deixa a informação profissional fácil de achar.',
       },
       {
         title: 'Leitura confortável em diferentes telas',
         description:
-          'Como boa parte das visitas pode acontecer pelo celular, o projeto preserva a ordem de leitura e a clareza dos conteúdos em telas menores. A interface responsiva reorganiza os elementos sem reduzir o portfólio a uma versão comprimida do desktop.',
+          'Boa parte das visitas pode vir do celular. A ordem de leitura se mantém na tela menor, sem virar uma versão espremida do computador.',
       },
     ],
     externalUrl: 'https://www.telmaformadoraeducacional.com.br/',
@@ -183,13 +183,13 @@ export const projects: Project[] = [
     year: '2026',
     headline: 'Gisley Nunes: site imobiliário e painel sob medida.',
     seoTitle: 'Gisley Nunes: Site e Painel Imobiliário',
-    seoDescription: 'Conheça o case Gisley Nunes Imóveis: site com catálogo e filtros, páginas de imóveis e painel de gestão. Veja como unimos experiência e operação.',
+    seoDescription: 'Case Gisley Nunes Imóveis: site com catálogo e filtros, páginas de imóveis e painel de gestão para a equipe. Veja o contexto e as decisões do projeto.',
     overview:
       'Site imobiliário com busca de imóveis, páginas detalhadas e um painel de gestão para a equipe cadastrar anúncios, organizar imagens e acompanhar contatos.',
     services: ['Arquitetura de produto', 'UX / UI', 'Frontend', 'Backend'],
     relatedServiceSlugs: ['sites-institucionais', 'sistemas-sob-medida', 'aplicacoes-web'],
     contexto:
-      'A Gisley Nunes Imóveis precisava reunir a apresentação da imobiliária, a consulta ao catálogo e as rotinas internas de gestão em uma experiência digital coerente.',
+      'A Gisley Nunes Imóveis precisava juntar a apresentação da imobiliária, a busca no catálogo e a gestão interna no mesmo produto.',
     desafio:
       'O público precisava encontrar imóveis e falar com a equipe sem percorrer telas confusas. Nos bastidores, a gestão dos anúncios e dos contatos exigia acesso reservado e permissões por função.',
     solucao:
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     resultado:
       'O produto passou por validações técnicas de interface, mobile e segurança. A implantação da versão Laravel e a autenticação real ainda dependem da homologação do ambiente de produção.',
     papel:
-      'A Gandra Tecnologia atuou na experiência pública, nas interfaces do painel e na engenharia de frontend e backend do produto imobiliário.',
+      'Atuei na experiência pública, nas interfaces do painel e na engenharia de frontend e backend do produto imobiliário.',
     stack: 'Laravel, PHP, MySQL, JavaScript e Cloudflare R2',
     phase: 'Implantação em validação',
     visualNote:
@@ -244,9 +244,9 @@ export const projects: Project[] = [
     year: '2026',
     headline: 'AJN Engenharia: novo site com serviços e blog técnico.',
     seoTitle: 'AJN Engenharia: Site Institucional e SEO',
-    seoDescription: 'Veja a reconstrução do site da AJN Engenharia em Astro, com serviços, blog técnico, migração de URLs e SEO. Conheça as decisões por trás do projeto.',
+    seoDescription: 'Reconstrução do site da AJN Engenharia em Astro, com serviços, blog técnico, migração de URLs e SEO. Veja as decisões e o endereço publicado do projeto.',
     overview:
-      'Reconstrução do site institucional da AJN, migrando a estrutura legada em WordPress para páginas estáticas em Astro, com catálogo de serviços, conteúdo técnico e blog.',
+      'Reconstrução do site da AJN: saiu do WordPress e foi para páginas estáticas em Astro, com serviços, conteúdo técnico e blog.',
     services: ['Direção de interface', 'Engenharia web', 'Conteúdo', 'SEO técnico'],
     relatedServiceSlugs: ['sites-institucionais', 'aplicacoes-web'],
     contexto:
@@ -254,11 +254,11 @@ export const projects: Project[] = [
     desafio:
       'Modernizar a experiência sem descartar a informação existente, perder endereços importantes dos serviços ou depender de um painel de manutenção desnecessário para a rotina da empresa.',
     solucao:
-      'A nova base foi desenvolvida com Astro e geração estática. Os serviços, o blog e as páginas institucionais passaram a usar componentes e dados estruturados, preservando as rotas públicas mapeadas e uma navegação adaptada para desktop e mobile.',
+      'A nova base foi feita com Astro e geração estática. Serviços, blog e páginas institucionais passaram a usar componentes e dados estruturados, mantendo as rotas públicas mapeadas e a navegação no computador e no celular.',
     resultado:
       'A versão institucional está acessível no domínio da AJN. O acervo fotográfico e o conteúdo técnico seguem em revisão editorial, sem necessidade de runtime de banco de dados para servir as páginas.',
     papel:
-      'A Gandra Tecnologia conduziu a migração de frontend, organização de templates, responsividade, apresentação dos serviços e trabalho de SEO técnico.',
+      'Conduzi a migração de frontend, a organização de templates, a responsividade, a apresentação dos serviços e o SEO técnico.',
     stack: 'Astro, TypeScript, CSS e publicação estática',
     externalUrl: 'https://ajnengenharia.com.br/',
     externalLabel: 'Visitar o site da AJN',
@@ -302,9 +302,9 @@ export const projects: Project[] = [
     name: 'Laboratório Dental Araújo',
     category: 'Site institucional e SEO',
     year: '2026',
-    headline: 'Laboratório Dental Araújo: presença digital para dentistas.',
+    headline: 'Laboratório Dental Araújo: site para dentistas e clínicas.',
     seoTitle: 'Laboratório Dental Araújo: Site e SEO',
-    seoDescription: 'Conheça o site do Laboratório Dental Araújo, em Belo Horizonte: serviços de prótese, conteúdo técnico, fotos e SEO local. Explore o projeto desenvolvido.',
+    seoDescription: 'Site do Laboratório Dental Araújo, em Belo Horizonte: serviços de prótese, conteúdo técnico, fotos e SEO local. Veja o case e o endereço publicado.',
     overview:
       'Site institucional do Laboratório Dental Araújo, em Belo Horizonte, criado para apresentar serviços de prótese dentária a cirurgiões-dentistas e clínicas, com conteúdo técnico, trabalhos e canais de contato.',
     services: ['Direção de interface', 'Desenvolvimento web', 'SEO técnico', 'Conteúdo'],
@@ -314,11 +314,11 @@ export const projects: Project[] = [
     desafio:
       'Organizar um catálogo técnico de serviços sem deixar a navegação difícil e criar caminhos claros para o dentista consultar informações, conhecer os trabalhos e solicitar atendimento.',
     solucao:
-      'Foi construída uma experiência institucional estática, com páginas para especialidades e serviços, galeria de trabalhos, conteúdos de blog, perguntas frequentes, informações de envio e contato. A base inclui metadados, sitemap e estrutura semântica.',
+      'Fiz um site institucional estático, com páginas de especialidade e serviço, galeria de trabalhos, blog, perguntas frequentes, orientação de envio e contato. A base inclui metadados, sitemap e estrutura semântica.',
     resultado:
       'O site está publicado no domínio do laboratório e reúne, em um endereço único, serviços, conteúdos técnicos, orientações de envio e contato.',
     papel:
-      'A Gandra Tecnologia atuou na arquitetura do conteúdo, interface, desenvolvimento web, organização das páginas e base de SEO técnico.',
+      'Atuei na arquitetura do conteúdo, na interface, no desenvolvimento web, na organização das páginas e na base de SEO técnico.',
     stack: 'HTML, CSS, JavaScript, Node.js e Cloudflare Workers',
     externalUrl: 'https://laboratoriodentalaraujo.com.br/',
     externalLabel: 'Visitar o site do Laboratório Dental Araújo',

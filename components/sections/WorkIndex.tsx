@@ -11,9 +11,9 @@ export default function WorkIndex() {
         </div>
 
         <div className="windex__intro">
-          <h1 className="windex__title">Portfólio de sites e sistemas desenvolvidos.</h1>
+          <h1 className="windex__title">Sites e sistemas que eu já publiquei.</h1>
           <p className="windex__intro-copy">
-            Uma seleção de projetos reais, apresentados com o contexto e as decisões que deram forma a cada entrega.
+            Projetos reais, com o contexto e as decisões de cada entrega. Quando o site está no ar, o case aponta o endereço.
           </p>
         </div>
 

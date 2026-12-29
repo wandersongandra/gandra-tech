@@ -53,7 +53,7 @@ export default function Process() {
       <div className="m-shell">
         <div className="m-section-head mono">
           <span>(05) Processo</span>
-          <span>Cada projeto começa pelo contexto certo</span>
+          <span>Primeiro o pedido, depois a proposta</span>
           <span aria-hidden="true">03 etapas</span>
         </div>
         <div className="m-process__grid">
