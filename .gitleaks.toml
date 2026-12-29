@@ -4,11 +4,8 @@ title = "gandra-tech"
 useDefault = true
 
 [allowlist]
-description = "Placeholders de teste e documentação, sem credenciais reais."
-paths = [
-  '''scripts/lead-api\.test\.mjs''',
-  '''docs/.*''',
-]
+description = "Somente placeholders fictícios de teste; caminhos inteiros não são isentos."
+regexTarget = "match"
 regexes = [
   '''re_test-only-token''',
   '''test-only-secret''',

@@ -56,6 +56,10 @@ function clientIp(request: Request) {
 function rateLimited(ip: string) {
   const now = Date.now()
   const recent = (rateHits.get(ip) ?? []).filter((stamp) => now - stamp < RATE_WINDOW_MS)
+  if (recent.length >= RATE_MAX) {
+    rateHits.set(ip, recent)
+    return true
+  }
   recent.push(now)
   rateHits.set(ip, recent)
   if (rateHits.size > 5_000) {
@@ -63,7 +67,7 @@ function rateLimited(ip: string) {
       if (!stamps.some((stamp) => now - stamp < RATE_WINDOW_MS)) rateHits.delete(key)
     }
   }
-  return recent.length > RATE_MAX
+  return false
 }
 
 async function readLimitedJson(request: Request): Promise<unknown | null> {
