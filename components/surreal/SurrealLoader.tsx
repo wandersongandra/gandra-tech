@@ -2,6 +2,8 @@
 import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { decorativeEffectsStart } from '@/lib/motion-budget'
+import { loadGsap } from '@/lib/gsap'
+import { scrollToSection } from '@/lib/scroll'
 
 /**
  * Liga a camada surreal (components/surreal/engine.ts) só depois do `load`
@@ -15,7 +17,14 @@ export default function SurrealLoader() {
 
   useEffect(() => {
     let cancelled = false
-    let cleanup: (() => void) | undefined
+    const bag: Array<() => void> = []
+    const keep = (off: () => void) => {
+      if (cancelled) {
+        off()
+        return
+      }
+      bag.push(off)
+    }
     let idle = 0
     let started = false
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,6 +32,22 @@ export default function SurrealLoader() {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
     // O conteúdo e a navegação continuam disponíveis sem a camada decorativa.
     const loading = decorativeEffectsStart({ reduced, fine, saveData: connection?.saveData === true })
+
+    const syncAfterFolio = () => {
+      const refresh = () => {
+        if (cancelled) return
+        void loadGsap().then(({ ScrollTrigger }) => {
+          if (cancelled) return
+          ScrollTrigger.refresh()
+          window.__lenis?.resize?.()
+          const hash = window.location.hash
+          if (hash.length > 1) scrollToSection(hash, { immediate: true })
+          window.dispatchEvent(new Event('gt:folio-ready'))
+        })
+      }
+      refresh()
+      if (document.fonts?.status === 'loading') void document.fonts.ready.then(refresh)
+    }
 
     const start = () => {
       removeTriggers()
@@ -38,22 +63,23 @@ export default function SurrealLoader() {
         // fase 5: o fólio monta também com reduced-motion (versões paradas)
         const folio = (then: (off: () => void) => void) =>
           import('./folio').then((m) => {
-            if (!cancelled) then(m.mountFolio({ fine, reduced }))
+            if (cancelled) return
+            then(m.mountFolio({ fine, reduced }))
           })
         if (reduced) {
           folio((off) => {
-            cleanup = off
+            keep(off)
             document.documentElement.dataset.folio = 'on'
+            syncAfterFolio()
           })
           return
         }
         // espera a cortina/entrada do hero assentarem antes de mexer no DOM
         const offEngine = engine.mount({ fine })
-        cleanup = offEngine
+        keep(offEngine)
         document.documentElement.dataset.surreal = 'on'
         // Fluido de tinta no hero (home): chunk separado.
         // Só após interação com o hero; não inicia por temporizador.
-        let offFluid: (() => void) | undefined
         let cancelFluidSchedule = () => {}
         if (fine && (pathname === '/' || pathname === '')) {
           const hero = document.querySelector('.m-hero')
@@ -62,6 +88,7 @@ export default function SurrealLoader() {
             hero?.removeEventListener('pointerdown', onHero)
             hero?.removeEventListener('pointermove', onHero)
           }
+          keep(cancelFluidSchedule)
           let fluidStarted = false
           const bootFluid = () => {
             if (cancelled || fluidStarted) return
@@ -69,7 +96,7 @@ export default function SurrealLoader() {
             cancelFluidSchedule()
             import('./fluid/mount').then((fluid) => {
               if (cancelled) return
-              offFluid = fluid.mountFluid({ fine })
+              keep(fluid.mountFluid({ fine }))
             })
           }
           hero?.addEventListener('pointerdown', onHero, { once: true, passive: true })
@@ -78,23 +105,12 @@ export default function SurrealLoader() {
         // fase 4: a prensa (meio-tom, rolo, pincel, som, modo tinta)
         import('./press').then((press) => {
           if (cancelled) return
-          const offPress = press.mountPress()
-          cleanup = () => {
-            cancelFluidSchedule()
-            offFluid?.()
-            offPress()
-            offEngine()
-          }
+          keep(press.mountPress())
           document.documentElement.dataset.press = 'on'
           folio((offFolio) => {
-            cleanup = () => {
-              cancelFluidSchedule()
-              offFluid?.()
-              offFolio()
-              offPress()
-              offEngine()
-            }
+            keep(offFolio)
             document.documentElement.dataset.folio = 'on'
+            syncAfterFolio()
           })
         })
       })
@@ -128,7 +144,7 @@ export default function SurrealLoader() {
       cancelled = true
       removeTriggers()
       cancelIdle()
-      cleanup?.()
+      while (bag.length) bag.pop()?.()
       delete document.documentElement.dataset.surreal
       delete document.documentElement.dataset.press
       delete document.documentElement.dataset.folio

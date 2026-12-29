@@ -80,6 +80,10 @@ export default function Services() {
     // scale via GSAP (CSS scale + transform do GSAP brigavam e a prévia ficava a ~0.6).
     gsap.set(preview, { xPercent: -100, yPercent: -50, x: 0, y: 0, rotation: 0, scale: 1 })
     const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-preview]'))
+    const xTo = gsap.quickTo(preview, 'x', { duration: 0.35, ease: 'power3.out' })
+    const yTo = gsap.quickTo(preview, 'y', { duration: 0.35, ease: 'power3.out' })
+    const scaleTo = gsap.quickTo(preview, 'scale', { duration: 0.45, ease: 'power3.out' })
+    let previewW = preview.offsetWidth
     let current = ''
     let raf = 0
     const pick = () => {
@@ -100,13 +104,15 @@ export default function Services() {
           img.classList.toggle('is-current', img.dataset.slug === key)
         })
         preview.classList.toggle('is-visible', Boolean(key))
-        gsap.to(preview, { scale: key ? 1 : 0.85, duration: 0.45, ease: 'power3.out', overwrite: false })
+        previewW = preview.offsetWidth
+        scaleTo(key ? 1 : 0.85)
       }
       if (best) {
         const r = best.getBoundingClientRect()
         // x = borda direita desejada; xPercent -100 empurra a prévia para dentro.
-        const right = Math.min(window.innerWidth - 16, Math.max(16 + preview.offsetWidth, r.right - 12))
-        gsap.to(preview, { y: r.top + r.height / 2, x: right, duration: 0.35, ease: 'power3.out', overwrite: 'auto' })
+        const right = Math.min(window.innerWidth - 16, Math.max(16 + previewW, r.right - 12))
+        yTo(r.top + r.height / 2)
+        xTo(right)
       }
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick) }

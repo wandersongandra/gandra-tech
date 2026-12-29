@@ -53,10 +53,21 @@ export default function WorkList() {
       let raf = 0
       let x = 0
       let y = 0
+      let active: HTMLElement | null = null
+      let box: DOMRect | null = null
+      const cache = (row: HTMLElement) => {
+        active = row
+        box = row.getBoundingClientRect()
+      }
+      const enter = (e: PointerEvent) => {
+        const row = (e.target as Element | null)?.closest?.<HTMLElement>('.work-row__link')
+        if (row) cache(row)
+      }
       const move = (e: PointerEvent) => {
         const row = (e.target as Element | null)?.closest?.<HTMLElement>('.work-row__link')
         if (!row) return
-        const r = row.getBoundingClientRect()
+        if (row !== active || !box) cache(row)
+        const r = box ?? row.getBoundingClientRect()
         x = e.clientX - r.left
         y = e.clientY - r.top
         if (raf) return
@@ -66,12 +77,19 @@ export default function WorkList() {
           row.style.setProperty('--peek-y', `${y.toFixed(1)}px`)
         })
       }
+      const onScroll = () => {
+        if (active) box = active.getBoundingClientRect()
+      }
       list.classList.add('is-following')
+      list.addEventListener('pointerover', enter, { passive: true })
       list.addEventListener('pointermove', move, { passive: true })
+      window.addEventListener('scroll', onScroll, { passive: true })
       return () => {
         cancelAnimationFrame(raf)
         list.classList.remove('is-following')
+        list.removeEventListener('pointerover', enter)
         list.removeEventListener('pointermove', move)
+        window.removeEventListener('scroll', onScroll)
       }
     }
     const links = Array.from(list.querySelectorAll<HTMLElement>('.work-row__link'))

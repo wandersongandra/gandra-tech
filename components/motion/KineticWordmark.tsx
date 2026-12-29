@@ -81,7 +81,9 @@ export default function KineticWordmark({ text, className }: Props) {
 
     const state = letters.map(() => ({ wdth: REST.wdth, wght: REST.wght }))
     const pointer = { x: -1, active: false }
-    let visible = true
+    let inView = true
+    let tabVisible = document.visibilityState === 'visible'
+    const active = () => inView && tabVisible
     let raf = 0
     let start = performance.now()
     let squeeze = 0
@@ -100,11 +102,12 @@ export default function KineticWordmark({ text, className }: Props) {
     let lastFrame = 0
     const tick = (now: number) => {
       raf = 0
-      if (!visible) return
+      if (!active()) return
       if (!fine && now - lastFrame < 32) {
         raf = requestAnimationFrame(tick)
         return
       }
+      const dt = lastFrame ? now - lastFrame : 16
       lastFrame = now
       const vw = window.innerWidth
       const sigma = vw * 0.13
@@ -125,7 +128,7 @@ export default function KineticWordmark({ text, className }: Props) {
         }
         if (pulse[i] > 0.01) {
           f = Math.min(1, f + pulse[i])
-          pulse[i] *= Math.pow(0.92, (now - lastFrame || 16) / 16)
+          pulse[i] *= Math.pow(0.92, dt / 16)
           moving = true
         } else {
           pulse[i] = 0
@@ -145,7 +148,7 @@ export default function KineticWordmark({ text, className }: Props) {
     }
     let armed = fine
     const wake = () => {
-      if (armed && !raf && visible) raf = requestAnimationFrame(tick)
+      if (armed && !raf && active()) raf = requestAnimationFrame(tick)
     }
     let armTimer = 0
     const arm = () => {
@@ -182,8 +185,8 @@ export default function KineticWordmark({ text, className }: Props) {
       const r = root.getBoundingClientRect()
       squeeze = Math.min(1, Math.max(0, 1 - r.bottom / window.innerHeight)) * 0.9
       cached = centers()
-      if (!fine && visible) idleUntil = Math.max(idleUntil, performance.now() + 2800)
-      wake()
+      if (!fine && active()) idleUntil = Math.max(idleUntil, performance.now() + 2800)
+      if (active()) wake()
     }
     // Toque na palavra: onda forte da esquerda para a direita + acorda o melt.
     const onPointerDown = (e: PointerEvent) => {
@@ -205,8 +208,8 @@ export default function KineticWordmark({ text, className }: Props) {
     }
 
     const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible) {
+      inView = entry.isIntersecting
+      if (inView) {
         cached = centers()
         if (!fine) idleUntil = performance.now() + 3600
         wake()
@@ -220,8 +223,8 @@ export default function KineticWordmark({ text, className }: Props) {
     window.addEventListener('scroll', onScroll, { passive: true })
     root.addEventListener('pointerdown', onPointerDown, { passive: true })
     const onVisibility = () => {
-      visible = document.visibilityState === 'visible'
-      if (visible) wake()
+      tabVisible = document.visibilityState === 'visible'
+      if (active()) wake()
     }
     document.addEventListener('visibilitychange', onVisibility)
     wake()
