@@ -33,6 +33,8 @@ const rejectionMessages: Record<string, string> = {
   invalid_challenge: 'A verificação de segurança não foi aceita pelo servidor. Refaça a verificação.',
   challenge_unavailable: 'O serviço de verificação de segurança está temporariamente indisponível.',
   delivery_failed: 'O serviço de e-mail não confirmou o recebimento do pedido.',
+  rate_limited: 'Muitas tentativas em sequência. Aguarde um pouco antes de tentar novamente.',
+  method_not_allowed: 'Este endereço aceita apenas o envio do formulário.',
 }
 
 export async function leadRejectionMessage(response: Response): Promise<string> {

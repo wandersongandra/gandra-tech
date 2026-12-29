@@ -221,16 +221,25 @@ if (!cspLine.test(source)) {
   throw new Error('linha Content-Security-Policy não encontrada em out/_headers')
 }
 
-const withFallback = source.replace(
+let withFallback = source.replace(
   cspLine,
   assertLine(`  Content-Security-Policy: ${fallbackCsp}`, '/*')
 )
+
+if (leadSubmissionEnabled) {
+  withFallback = withFallback.replace(
+    /^[ \t]*Cross-Origin-Embedder-Policy:.*$/m,
+    '  Cross-Origin-Embedder-Policy: unsafe-none',
+  )
+}
 
 const routeBlocks = executablePages
   .filter((page) => page.route !== '/404')
   .sort((a, b) => a.route.localeCompare(b.route))
   .map((page) => {
-    const overrides = leadSubmissionEnabled && page.route === '/contato'
+    // A navegação SPA preserva o COEP do documento inicial. Com o formulário
+    // ativo, o Turnstile precisa poder abrir o iframe em qualquer rota de origem.
+    const overrides = leadSubmissionEnabled
       ? ['  ! Cross-Origin-Embedder-Policy', '  Cross-Origin-Embedder-Policy: unsafe-none']
       : []
     return [

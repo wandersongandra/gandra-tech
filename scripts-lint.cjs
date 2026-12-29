@@ -2,8 +2,8 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const root = __dirname
-const textExtensions = new Set(['.ts', '.tsx'])
-const sourceRoots = ['app', 'components', 'lib']
+const textExtensions = new Set(['.ts', '.tsx', '.js', '.mjs'])
+const sourceRoots = ['app', 'components', 'lib', 'functions']
 const forbidden = /console\.log|debugger|@ts-ignore|dangerouslySetInnerHTML|innerHTML|outerHTML|document\.write/
 const failures = []
 function visit(current) {

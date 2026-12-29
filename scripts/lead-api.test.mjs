@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { onRequestPost } from '../functions/api/lead.ts'
+import { onRequest, onRequestPost } from '../functions/api/lead.ts'
 
 const previousFetch = globalThis.fetch
 const env = {
@@ -20,10 +20,17 @@ const valid = {
   consent: true,
 }
 
+let ipSeq = 1
 function request(payload = valid, headers = {}, url = 'https://gandra.tech/api/lead') {
+  ipSeq += 1
   return new Request(url, {
     method: 'POST',
-    headers: { Origin: 'https://gandra.tech', 'Content-Type': 'application/json', ...headers },
+    headers: {
+      Origin: 'https://gandra.tech',
+      'Content-Type': 'application/json',
+      'CF-Connecting-IP': `203.0.113.${ipSeq}`,
+      ...headers,
+    },
     body: JSON.stringify(payload),
   })
 }
@@ -50,6 +57,8 @@ async function expectStatus(payload, status, options = {}) {
   assert.equal(response.status, status)
   assert.equal(response.headers.get('Cache-Control'), 'no-store')
   assert.equal(response.headers.get('X-Content-Type-Options'), 'nosniff')
+  assert.equal(response.headers.get('Referrer-Policy'), 'no-referrer')
+  assert.equal(response.headers.get('X-Frame-Options'), 'DENY')
   return response.json()
 }
 
@@ -93,6 +102,8 @@ try {
     { ...valid, project: 'curto' },
     { ...valid, token: '' },
     { ...valid, project: 'X'.repeat(5000) },
+    { ...valid, extra: 'nope' },
+    { ...valid, name: 'Nome\u0007Hack' },
   ]) {
     calls.length = 0
     assert.equal((await expectStatus(bad, 400)).code, 'invalid_payload')
@@ -161,6 +172,30 @@ try {
 
   globalThis.fetch = async () => { throw new Error('provedor indisponível') }
   assert.equal((await expectStatus(valid, 503)).code, 'challenge_unavailable')
+
+  const methodResponse = await onRequest({
+    request: new Request('https://gandra.tech/api/lead', { method: 'GET' }),
+    env,
+  })
+  assert.equal(methodResponse.status, 405)
+  assert.equal(methodResponse.headers.get('Allow'), 'POST')
+  assert.equal((await methodResponse.json()).code, 'method_not_allowed')
+
+  const limitedIp = '198.51.100.10'
+  for (let i = 0; i < 5; i += 1) {
+    const response = await onRequestPost({
+      request: request({ ...valid, website: 'robô' }, { 'CF-Connecting-IP': limitedIp }),
+      env,
+    })
+    assert.equal(response.status, 400)
+  }
+  const blocked = await onRequestPost({
+    request: request(valid, { 'CF-Connecting-IP': limitedIp }),
+    env,
+  })
+  assert.equal(blocked.status, 429)
+  assert.equal(blocked.headers.get('Retry-After'), '10')
+  assert.equal((await blocked.json()).code, 'rate_limited')
 
   console.log('Lead API: testes unitários de configuração, entrada, origem, antispam e entrega simulada passaram.')
 } finally {

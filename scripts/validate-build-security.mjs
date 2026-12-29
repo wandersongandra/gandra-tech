@@ -121,12 +121,14 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
   const requiredHeaders = [
     'X-Content-Type-Options: nosniff',
     'X-Frame-Options: DENY',
-    'Strict-Transport-Security:',
+    'Strict-Transport-Security: max-age=31536000',
     'Referrer-Policy:',
-    'Permissions-Policy:',
+    'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()',
     'Cross-Origin-Opener-Policy: same-origin',
     'Cross-Origin-Resource-Policy: same-origin',
-    'Cross-Origin-Embedder-Policy: require-corp',
+    leadSubmissionEnabled
+      ? 'Cross-Origin-Embedder-Policy: unsafe-none'
+      : 'Cross-Origin-Embedder-Policy: require-corp',
     'Access-Control-Allow-Origin: https://gandra.tech',
     'X-Permitted-Cross-Domain-Policies: none',
     'Origin-Agent-Cluster: ?1',
@@ -225,9 +227,8 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
         }
       }
     }
-    if (!headers.includes('/contato\n  ! Content-Security-Policy') ||
-        !headers.includes('  Cross-Origin-Embedder-Policy: unsafe-none')) {
-      failures.push('/contato deve permitir embedding controlado do Turnstile')
+    if (!headers.includes('  Cross-Origin-Embedder-Policy: unsafe-none')) {
+      failures.push('COEP deve permitir embedding controlado do Turnstile durante navegação SPA')
     }
     if (!hasTurnstilePreload(fs.readFileSync(path.join(outDir, 'contato.html'), 'utf8'))) {
       failures.push('preload válido do widget Turnstile ausente da página de contato')

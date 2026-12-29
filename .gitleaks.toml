@@ -1,0 +1,15 @@
+title = "gandra-tech"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Placeholders de teste e documentação, sem credenciais reais."
+paths = [
+  '''scripts/lead-api\.test\.mjs''',
+  '''docs/.*''',
+]
+regexes = [
+  '''re_test-only-token''',
+  '''test-only-secret''',
+]
