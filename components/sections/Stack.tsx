@@ -68,7 +68,7 @@ export default function Stack() {
         const boost = Math.min(Math.abs(self.getVelocity()) / 420, 2.4)
         tweens.forEach((tween, index) => {
           tween.timeScale(1 + boost)
-          settle[index](1)
+          settle[index](1, 1 + boost)
         })
       },
     })

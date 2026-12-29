@@ -50,31 +50,6 @@ export default function KineticWordmark({ text, className }: Props) {
     }
 
     const masks = letters.map((el) => el.parentElement as HTMLSpanElement)
-    const probe = document.createElement('canvas').getContext('2d') as
-      | (CanvasRenderingContext2D & { fontVariationSettings: string })
-      | null
-    const maskPad = masks.map((mask, i) => {
-      const letter = letters[i]
-      if (!probe || !letter) return 0
-      const cs = getComputedStyle(letter)
-      probe.font = cs.font
-      probe.fontVariationSettings = cs.fontVariationSettings
-      return mask.offsetWidth - probe.measureText(letter.textContent || '').width
-    })
-    let useProbe = Boolean(probe)
-    const readWidths = () => {
-      if (!useProbe || !probe) return masks.map((mask) => mask.offsetWidth)
-      return letters.map((letter, i) => {
-        const cs = getComputedStyle(letter)
-        probe.font = cs.font
-        probe.fontVariationSettings = letter.style.fontVariationSettings || cs.fontVariationSettings
-        return probe.measureText(letter.textContent || '').width + maskPad[i]
-      })
-    }
-    if (useProbe) {
-      const sampled = readWidths()
-      useProbe = sampled.every((width, i) => Math.abs(width - masks[i].offsetWidth) <= 1)
-    }
     const letterH0 = Math.max(1, letters[0]?.offsetHeight ?? 1)
     const topRatio =
       (masks[0].getBoundingClientRect().top - root.getBoundingClientRect().top) / letterH0
@@ -92,7 +67,7 @@ export default function KineticWordmark({ text, className }: Props) {
     // seguido de um offsetWidth (recálculo de estilo forçado por letra).
     // transform não altera offsetWidth/clientWidth: o resultado é idêntico.
     const place = () => {
-      const widths = readWidths()
+      const widths = masks.map((mask) => mask.offsetWidth)
       const rootWidth = root.clientWidth
       let x = 0
       masks.forEach((mask, index) => {

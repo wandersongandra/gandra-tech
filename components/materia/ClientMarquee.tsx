@@ -48,8 +48,8 @@ export default function ClientMarquee() {
         proxy.rate = 1 + v
         proxy.skew = Math.max(-6, Math.min(6, self.getVelocity() / -300))
         apply()
-        rateTo(1)
-        skewTo(0)
+        rateTo(1, proxy.rate)
+        skewTo(0, proxy.skew)
       },
     })
     return () => {
