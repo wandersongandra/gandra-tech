@@ -139,5 +139,5 @@ Código disponível para consulta, sem licença de uso comercial.
 
 ## Contato
 
-<contato@gandra.tech>
+<contato.gandratech@gmail.com>
 

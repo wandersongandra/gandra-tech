@@ -139,7 +139,7 @@ try {
   assert.equal(calls[1].init.headers.Authorization, 'Bearer re_test-only-token')
   const send = JSON.parse(calls[1].init.body)
   assert.equal(send.from, 'orcamentos@envios.gandra.tech')
-  assert.deepEqual(send.to, ['contato@gandra.tech'])
+  assert.deepEqual(send.to, ['contato.gandratech@gmail.com'])
   assert.equal(send.reply_to, 'cliente@example.com', 'retorno ao cliente deve usar Reply-To, sem falsificar o remetente')
   assert.match(send.subject, /Sites institucionais/)
   assert.match(send.text, /Cliente de teste/)
