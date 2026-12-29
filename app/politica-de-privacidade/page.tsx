@@ -6,6 +6,7 @@ import LegalContainer from '@/components/LegalContainer'
 import { createPageMetadata } from '@/lib/seo'
 import { encarregadoLegal, identificacaoLegal } from '@/lib/legal'
 import { leadSubmissionEnabled } from '@/lib/lead-availability'
+import { contactEmail } from '@/lib/site'
 
 export const metadata: Metadata = {
   ...createPageMetadata({
@@ -46,7 +47,7 @@ export default function PoliticaDePrivacidade() {
             </p>
             <p>
               O canal de privacidade e contato do titular é{' '}
-              <a href="mailto:contato@gandra.tech">contato@gandra.tech</a>. {encarregadoLegal}
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. {encarregadoLegal}
             </p>
           </section>
 
@@ -65,7 +66,7 @@ export default function PoliticaDePrivacidade() {
                 o site não recebe esses dados por um formulário próprio, nem possui área de login.
                 Só recebemos o que o visitante efetivamente enviar pelo aplicativo de e-mail,
                 usando o link{' '}
-                <a href="mailto:contato@gandra.tech">contato@gandra.tech</a>.
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
               </p>
             )}
             <p>
@@ -144,7 +145,7 @@ export default function PoliticaDePrivacidade() {
             </p>
             <p>
               As solicitações devem ser enviadas para{' '}
-              <a href="mailto:contato@gandra.tech">contato@gandra.tech</a>. Poderemos
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Poderemos
               solicitar informações razoáveis para confirmar a identidade do solicitante e
               proteger os dados contra acesso indevido.
             </p>
@@ -187,7 +188,7 @@ export default function PoliticaDePrivacidade() {
             <p>
               Para dúvidas, solicitações de titulares ou assuntos relacionados à privacidade,
               entre em contato pelo e-mail{' '}
-              <a href="mailto:contato@gandra.tech">contato@gandra.tech</a>. Este canal
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Este canal
               funciona como canal de privacidade enquanto não houver outro canal formalmente
               divulgado.
             </p>

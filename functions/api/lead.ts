@@ -17,7 +17,7 @@ type LeadEnv = {
 
 type LeadContext = { request: Request; env: LeadEnv }
 
-const DESTINATION = 'contato@gandra.tech'
+const DESTINATION = 'contato.gandratech@gmail.com'
 const BODY_LIMIT = 4096
 const RATE_WINDOW_MS = 10_000
 const RATE_MAX = 5

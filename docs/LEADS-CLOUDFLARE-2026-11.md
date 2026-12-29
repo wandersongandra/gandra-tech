@@ -35,7 +35,7 @@ por padrão no site público.
   `action` obrigatórios; honeypot, limites de tamanho, validações de campos e
   restrição de origem.
 - Entrega: Resend Email REST API, remetente verificado configurado no servidor
-  e destinatário fixo `contato@gandra.tech`. Contatos que informem e-mail são
+  e destinatário fixo `contato.gandratech@gmail.com`. Contatos que informem e-mail são
   incluídos como `reply_to` para facilitar o retorno comercial, sem falsificar
   o remetente autenticado. Contatos por telefone não geram `reply_to`.
 - Dados: nenhuma gravação em banco ou Analytics. Conteúdo do pedido é processado
@@ -113,7 +113,7 @@ Validar ainda com credenciais reais no ambiente de preview controlado:
 
 - Navegação mobile e desktop, teclado e redução de movimento;
 - Widget Turnstile concluído, expirado, bloqueado e token reutilizado;
-- Envio válido com e-mail chegando em `contato@gandra.tech` (verificar status
+- Envio válido com e-mail chegando em `contato.gandratech@gmail.com` (verificar status
   no painel Resend e a caixa Hostinger, sem bounces);
 - Serviço selecionado, resposta informativa para falhas e fallback `mailto:`;
 - Rota não aceita payload inválido, sem consentimento, honeypot preenchido,

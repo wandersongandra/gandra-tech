@@ -1,4 +1,5 @@
 import { formatPrice, getPlan, monthlyPlans } from './pricing.ts'
+import { contactEmail } from './site.ts'
 
 const [hosting, hostingAndChanges] = monthlyPlans
 
@@ -26,7 +27,7 @@ export const faqItems = [
   {
     question: 'Como começa um projeto?',
     answer:
-      'Preencha o formulário de orçamento na página de contato ou escreva para contato@gandra.tech contando o que precisa, o objetivo, referências e o prazo desejado. A primeira etapa é ver se o pedido cabe no que eu faço.',
+      `Preencha o formulário de orçamento na página de contato ou escreva para ${contactEmail} contando o que precisa, o objetivo, referências e o prazo desejado. A primeira etapa é ver se o pedido cabe no que eu faço.`,
   },
   {
     question: 'Vocês atendem só Vespasiano e Belo Horizonte?',

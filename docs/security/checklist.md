@@ -21,7 +21,7 @@ Checklist operacional do site `gandra.tech`. Marque cada item somente depois de 
 - [ ] Validar SPF sem registros duplicados.
 - [ ] Confirmar DKIM publicado pelo provedor escolhido.
 - [ ] Revisar DMARC e a chegada dos relatórios na caixa de monitoramento existente.
-- [ ] Testar `contato@gandra.tech` apenas com destinatários autorizados e sem gerar spam.
+- [ ] Testar `contato.gandratech@gmail.com` apenas com destinatários autorizados e sem gerar spam.
 
 ## GitHub e cadeia de suprimentos
 

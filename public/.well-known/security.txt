@@ -1,4 +1,4 @@
-Contact: mailto:contato@gandra.tech
+Contact: mailto:contato.gandratech@gmail.com
 Expires: 2027-09-21T23:59:59Z
 Canonical: https://gandra.tech/.well-known/security.txt
 Preferred-Languages: pt-BR, en

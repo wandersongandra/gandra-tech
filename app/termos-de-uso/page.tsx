@@ -4,6 +4,7 @@ import Footer from '@/components/Footer'
 import LegalContainer from '@/components/LegalContainer'
 import { createPageMetadata } from '@/lib/seo'
 import { identificacaoLegal } from '@/lib/legal'
+import { contactEmail } from '@/lib/site'
 
 export const metadata: Metadata = {
   ...createPageMetadata({
@@ -123,7 +124,7 @@ export default function TermosDeUso() {
             <h2 id="termos-contato">10. Dúvidas e contato</h2>
             <p>
               Dúvidas sobre estes termos podem ser encaminhadas para{' '}
-              <a href="mailto:contato@gandra.tech">contato@gandra.tech</a>.
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
             </p>
           </section>
         </LegalContainer>

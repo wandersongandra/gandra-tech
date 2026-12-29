@@ -6,6 +6,7 @@ import LegalContainer from '@/components/LegalContainer'
 import ClearSitePreferences from '@/components/ClearSitePreferences'
 import { createPageMetadata } from '@/lib/seo'
 import { leadSubmissionEnabled } from '@/lib/lead-availability'
+import { contactEmail } from '@/lib/site'
 
 export const metadata: Metadata = {
   ...createPageMetadata({
@@ -113,7 +114,7 @@ export default function PoliticaDeCookies() {
             <p>
               Para conhecer as finalidades de tratamento de dados e exercer seus direitos, consulte
               a <Link href="/politica-de-privacidade">Política de Privacidade</Link> ou escreva para{' '}
-              <a href="mailto:contato@gandra.tech">contato@gandra.tech</a>.
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
             </p>
           </section>
         </LegalContainer>

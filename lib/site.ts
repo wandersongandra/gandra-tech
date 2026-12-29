@@ -16,7 +16,7 @@ export const siteDescription =
 // Não usar a data do build: um deploy sem alteração editorial não é modificação.
 export const siteLastModified = '2026-12-29'
 
-export const contactEmail = 'contato@gandra.tech'
+export const contactEmail = 'contato.gandratech@gmail.com'
 export const contactSubject = 'Novo projeto - Gandra Tecnologia'
 export const contactMailto = `mailto:${contactEmail}?subject=${encodeURIComponent(contactSubject)}`
 

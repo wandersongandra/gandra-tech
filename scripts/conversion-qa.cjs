@@ -32,7 +32,7 @@ async function main() {
       const href = await page.locator('.cp-brief__submit').getAttribute('href')
       const emailUrl = new URL(href)
       assert.equal(emailUrl.protocol, 'mailto:')
-      assert.equal(emailUrl.pathname, 'contato@gandra.tech')
+      assert.equal(emailUrl.pathname, 'contato.gandratech@gmail.com')
       assert.match(emailUrl.searchParams.get('subject'), /Sites institucionais/)
       const body = emailUrl.searchParams.get('body')
       for (const snippet of ['Cliente de teste', 'cliente@example.com', 'Preciso de um site institucional']) {
@@ -103,7 +103,7 @@ async function main() {
     // ficam ocultos (html:not(.js)) — em nenhum caso fingem que enviam dados.
     const service = fallback.locator('#brief-service')
     assert.ok((await service.isHidden()) || (await service.isDisabled()), 'sem JS: campo não pode fingir que envia dados')
-    assert.match(await fallback.locator('.cp-brief__submit').getAttribute('href'), /^mailto:contato@gandra\.tech/)
+    assert.match(await fallback.locator('.cp-brief__submit').getAttribute('href'), /^mailto:contato\.gandratech@gmail\.com/)
     assert.ok(await fallback.locator('noscript').count() >= 1, 'sem JS: aviso ausente')
     await noJs.close()
 
