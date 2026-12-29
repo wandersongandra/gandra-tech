@@ -1,0 +1,12 @@
+title = "gandra-tech"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Somente placeholders fictícios de teste; caminhos inteiros não são isentos."
+regexTarget = "match"
+regexes = [
+  '''re_test-only-token''',
+  '''test-only-secret''',
+]

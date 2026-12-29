@@ -26,7 +26,21 @@ scripts/incident/
 
 # env
 .env*
+.dev.vars
+.dev.vars.*
+
+# chaves e dumps
+*.pem
+*.p12
+*.pfx
+*.key
+id_rsa
+id_ed25519
+*.kdbx
 
 # QA visual (gravações antes/depois da auditoria)
 qa-baseline/
 qa-after/
+
+# QA local
+artifacts/

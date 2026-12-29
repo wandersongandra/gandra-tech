@@ -30,6 +30,8 @@ const expectedErrors = [
   [503, 'challenge_unavailable', 'temporariamente indisponível'],
   [400, 'invalid_payload', 'não aceitou os dados'],
   [502, 'delivery_failed', 'não confirmou o recebimento'],
+  [429, 'rate_limited', 'Aguarde um pouco'],
+  [405, 'method_not_allowed', 'apenas o envio do formulário'],
 ]
 for (const [status, code, fragment] of expectedErrors) {
   const message = await leadRejectionMessage(json(status, { code }))

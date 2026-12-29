@@ -19,18 +19,55 @@ type LeadContext = { request: Request; env: LeadEnv }
 
 const DESTINATION = 'contato@gandra.tech'
 const BODY_LIMIT = 4096
+const RATE_WINDOW_MS = 10_000
+const RATE_MAX = 5
+const ALLOWED_KEYS = new Set([
+  'name',
+  'contact',
+  'project',
+  'serviceSlug',
+  'referenceSlug',
+  'token',
+  'website',
+  'consent',
+])
 const ALLOWED_SERVICES = new Map(siteCatalog.services.map((service) => [service.slug, service.title]))
 const ALLOWED_REFERENCES = new Map(siteCatalog.projects.map((project) => [project.slug, project.name]))
+const rateHits = new Map<string, number[]>()
 
-function json(status: number, code: string) {
+function json(status: number, code: string, extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify({ code }), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+      'X-Frame-Options': 'DENY',
+      ...extraHeaders,
     },
   })
+}
+
+function clientIp(request: Request) {
+  return request.headers.get('CF-Connecting-IP')?.trim() || 'unknown'
+}
+
+function rateLimited(ip: string) {
+  const now = Date.now()
+  const recent = (rateHits.get(ip) ?? []).filter((stamp) => now - stamp < RATE_WINDOW_MS)
+  if (recent.length >= RATE_MAX) {
+    rateHits.set(ip, recent)
+    return true
+  }
+  recent.push(now)
+  rateHits.set(ip, recent)
+  if (rateHits.size > 5_000) {
+    for (const [key, stamps] of rateHits) {
+      if (!stamps.some((stamp) => now - stamp < RATE_WINDOW_MS)) rateHits.delete(key)
+    }
+  }
+  return false
 }
 
 async function readLimitedJson(request: Request): Promise<unknown | null> {
@@ -72,9 +109,20 @@ type LeadPayload = {
   token: string
 }
 
+function hasForbiddenControlChars(value: string, allowNewlines: boolean) {
+  for (const char of value) {
+    const code = char.charCodeAt(0)
+    if (code === 0) return true
+    if (code < 32 && !(allowNewlines && (char === '\n' || char === '\t'))) return true
+    if (code === 127) return true
+  }
+  return false
+}
+
 function parseLead(input: unknown): LeadPayload | null {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null
   const obj = input as Record<string, unknown>
+  if (Object.keys(obj).some((key) => !ALLOWED_KEYS.has(key))) return null
   if (obj.website !== '' || obj.consent !== true) return null
   const { name, contact, project, serviceSlug, token } = obj
   if ([name, contact, project, serviceSlug, token].some((item) => typeof item !== 'string')) return null
@@ -89,12 +137,12 @@ function parseLead(input: unknown): LeadPayload | null {
     token: (token as string).trim(),
   }
 
-  if (result.name.length < 2 || result.name.length > 90 || /[\r\n\0]/.test(result.name)) return null
-  if (result.contact.length < 7 || result.contact.length > 120 || /[\r\n\0]/.test(result.contact)) return null
+  if (result.name.length < 2 || result.name.length > 90 || hasForbiddenControlChars(result.name, false)) return null
+  if (result.contact.length < 7 || result.contact.length > 120 || hasForbiddenControlChars(result.contact, false)) return null
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(result.contact)
   const digitCount = result.contact.replace(/\D/g, '').length
   if (!validEmail && (digitCount < 10 || digitCount > 15)) return null
-  if (result.project.length < 15 || result.project.length > 600 || /\0/.test(result.project)) return null
+  if (result.project.length < 15 || result.project.length > 600 || hasForbiddenControlChars(result.project, true)) return null
   if (result.serviceSlug && !ALLOWED_SERVICES.has(result.serviceSlug)) return null
   if (result.referenceSlug && !ALLOWED_REFERENCES.has(result.referenceSlug)) return null
   if (!result.token || result.token.length > 2048) return null
@@ -181,6 +229,9 @@ export async function onRequestPost({ request, env }: LeadContext): Promise<Resp
   if (request.headers.get('origin') !== origin || new URL(request.url).origin !== origin) {
     return json(403, 'forbidden_origin')
   }
+  if (rateLimited(clientIp(request))) {
+    return json(429, 'rate_limited', { 'Retry-After': '10' })
+  }
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
     return json(415, 'unsupported_media_type')
   }
@@ -202,4 +253,9 @@ export async function onRequestPost({ request, env }: LeadContext): Promise<Resp
   } catch {
     return json(502, 'delivery_failed')
   }
+}
+
+export async function onRequest({ request, env }: LeadContext): Promise<Response> {
+  if (request.method === 'POST') return onRequestPost({ request, env })
+  return json(405, 'method_not_allowed', { Allow: 'POST' })
 }

@@ -2,8 +2,8 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Strict-Transport-Security: max-age=15552000
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), midi=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
@@ -29,3 +29,7 @@
 
 /grain.webp
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# O alias pages.dev replica o site fora do hostname canônico.
+https://gandra-tech.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
