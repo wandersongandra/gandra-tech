@@ -12,6 +12,8 @@ Checklist operacional do site `gandra.tech`. Marque cada item somente depois de 
 - [ ] Revisar cache, TTL e invalidação após o último deploy.
 - [ ] Confirmar que o deploy de produção corresponde ao commit aprovado.
 - [ ] Verificar que o certificado HTTPS está válido e repetir o teste no [SSL Labs](https://www.ssllabs.com/ssltest/).
+- [ ] Confirmar CAA publicado e HSTS com `includeSubDomains; preload` ativo na borda.
+- [ ] Revisar o Page Shield: scripts monitorados sem origem desconhecida e sem violação de CSP nova.
 
 ## DNS e email
 
@@ -21,6 +23,7 @@ Checklist operacional do site `gandra.tech`. Marque cada item somente depois de 
 - [ ] Validar SPF sem registros duplicados.
 - [ ] Confirmar DKIM publicado pelo provedor escolhido.
 - [ ] Revisar DMARC e a chegada dos relatórios na caixa de monitoramento existente.
+- [ ] Confirmar DMARC em enforcement (`p=quarantine` ou `p=reject`), nunca `p=none`.
 - [ ] Testar `contato.gandratech@gmail.com` apenas com destinatários autorizados e sem gerar spam.
 
 ## GitHub e cadeia de suprimentos
@@ -32,6 +35,7 @@ Checklist operacional do site `gandra.tech`. Marque cada item somente depois de 
 - [ ] Revisar PRs de dependência; atualizar via PR revisado, não com `npm update` cego.
 - [ ] Executar `npm audit --audit-level=moderate`.
 - [ ] Confirmar execução do OSV Scanner no workflow e revisar qualquer vulnerabilidade encontrada.
+- [ ] Revisar o OpenSSF Scorecard (Code Scanning) e os logs de egress do `harden-runner`.
 - [ ] Executar Gitleaks no checkout e revisar qualquer alerta sem imprimir o segredo.
 - [ ] Confirmar que nenhum `.env`, log, dump, chave privada ou source map entrou no commit.
 

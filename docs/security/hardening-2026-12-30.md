@@ -1,0 +1,240 @@
+# Runbook de blindagem — gandra.tech — 30/12/2026
+
+Ações de painel (Cloudflare e GitHub) que **não** podem ser feitas por código neste repositório.
+Execute na ordem indicada e registre a evidência de cada item. Não cole tokens, cookies, e-mails
+pessoais ou dados de visitantes neste arquivo.
+
+O código que acompanha este runbook (HSTS máximo no `_headers`, `harden-runner`, OpenSSF Scorecard)
+vai por Pull Request separado. **A ativação do HSTS preload (A3) é o último passo de tudo.**
+
+Legenda: 🟢 baixo risco · 🟡 exige atenção · 🔴 compromisso difícil de reverter.
+
+---
+
+## PARTE A — Cloudflare
+
+### A1. 🟢 CAA records (trava quem pode emitir certificado)
+
+**Por quê:** hoje não há CAA (audit 29/12). Sem CAA, qualquer CA pode emitir certificado para o
+domínio. CAA restringe às CAs autorizadas.
+
+**Onde:** Dashboard Cloudflare → domínio `gandra.tech` → **SSL/TLS → Edge Certificates →** role até
+**CAA Records** e use o **botão "Add CAA records" / helper automático** da Cloudflare.
+
+> ⚠️ **Use o helper da Cloudflare.** Ele adiciona exatamente as CAs que a Cloudflare usa para o seu
+> domínio. Montar a lista à mão e esquecer uma CA **quebra a renovação do certificado**. Só edite
+> manualmente se o helper não existir no seu plano.
+
+Se precisar manual (DNS → Records → Add → tipo CAA), inclua ao menos:
+
+```
+gandra.tech  CAA  0 issue "letsencrypt.org"
+gandra.tech  CAA  0 issue "pki.goog"
+gandra.tech  CAA  0 issue "ssl.com"
+gandra.tech  CAA  0 issuewild "letsencrypt.org"
+gandra.tech  CAA  0 issuewild "pki.goog"
+gandra.tech  CAA  0 iodef "mailto:contato.gandratech@gmail.com"
+```
+
+**Verificar:**
+```bash
+dig +short CAA gandra.tech
+```
+Depois confirme uma renovação/emissão bem-sucedida no painel (Edge Certificates → status "Active").
+
+---
+
+### A2. 🟡 DMARC: sair de `p=none` para enforcement
+
+**Por quê:** DMARC está em `p=none` (audit 29/12) — monitora mas não protege contra spoofing do
+seu domínio. Subir para `quarantine` e depois `reject` impede falsificação.
+
+**Onde:** DNS → Records → registro TXT em `_dmarc.gandra.tech`.
+
+**Pré-requisito:** SPF e DKIM já publicados e passando (o checklist mensal cobre isso). **Não pule.**
+
+**Rampa (uma semana em cada etapa, observando os relatórios `rua`):**
+
+1. Monitorar com relatório agregado:
+   ```
+   _dmarc.gandra.tech  TXT  "v=DMARC1; p=none; rua=mailto:dmarc@gandra.tech; fo=1"
+   ```
+2. Quarentena parcial:
+   ```
+   _dmarc.gandra.tech  TXT  "v=DMARC1; p=quarantine; pct=25; rua=mailto:dmarc@gandra.tech; fo=1"
+   ```
+   suba `pct` para 50 → 100 se os relatórios não mostrarem falha de fonte legítima.
+3. Enforcement total:
+   ```
+   _dmarc.gandra.tech  TXT  "v=DMARC1; p=reject; rua=mailto:dmarc@gandra.tech; fo=1"
+   ```
+
+> 🟡 Confirme que `dmarc@gandra.tech` (ou outra caixa que você leia) existe antes. Se todo e-mail
+> legítimo sai do mesmo provedor com SPF+DKIM alinhados, a rampa é tranquila.
+
+**Verificar:**
+```bash
+dig +short TXT _dmarc.gandra.tech
+```
+
+---
+
+### A3. 🔴 HSTS preload (FAZER POR ÚLTIMO)
+
+**Por quê:** força HTTPS em todo o domínio e subdomínios, antes mesmo do primeiro acesso, direto no
+navegador. **Compromisso quase irreversível:** sair da lista de preload leva meses e todo subdomínio
+precisa servir HTTPS para sempre.
+
+**Pré-requisitos (confirme TODOS antes):**
+- O PR de código com `max-age=63072000; includeSubDomains; preload` no `_headers` está em produção.
+- **Todo** subdomínio de `gandra.tech` serve HTTPS válido (inclusive os de e-mail que tenham host web).
+- Você aceita o compromisso de manter tudo em HTTPS indefinidamente.
+
+**Onde:** SSL/TLS → **Edge Certificates → HTTP Strict Transport Security (HSTS) → Enable**:
+- Max Age: **12 months** (ou mais)
+- Include subdomains: **On**
+- Preload: **On**
+- No-Sniff header: **On**
+
+**Submeter:** depois de confirmar o header em produção, submeta `gandra.tech` em
+<https://hstspreload.org/>.
+
+**Verificar:**
+```bash
+curl -sI https://gandra.tech | grep -i strict-transport-security
+# Esperado: max-age=63072000; includeSubDomains; preload
+```
+
+> Nota: a produção já mostrou valores diferentes (`15552000` em 29/12). O painel é a fonte-da-verdade;
+> alinhe o Max Age do painel ao do `_headers`.
+
+---
+
+### A4. 🟡 TLS mínimo 1.3
+
+**Por quê:** hoje o mínimo é 1.2 (o audit observou 1.3 já sendo negociado). Subir para 1.3-only
+elimina downgrade para versões antigas. **Trade-off:** derruba navegadores/dispositivos muito antigos.
+
+**Onde:** SSL/TLS → **Edge Certificates → Minimum TLS Version → TLS 1.3**.
+
+**Verificar:**
+```bash
+# 1.2 deve FALHAR, 1.3 deve passar:
+curl -sI --tls-max 1.2 https://gandra.tech        # deve falhar o handshake
+curl -sI --tlsv1.3 https://gandra.tech | head -1  # deve responder 200/301
+```
+
+---
+
+### A5. 🟢 WAF — Managed Rules + regras custom
+
+**Onde:** Security → **WAF**.
+
+1. **Managed rules:** habilite o **Cloudflare Managed Ruleset** e o **OWASP Core Ruleset**
+   (Security → WAF → Managed rules → Deploy). Comece com ação **Log/Managed Challenge** e promova
+   para **Block** após observar falsos positivos em Security Events.
+2. **Regra custom — reforço de origem na API** (defesa-em-profundidade; o código já valida origin):
+   - WAF → Custom rules → Create:
+   - Expressão: `(http.request.uri.path contains "/api/") and (http.host ne "gandra.tech")`
+   - Ação: **Block**
+3. **Rate limiting dedicado** em `/api/lead` (confirme a regra existente ou crie):
+   - Security → WAF → Rate limiting rules
+   - Match: `http.request.uri.path eq "/api/lead" and http.request.method eq "POST"`
+   - 10 requests / 1 min por IP → **Managed Challenge** ou **Block**.
+
+**Verificar:** Security → **Events** após 24h — confira bloqueios e ausência de falso positivo nas
+rotas legítimas (home, `/contato`, `/precos`).
+
+---
+
+### A6. 🟢 Bot protection
+
+**Onde:** Security → **Bots** → habilite **Bot Fight Mode** (ou **Super Bot Fight Mode** se o plano
+permitir: "Definitely automated" → Block; "Verified bots" → Allow).
+
+Mantenha a allowlist de crawlers legítimos do checklist (Googlebot, Bingbot, OAI-SearchBot,
+PerplexityBot, Claude-SearchBot, Applebot, DuckAssistBot).
+
+---
+
+### A7. 🟢 Page Shield (telemetria de CSP e scripts) — sua escolha de telemetria
+
+**Por quê:** monitora scripts carregados e recebe relatórios de violação de CSP em tempo real — é
+como você "vê" tentativas de injeção.
+
+**Onde:** Security → **Page Shield → Enable**. Ative **Script Monitoring** e, se disponível no plano,
+os alertas de script/conexão novos.
+
+**Verificar:** Page Shield → aba Scripts deve listar `static.cloudflareinsights.com`,
+`challenges.cloudflare.com` (quando o formulário está ativo) e os próprios scripts do site, sem
+origens desconhecidas.
+
+---
+
+### A8. 🟡 Cloudflare Access nos previews `*.pages.dev`
+
+**Por quê:** os deploys de preview replicam o site fora do hostname canônico. Hoje há `X-Robots-Tag:
+noindex` (bom), mas o conteúdo fica acessível. Access exige login para abrir previews.
+
+**Onde:** Zero Trust → Access → **Applications → Add → Self-hosted**, domínio
+`gandra-tech.pages.dev` (e o padrão de preview `*.gandra-tech.pages.dev`), política: **Allow** só
+e-mails/identidades suas. (Requer Cloudflare Zero Trust habilitado na conta — plano free cobre o básico.)
+
+**Verificar:** abrir um link de preview numa janela anônima deve pedir autenticação.
+
+---
+
+### A9. 🟢 Secrets e preview
+
+- **Env de preview:** em Pages → Settings → Environment variables, confirme que o ambiente
+  **Preview** NÃO tem `RESEND_API_KEY`/`TURNSTILE_SECRET_KEY` reais (a Function responde `503`
+  `temporarily_unavailable` sem eles — previews não devem enviar e-mail real).
+- **Rotação:** defina cadência (ex.: trimestral) para girar `RESEND_API_KEY` e
+  `TURNSTILE_SECRET_KEY`. Girar = criar nova chave no provedor → atualizar o secret no Pages (Production)
+  → revogar a antiga → validar envio de um lead de teste.
+
+---
+
+## PARTE B — GitHub (`wandersongandra/gandra-tech`)
+
+### B1. 🟡 Proteção da branch `main`
+
+**Onde:** Settings → **Branches → Add branch ruleset** (ou Branch protection rules) para `main`:
+- ✅ Require a pull request before merging (≥1 approval)
+- ✅ Require review from Code Owners (já há `CODEOWNERS`)
+- ✅ Require conversation resolution before merging
+- ✅ Require status checks to pass → selecione: `lint`, `typecheck`, `test`, `build`, `browser-qa`,
+  `audit`, `gitleaks`, `codeql`
+- ✅ Require branches to be up to date before merging
+- ✅ Require linear history
+- ✅ Block force pushes · ✅ Restrict deletions
+- (opcional 🟡) Require signed commits
+
+**Verificar:** tentar push direto na `main` deve ser recusado.
+
+### B2. 🟢 Recursos de segurança do repositório
+
+**Onde:** Settings → **Advanced Security / Code security**:
+- ✅ Secret scanning + **Push protection**
+- ✅ Dependabot alerts + **Dependabot security updates** (o `dependabot.yml` já abre PRs de versão)
+- ✅ CodeQL / Code scanning (workflow já existe)
+- ✅ Private vulnerability reporting
+
+### B3. 🟢 Conta/organização
+- ✅ Exigir **2FA** na conta dona do repositório.
+- Settings → Actions → General → **Workflow permissions → Read repository contents** (token padrão
+  read-only; os workflows elevam só o necessário por job).
+- Actions → General → **Allow select actions** fixadas por SHA (o repo já fixa todas por SHA).
+
+**Verificar:** Security → Overview deve mostrar tudo verde, sem alertas abertos.
+
+---
+
+## Ordem recomendada
+
+1. Merge do PR de código (HSTS no `_headers` + `harden-runner` + Scorecard).
+2. A1 (CAA) → A2 (DMARC rampa) → A4 (TLS 1.3) → A5/A6/A7 (WAF/Bots/Page Shield) → A8/A9.
+3. B1–B3 (GitHub) a qualquer momento.
+4. **A3 (HSTS preload) por último**, com o header já vivo em produção.
+5. Avise quando A1/A2 estiverem aplicados: habilito as asserções de DMARC/CAA no healthcheck de 6h
+   (PR 3), fechando o loop para pegar regressão automaticamente.

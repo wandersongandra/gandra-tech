@@ -121,7 +121,7 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
   const requiredHeaders = [
     'X-Content-Type-Options: nosniff',
     'X-Frame-Options: DENY',
-    'Strict-Transport-Security: max-age=31536000',
+    'Strict-Transport-Security: max-age=63072000; includeSubDomains; preload',
     'Referrer-Policy:',
     'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()',
     'Cross-Origin-Opener-Policy: same-origin',
