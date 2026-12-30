@@ -237,8 +237,10 @@ function melt(mark: HTMLElement, ctx: Ctx, defs: SVGElement): Effect | null {
   }
   window.addEventListener('pointermove', onMove, { passive: true })
   // Toque na palavra (KineticWordmark): a tinta escorre sem pedir sensor.
+  let pendingPulse = false
   const onPulse = () => {
-    energy = Math.min(1.6, energy + 1.1)
+    if (!molten) pendingPulse = true
+    else energy = Math.min(1.6, energy + 1.1)
     wakeLoop() // acorda o rAF se o loop estiver dormindo no idle
   }
   root.addEventListener('gt:wordmark-pulse', onPulse)
@@ -255,6 +257,10 @@ function melt(mark: HTMLElement, ctx: Ctx, defs: SVGElement): Effect | null {
         if (now - born < 1600 || (document.timeline?.currentTime as number) < 2400) return true
         root.classList.add('is-molten')
         molten = true
+        if (pendingPulse) {
+          energy = Math.min(1.6, energy + 1.1)
+          pendingPulse = false
+        }
       }
       const boxes = letters.map((l) =>
         l ? { left: l.offsetLeft, width: l.offsetWidth, top: l.offsetTop, height: l.offsetHeight } : null

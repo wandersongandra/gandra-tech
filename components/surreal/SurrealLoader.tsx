@@ -27,6 +27,10 @@ export default function SurrealLoader() {
     }
     let idle = 0
     let started = false
+    let pendingPulse = false
+    const rememberPulse = () => { pendingPulse = true }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      window.addEventListener('gt:wordmark-pulse', rememberPulse)
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
@@ -78,6 +82,11 @@ export default function SurrealLoader() {
         const offEngine = engine.mount({ fine })
         keep(offEngine)
         document.documentElement.dataset.surreal = 'on'
+        window.removeEventListener('gt:wordmark-pulse', rememberPulse)
+        if (pendingPulse) {
+          pendingPulse = false
+          document.querySelector('.m-hero__mark .kinetic')?.dispatchEvent(new CustomEvent('gt:wordmark-pulse', { bubbles: true }))
+        }
         // Fluido de tinta no hero (home): chunk separado.
         // Só após interação com o hero; não inicia por temporizador.
         let cancelFluidSchedule = () => {}
@@ -142,6 +151,7 @@ export default function SurrealLoader() {
 
     return () => {
       cancelled = true
+      window.removeEventListener('gt:wordmark-pulse', rememberPulse)
       removeTriggers()
       cancelIdle()
       while (bag.length) bag.pop()?.()

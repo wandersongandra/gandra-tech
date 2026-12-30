@@ -5,6 +5,5 @@ export function decorativeEffectsStart(options: {
   saveData: boolean
 }): 'static' | 'interaction' | 'idle' {
   if (options.reduced) return 'static'
-  if (!options.fine || options.saveData) return 'interaction'
   return 'idle'
 }
