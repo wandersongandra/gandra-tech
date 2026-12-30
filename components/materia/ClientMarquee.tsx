@@ -33,6 +33,10 @@ export default function ClientMarquee() {
     const duration = Number(animation.effect?.getTiming().duration)
     if (Number.isFinite(duration) && duration > 0)
       animation.currentTime = Number(animation.currentTime ?? 0) + duration * 1000
+    const visibility = new IntersectionObserver(([entry]) => {
+      track.classList.toggle('is-offscreen', !entry.isIntersecting)
+    })
+    visibility.observe(track)
     let direction = 1
     const proxy = { rate: 1, skew: 0 }
     const apply = () => {
@@ -56,6 +60,8 @@ export default function ClientMarquee() {
       },
     })
     return () => {
+      visibility.disconnect()
+      track.classList.remove('is-offscreen')
       st.kill()
       rateTo.tween.kill()
       skewTo.tween.kill()

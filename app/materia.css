@@ -925,6 +925,10 @@ body {
   padding-right: 0;
 }
 
+.m-clients__track.is-offscreen {
+  animation-play-state: paused !important;
+}
+
 .m-clients__track {
   --skew: 0deg;
   display: flex;

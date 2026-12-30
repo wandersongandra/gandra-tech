@@ -44,19 +44,26 @@ export default function Stack() {
     })
 
     let hovered = false
-    const pause = () => {
-      hovered = true
-      tweens.forEach((tween) => tween.pause())
+    let focused = false
+    let visible = false
+    const sync = () => tweens.forEach((tween) => visible && !hovered && !focused ? tween.play() : tween.pause())
+    const enter = () => { hovered = true; sync() }
+    const leave = () => { hovered = false; sync() }
+    const focus = () => { focused = true; sync() }
+    const blur = (e: FocusEvent) => {
+      focused = viewport.contains(e.relatedTarget as Node | null)
+      sync()
     }
-    const resume = () => {
-      hovered = false
-      tweens.forEach((tween) => tween.play())
-    }
-
-    viewport.addEventListener('mouseenter', pause)
-    viewport.addEventListener('mouseleave', resume)
-    viewport.addEventListener('focusin', pause)
-    viewport.addEventListener('focusout', resume)
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    tweens.forEach((tween) => tween.pause())
+    visibility.observe(section)
+    viewport.addEventListener('mouseenter', enter)
+    viewport.addEventListener('mouseleave', leave)
+    viewport.addEventListener('focusin', focus)
+    viewport.addEventListener('focusout', blur)
 
     const settle = tweens.map((tween) => gsap.quickTo(tween, 'timeScale', { duration: 0.9, ease: 'power3.out' }))
     const st = ScrollTrigger.create({
@@ -74,13 +81,14 @@ export default function Stack() {
     })
 
     return () => {
+      visibility.disconnect()
       st.kill()
       settle.forEach((fn) => fn.tween.kill())
       tweens.forEach((tween) => tween.kill())
-      viewport.removeEventListener('mouseenter', pause)
-      viewport.removeEventListener('mouseleave', resume)
-      viewport.removeEventListener('focusin', pause)
-      viewport.removeEventListener('focusout', resume)
+      viewport.removeEventListener('mouseenter', enter)
+      viewport.removeEventListener('mouseleave', leave)
+      viewport.removeEventListener('focusin', focus)
+      viewport.removeEventListener('focusout', blur)
     }
   }), [ready, reduced])
 
