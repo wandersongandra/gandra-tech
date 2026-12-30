@@ -119,7 +119,7 @@ exigem configuração no GitHub, Cloudflare, registrador ou provedor de email:
 - [SECURITY.md — políticas gerais](docs/SECURITY.md)
 - [Configuração de segurança — SECURITY-CONFIG.md](docs/security/configuration.md)
 - [Resposta a incidentes — INCIDENT-RESPONSE.md](docs/security/incident-response.md)
-- [PANEL-TASKS.md — pendências de painel](PANEL-TASKS.md)
+- [PANEL-TASKS.md — pendências de painel](docs/PANEL-TASKS.md)
 
 ## Segurança
 
