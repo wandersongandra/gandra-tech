@@ -106,7 +106,21 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
     const bar = footer.querySelector<HTMLElement>('.m-footer__bar')
     const floor = () => (bar ? bar.getBoundingClientRect().top - footer.getBoundingClientRect().top : footer.clientHeight)
 
+    let visible = false
+    let settled = false
     const step = createFixedStep()
+    const wake = () => {
+      if (settled || !visible) return
+      if (!rafRef.current) rafRef.current = requestAnimationFrame(tick)
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible) { last = 0; wake() }
+      else stop()
+    })
+    visibility.observe(footer)
+    const cleanResize = stageCleanups.current.get(stage)
+    stageCleanups.current.set(stage, () => { cleanResize?.(); visibility.disconnect() })
     let last = 0
     const tick = (now: number) => {
       const elapsed = last ? now - last : FRAME_MS
@@ -140,9 +154,11 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
         b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.r.toFixed(1)}deg) scaleX(var(--sx))`
       }
       })
-      rafRef.current = requestAnimationFrame(tick)
+      settled = bodies.every((b) => !b.drag && b.y + b.h >= floor() - 0.5 &&
+        Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr) < 0.05)
+      if (!settled && visible) rafRef.current = requestAnimationFrame(tick)
     }
-    rafRef.current = requestAnimationFrame(tick)
+    rafRef.current = 0
 
     // Arrastar e arremessar com Pointer Events (mouse, caneta e toque).
     stage.addEventListener('pointerdown', (e) => {
@@ -154,6 +170,8 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
       const r = footer.getBoundingClientRect()
       b.drag = { id: e.pointerId, dx: e.clientX - r.left - b.x, dy: e.clientY - r.top - b.y, lx: e.clientX, ly: e.clientY, lt: performance.now() }
       el.classList.add('is-grabbed')
+      settled = false
+      wake()
     })
     stage.addEventListener('pointermove', (e) => {
       const b = bodies.find((body) => body.drag?.id === e.pointerId)
@@ -174,6 +192,8 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
       const b = bodies.find((body) => body.drag?.id === e.pointerId)
       if (!b) return
       b.drag = null
+      settled = false
+      wake()
       b.el.classList.remove('is-grabbed')
     }
     stage.addEventListener('pointerup', end)
