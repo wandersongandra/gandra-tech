@@ -110,19 +110,18 @@ curl -sI https://gandra.tech | grep -i strict-transport-security
 
 ---
 
-### A4. 🟡 TLS mínimo 1.3
+### A4. 🟢 TLS 1.2 + 1.3 aceitos (A+)
 
-**Por quê:** hoje o mínimo é 1.2 (o audit observou 1.3 já sendo negociado). Subir para 1.3-only
-elimina downgrade para versões antigas. **Trade-off:** derruba navegadores/dispositivos muito antigos.
+**Decisão:** aceitar TLS 1.2 e 1.3 no site público para manter compatibilidade com dispositivos,
+navegadores e proxies corporativos. O objetivo passa a ser TLS 1.2 como mínimo efetivo na borda.
 
-**Onde:** SSL/TLS → **Edge Certificates → Minimum TLS Version → TLS 1.3**.
+**Evidência em 30/12/2026:** o [SSL Labs](https://www.ssllabs.com/ssltest/analyze.html?d=gandra.tech)
+avaliou os quatro endpoints IPv4/IPv6 com nota A+. Todos aceitaram TLS 1.2 e 1.3 e recusaram
+TLS 1.0 e 1.1. A configuração anterior de 1.3 no painel não se refletiu nesse resultado externo.
 
-**Verificar:**
-```bash
-# 1.2 deve FALHAR, 1.3 deve passar:
-curl -sI --tls-max 1.2 https://gandra.tech        # deve falhar o handshake
-curl -sI --tlsv1.3 https://gandra.tech | head -1  # deve responder 200/301
-```
+**Verificar:** consulte o SSL Labs por endpoint após mudanças na borda. Confirme TLS 1.2 e 1.3
+ativos, TLS 1.0 e 1.1 recusados e a nota A+. Confira também `/` e `/contato`.
+Se houver divergência, registre o estado do painel e o resultado externo separadamente.
 
 ---
 
@@ -233,7 +232,7 @@ e-mails/identidades suas. (Requer Cloudflare Zero Trust habilitado na conta — 
 ## Ordem recomendada
 
 1. Merge do PR de código (HSTS no `_headers` + `harden-runner` + Scorecard).
-2. A1 (CAA) → A2 (DMARC rampa) → A4 (TLS 1.3) → A5/A6/A7 (WAF/Bots/Page Shield) → A8/A9.
+2. A1 (CAA) → A2 (DMARC rampa) → A4 (TLS 1.2 + 1.3) → A5/A6/A7 (WAF/Bots/Page Shield) → A8/A9.
 3. B1–B3 (GitHub) a qualquer momento.
 4. **A3 (HSTS preload) por último**, com o header já vivo em produção.
 5. Avise quando A1/A2 estiverem aplicados: habilito as asserções de DMARC/CAA no healthcheck de 6h
