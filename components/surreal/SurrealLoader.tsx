@@ -88,7 +88,7 @@ export default function SurrealLoader() {
           document.querySelector('.m-hero__mark .kinetic')?.dispatchEvent(new CustomEvent('gt:wordmark-pulse', { bubbles: true }))
         }
         // Fluido de tinta no hero (home): chunk separado.
-        // Só após interação com o hero; não inicia por temporizador.
+        // A mancha automática após 8 segundos faz parte do efeito e deve ser preservada.
         let cancelFluidSchedule = () => {}
         if (pathname === '/' || pathname === '') {
           const hero = document.querySelector('.m-hero')
