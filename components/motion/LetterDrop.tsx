@@ -31,6 +31,7 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
   const stageRef = useRef<HTMLDivElement | null>(null)
   const bodiesRef = useRef<Body[]>([])
   const rafRef = useRef(0)
+  const returns = useRef(new Set<Animation | { kill: () => void }>())
 
   const stop = useCallback(() => {
     cancelAnimationFrame(rafRef.current)
@@ -150,24 +151,42 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
     const bodies = bodiesRef.current
     const mark = document.querySelector<HTMLElement>(targetSelector)
     if (!stage) return
-    void loadGsap().then(({ gsap }) => gsap.to(bodies, {
-      x: (i: number) => bodies[i].home.x,
-      y: (i: number) => bodies[i].home.y,
-      r: 0,
-      duration: 0.9,
-      ease: 'expo.inOut',
-      stagger: 0.03,
-      onUpdate: () => {
-        for (const b of bodies) b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.r}deg) scaleX(var(--sx))`
-      },
-      onComplete: () => {
-        stage.remove()
-        if (stageRef.current !== stage) return
-        if (mark) mark.style.removeProperty('visibility')
-        stageRef.current = null
-        bodiesRef.current = []
-      },
-    }))
+    const finish = () => {
+      stage.remove()
+      if (stageRef.current !== stage) return
+      mark?.style.removeProperty('visibility')
+      stageRef.current = null
+      bodiesRef.current = []
+    }
+    void loadGsap().then(({ gsap }) => {
+      if (!stage.isConnected) return
+      const tween = gsap.to(bodies, {
+        x: (i: number) => bodies[i].home.x,
+        y: (i: number) => bodies[i].home.y,
+        r: 0,
+        duration: 0.9,
+        ease: 'expo.inOut',
+        stagger: 0.03,
+        onUpdate: () => {
+          for (const b of bodies) b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.r}deg) scaleX(var(--sx))`
+        },
+        onComplete: () => { returns.current.delete(tween); finish() },
+      })
+      returns.current.add(tween)
+    }).catch(() => {
+      if (!stage.isConnected) return
+      const animations = bodies.map((b, i) => {
+        const frames = Array.from({ length: 61 }, (_, step) => {
+          const t = step / 60
+          const p = t === 0 || t === 1 ? t : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2
+          return { transform: `translate3d(${b.x + (b.home.x - b.x) * p}px, ${b.y + (b.home.y - b.y) * p}px, 0) rotate(${b.r * (1 - p)}deg) scaleX(var(--sx))` }
+        })
+        const animation = b.el.animate(frames, { duration: 900, delay: i * 30, fill: 'forwards' })
+        returns.current.add(animation)
+        return animation.finished.catch(() => {}).finally(() => returns.current.delete(animation))
+      })
+      void Promise.all(animations).then(finish)
+    })
   }, [stop, targetSelector])
 
   const toggle = () => {
@@ -180,6 +199,11 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
   useEffect(() => {
     return () => {
       stop()
+      for (const item of returns.current) {
+        if ('cancel' in item) item.cancel()
+        else item.kill()
+      }
+      returns.current.clear()
       stageRef.current?.remove()
       const mark = document.querySelector<HTMLElement>(targetSelector)
       if (mark) mark.style.removeProperty('visibility')

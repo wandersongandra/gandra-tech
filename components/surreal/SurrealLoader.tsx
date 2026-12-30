@@ -47,7 +47,7 @@ export default function SurrealLoader() {
           const hash = window.location.hash
           if (hash.length > 1) scrollToSection(hash, { immediate: true })
           window.dispatchEvent(new Event('gt:folio-ready'))
-        })
+        }).catch(() => { window.__lenis?.resize?.() })
       }
       refresh()
       if (document.fonts?.status === 'loading') void document.fonts.ready.then(refresh)
