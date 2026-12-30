@@ -27,6 +27,10 @@ export default function SurrealLoader() {
     }
     let idle = 0
     let started = false
+    let pendingPulse = false
+    const rememberPulse = () => { pendingPulse = true }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      window.addEventListener('gt:wordmark-pulse', rememberPulse)
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
@@ -43,7 +47,7 @@ export default function SurrealLoader() {
           const hash = window.location.hash
           if (hash.length > 1) scrollToSection(hash, { immediate: true })
           window.dispatchEvent(new Event('gt:folio-ready'))
-        })
+        }).catch(() => { window.__lenis?.resize?.() })
       }
       refresh()
       if (document.fonts?.status === 'loading') void document.fonts.ready.then(refresh)
@@ -78,18 +82,25 @@ export default function SurrealLoader() {
         const offEngine = engine.mount({ fine })
         keep(offEngine)
         document.documentElement.dataset.surreal = 'on'
+        window.removeEventListener('gt:wordmark-pulse', rememberPulse)
+        if (pendingPulse) {
+          pendingPulse = false
+          document.querySelector('.m-hero__mark .kinetic')?.dispatchEvent(new CustomEvent('gt:wordmark-pulse', { bubbles: true }))
+        }
         // Fluido de tinta no hero (home): chunk separado.
-        // Só após interação com o hero; não inicia por temporizador.
+        // A mancha automática após 8 segundos faz parte do efeito e deve ser preservada.
         let cancelFluidSchedule = () => {}
-        if (fine && (pathname === '/' || pathname === '')) {
+        if (pathname === '/' || pathname === '') {
           const hero = document.querySelector('.m-hero')
           const onHero = () => bootFluid()
           cancelFluidSchedule = () => {
+            window.clearTimeout(fluidTimer)
             hero?.removeEventListener('pointerdown', onHero)
             hero?.removeEventListener('pointermove', onHero)
           }
           keep(cancelFluidSchedule)
           let fluidStarted = false
+          let fluidTimer = 0
           const bootFluid = () => {
             if (cancelled || fluidStarted) return
             fluidStarted = true
@@ -101,6 +112,7 @@ export default function SurrealLoader() {
           }
           hero?.addEventListener('pointerdown', onHero, { once: true, passive: true })
           hero?.addEventListener('pointermove', onHero, { once: true, passive: true })
+          fluidTimer = window.setTimeout(bootFluid, 8000)
         }
         // fase 4: a prensa (meio-tom, rolo, pincel, som, modo tinta)
         import('./press').then((press) => {
@@ -134,14 +146,15 @@ export default function SurrealLoader() {
     }
     triggers.forEach((t) => window.addEventListener(t, start, { once: true, passive: true }))
     // no 404 os dígitos caem já na chegada: a tinta precisa estar pronta
-    if (loading === 'idle' || loading === 'static') {
-      if (document.querySelector('.nf-play')) start()
-      else if (document.readyState === 'complete') schedule()
+    if (document.querySelector('.nf-play')) start()
+    else if (loading === 'idle' || loading === 'static') {
+      if (document.readyState === 'complete') schedule()
       else window.addEventListener('load', schedule, { once: true })
     }
 
     return () => {
       cancelled = true
+      window.removeEventListener('gt:wordmark-pulse', rememberPulse)
       removeTriggers()
       cancelIdle()
       while (bag.length) bag.pop()?.()

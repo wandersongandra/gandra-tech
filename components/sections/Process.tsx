@@ -41,7 +41,7 @@ export default function Process() {
           opacity: 0,
           duration: 1,
           ease: 'expo.out',
-          scrollTrigger: { trigger: step, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: step, start: 'top 85%' },
         })
       })
     }, section)

@@ -1,3 +1,4 @@
+import { frameEase } from '@/lib/fixed-step'
 import { blobPath, dotPath, rng } from './blob'
 
 /**
@@ -237,8 +238,10 @@ function melt(mark: HTMLElement, ctx: Ctx, defs: SVGElement): Effect | null {
   }
   window.addEventListener('pointermove', onMove, { passive: true })
   // Toque na palavra (KineticWordmark): a tinta escorre sem pedir sensor.
+  let pendingPulse = false
   const onPulse = () => {
-    energy = Math.min(1.6, energy + 1.1)
+    if (!molten) pendingPulse = true
+    else energy = Math.min(1.6, energy + 1.1)
     wakeLoop() // acorda o rAF se o loop estiver dormindo no idle
   }
   root.addEventListener('gt:wordmark-pulse', onPulse)
@@ -255,6 +258,10 @@ function melt(mark: HTMLElement, ctx: Ctx, defs: SVGElement): Effect | null {
         if (now - born < 1600 || (document.timeline?.currentTime as number) < 2400) return true
         root.classList.add('is-molten')
         molten = true
+        if (pendingPulse) {
+          energy = Math.min(1.6, energy + 1.1)
+          pendingPulse = false
+        }
       }
       const boxes = letters.map((l) =>
         l ? { left: l.offsetLeft, width: l.offsetWidth, top: l.offsetTop, height: l.offsetHeight } : null
@@ -460,7 +467,7 @@ function notFound(box: HTMLElement, ctx: Ctx, defs: SVGElement): Effect {
   let on = false
   const puddles: HTMLElement[] = []
   return {
-    frame() {
+    frame(_now, dt) {
       const floor = box.clientHeight - (els[0]?.offsetHeight ?? 0)
       let moving = false
       els.forEach((el, i) => {
@@ -496,7 +503,7 @@ function notFound(box: HTMLElement, ctx: Ctx, defs: SVGElement): Effect {
         p.y = y
         p.vy = vy
       })
-      energy *= 0.9
+      energy *= Math.pow(0.9, dt / (1000 / 60))
       {
         const sc = energy * 30
         if (sc > 0.8) {
@@ -589,7 +596,7 @@ export function mount(opts: { fine: boolean }): () => void {
     const y = window.scrollY
     const inst = (y - lastY) / Math.max(dt, 1)
     lastY = y
-    vel += (inst - vel) * 0.25
+    vel += (inst - vel) * frameEase(0.25, dt)
     if (Math.abs(vel) < 0.001) vel = 0
     let busy = Math.abs(vel) > 0.002
     for (const e of effects) if (e.frame(now, dt)) busy = true

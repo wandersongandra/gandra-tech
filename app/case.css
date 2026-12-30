@@ -898,6 +898,7 @@
    steps() a ~7 quadros/s — textura de filme, não animação contínua. */
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .grain {
+    inset: -6%;
     animation: grain-jump 0.9s steps(6) infinite;
     will-change: transform;
   }

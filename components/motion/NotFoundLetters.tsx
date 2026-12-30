@@ -1,5 +1,6 @@
 'use client'
 import { useRef, useEffect } from 'react'
+import { createFixedStep, FRAME_MS } from '@/lib/fixed-step'
 
 /**
  * Playground do 404: os dígitos caem do céu, quicam no chão e fogem do
@@ -68,15 +69,26 @@ export default function NotFoundLetters() {
       vy: 0,
       r: 0,
       vr: (Math.random() - 0.5) * 4,
+      previous: { x: 0, y: 0, r: 0 },
     }))
 
-    function tick() {
+    for (const b of bodies) b.previous = { x: b.x, y: b.y, r: b.r }
+    const step = createFixedStep()
+    let last = 0
+    function tick(now: number) {
       raf = 0
-      const floor = boxH - sizes[0].h
+      const elapsed = last ? now - last : FRAME_MS
+      last = now
       let energy = 0
+      let updated = false
+      const alpha = step(elapsed, () => {
+      updated = true
+      const floor = boxH - sizes[0].h
+      energy = 0
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i]
         const size = sizes[i]
+        b.previous = { x: b.x, y: b.y, r: b.r }
         b.vy += 0.5
 
         // Repulsão do cursor num raio de 150px.
@@ -116,9 +128,18 @@ export default function NotFoundLetters() {
         }
 
         energy += Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr)
-        b.el.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.r}deg)`
       }
-      if (energy < 0.05 && mouse.x < -9000) {
+      })
+      const settled = updated && energy < 0.05 && mouse.x < -9000
+      for (const b of bodies) {
+        const a = settled ? 1 : alpha
+        const x = b.previous.x + (b.x - b.previous.x) * a
+        const y = b.previous.y + (b.y - b.previous.y) * a
+        const r = b.previous.r + (b.r - b.previous.r) * a
+        b.el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`
+      }
+      if (settled) {
+        last = 0
         sleeping = true
         return
       }

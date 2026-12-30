@@ -1,0 +1,52 @@
+name: Motion inventory
+
+on:
+  push:
+    branches: [fix/gandra-06-finishing]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      QA_ENGINE: ${{ matrix.engine }}
+      QA_ORIGIN: https://127.0.0.1:8443
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Install Firefox software graphics
+        if: matrix.engine == 'firefox'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+      - run: npm run build
+      - name: Check visual inventory
+        run: |
+          export QA_TLS_KEY="$RUNNER_TEMP/qa.key" QA_TLS_CERT="$RUNNER_TEMP/qa.crt"
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout "$QA_TLS_KEY" -out "$QA_TLS_CERT" -days 1 -subj "/CN=localhost" -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" 2>/dev/null
+          node scripts/serve-export.mjs > /tmp/gandra-inventory-server.log 2>&1 &
+          server=$!
+          node scripts/serve-qa-https.cjs > /tmp/gandra-inventory-tls.log 2>&1 &
+          proxy=$!
+          trap 'kill $proxy $server' EXIT
+          sleep 2
+          if [ "$QA_ENGINE" = "firefox" ]; then
+            LIBGL_ALWAYS_SOFTWARE=1 QA_NO_WEBGL=1 xvfb-run -a sh -c 'node scripts/engine-inventory.cjs && node scripts/motion-interactions/qa.cjs'
+          else
+            node scripts/engine-inventory.cjs
+            QA_NO_WEBGL=1 node scripts/motion-interactions/qa.cjs
+          fi

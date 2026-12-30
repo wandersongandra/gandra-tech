@@ -51,7 +51,7 @@ export default function ScrollMemory() {
         sessionStorage.setItem(KEY, JSON.stringify(map.current))
       } catch {}
     }
-    const readY = () => Math.round(window.__lenis?.scroll ?? window.scrollY)
+    const readY = () => Math.round(window.scrollY)
     const onScroll = () => {
       // Só grava enquanto a URL ainda é a da rota rastreada: logo após um
       // pushState/popstate o scroll pertence à transição, não à página antiga.

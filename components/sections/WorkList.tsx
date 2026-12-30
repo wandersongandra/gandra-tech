@@ -31,7 +31,7 @@ export default function WorkList() {
       gsap.utils.toArray<HTMLElement>('.work-row', list).forEach((row, i) => {
         const rule = row.querySelector('.work-row__rule')
         const cells = row.querySelectorAll('.work-row__cell')
-        const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 92%', once: true } })
+        const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 92%' } })
         if (rule) tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'expo.out', delay: i * 0.04 })
         tl.fromTo(cells, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, ease: 'expo.out', stagger: 0.05, clearProps: 'transform,opacity' }, '<0.08')
       })

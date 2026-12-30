@@ -81,7 +81,7 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
         gsap.ticker.lagSmoothing(0)
         tickerFn = (time: number) => instance.raf(time * 1000)
         gsap.ticker.add(tickerFn)
-      })
+      }).catch(() => { /* O RAF nativo continua ativo. */ })
     }
 
     const syncScrollMode = () => {

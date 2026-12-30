@@ -56,7 +56,7 @@ export default function Manifesto() {
         stagger: 0.1,
         duration: 0.9,
         ease: 'expo.out',
-        scrollTrigger: { trigger: '.m-manifesto__caps', start: 'top 85%', once: true },
+        scrollTrigger: { trigger: '.m-manifesto__caps', start: 'top 85%' },
       })
     }, section)
     return () => ctx.revert()

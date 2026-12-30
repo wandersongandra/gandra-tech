@@ -1,3 +1,4 @@
+import { frameEase, FRAME_MS } from '@/lib/fixed-step'
 /**
  * Fase 5 — "O fólio". Terceiro módulo da camada surreal: carregado depois
  * do engine e da prensa (load + ocioso), nunca no JS inicial. Diferente dos
@@ -182,8 +183,10 @@ export function dive(el: HTMLElement): Off {
     } else window.removeEventListener('scroll', onScroll)
   })
   io.observe(el)
+  window.addEventListener('resize', onScroll)
   return () => {
     io.disconnect()
+    window.removeEventListener('resize', onScroll)
     window.removeEventListener('scroll', onScroll)
     cancelAnimationFrame(raf)
     dot.style.transform = ''
@@ -264,7 +267,7 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
   // levantados perto do cursor e as letras compostas (WebKit agradece).
   const bg = document.createElement('canvas')
   let active: number[] = []
-  const cell = (i: number, now: number) => {
+  const cell = (i: number, now: number, dt: number) => {
     const x = i % cols
     const y = (i / cols) | 0
     const px = x * cw + cw / 2
@@ -276,12 +279,12 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
     }
     // o tipo sobe e desce com inércia (não salta)
     const prev = lift[i]
-    const l = prev + (k - prev) * 0.18
+    const l = prev + (k - prev) * frameEase(0.18, dt)
     lift[i] = Math.abs(l - k) < 0.002 ? k : l
     const own = set.get(i)
     // parado e sem letra: nada a repintar
-    if (!own && prev === lift[i]) return prev > 0
-    const alive = lift[i] > 0 || lift[i] !== k
+    if (!own && prev === lift[i]) return false
+    const alive = lift[i] !== k
     ctx.clearRect(x * cw, y * ch, cw, ch)
     if (own) {
       const age = (now - own[1]) / 1000
@@ -313,7 +316,10 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
     b.fillStyle = color
     for (let i = 0; i < base.length; i++) b.fillText(SORTS[base[i]], (i % cols) * cw + cw / 2, ((i / cols) | 0) * ch + ch / 2)
   }
+  let lastDraw = 0
   const draw = (now: number, full = false) => {
+    const dt = lastDraw ? Math.min(64, now - lastDraw) : FRAME_MS
+    lastDraw = now
     if (full) {
       paintBase()
       active = []
@@ -340,16 +346,14 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
       const y = ((i / cols) | 0) * ch
       const before = lift[i]
       const owned = set.has(i)
-      const live = cell(i, now)
+      const live = cell(i, now, dt)
       if (!set.has(i) && lift[i] === 0 && (before !== 0 || owned)) {
         ctx.clearRect(x, y, cw, ch)
         ctx.globalAlpha = 1
         ctx.drawImage(bg, x * dpr, y * dpr, cw * dpr, ch * dpr, x, y, cw, ch)
       }
-      if (live || set.has(i)) {
-        next.push(i)
-        busy = true
-      }
+      if (live || set.has(i) || lift[i] > 0) next.push(i)
+      if (live || set.has(i)) busy = true
     })
     active = next
     ctx.globalAlpha = 1
@@ -360,6 +364,7 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
     raf = 0
     if (disposed || !W || !H) return
     if (draw(now) && visible) raf = requestAnimationFrame(loop)
+    else lastDraw = 0
   }
   const wake = () => {
     if (!raf && visible && !opts.reduced) raf = requestAnimationFrame(loop)

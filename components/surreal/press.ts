@@ -1,3 +1,4 @@
+import { frameEase } from '@/lib/fixed-step'
 /**
  * Fase 4 — "A prensa". Segundo módulo da camada surreal, carregado junto do
  * engine (depois do load + ocioso, nunca com reduced-motion). Sem GSAP e sem
@@ -352,7 +353,7 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
   let paintedFlag = false
 
   const onTouchMove = (e: TouchEvent) => {
-    if (cur) e.preventDefault()
+    if (cur && e.cancelable) e.preventDefault()
   }
   const armTouchLock = () => {
     window.addEventListener('touchmove', onTouchMove, { passive: false })
@@ -634,7 +635,7 @@ export function mountPress(): () => void {
     const dt = lastT < 0 ? 16 : Math.min(64, Math.max(1, now - lastT))
     lastT = now
     const y = window.scrollY
-    vel += ((y - lastY) / dt - vel) * 0.2
+    vel += ((y - lastY) / dt - vel) * frameEase(0.2, dt)
     lastY = y
     if (Math.abs(vel) < 0.002) vel = 0
     let busy = vel !== 0

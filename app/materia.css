@@ -167,6 +167,7 @@ body {
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  padding-block: 10px;
   color: inherit;
   font-size: 15px;
   font-weight: 500;
@@ -923,6 +924,10 @@ body {
 
 .m-clients__viewport:has(.m-clients__link:focus-visible) .m-clients__item {
   padding-right: 0;
+}
+
+.m-clients__track.is-offscreen {
+  animation-play-state: paused !important;
 }
 
 .m-clients__track {
@@ -2160,6 +2165,8 @@ body {
 }
 
 .m-footer__bar {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2544,8 +2551,10 @@ body {
   scale: 0.3;
   transition: opacity 0.25s ease, scale 0.45s var(--m-ease-out);
   animation: m-lens-morph 5s ease-in-out infinite alternate;
+  animation-play-state: paused;
 }
 .has-lens .m-lens {
+  animation-play-state: running;
   opacity: 1;
   scale: 1;
 }
@@ -3098,6 +3107,37 @@ html[data-tinta='on'] .m-press__wet {
    som, lupa, meio-tom) e sem o header grudado em cada folha; os cases saem
    em pilha em vez do trilho horizontal cortado. */
 @media print {
+  .m-press__blind,
+  .m-press__wet,
+  .m-press__roller {
+    display: none !important;
+  }
+  .kinetic.is-free {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .kinetic.is-free .kinetic__inner,
+  .kinetic.is-free .kinetic__mask {
+    position: static !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+  .kinetic.is-free .kinetic__inner { display: inline-flex !important; }
+  [data-motion-hidden],
+  .m-services__row,
+  .work-row__cell,
+  .work-row__rule,
+  .m-manifesto__cap,
+  .m-manifesto__word,
+  .m-process__text,
+  .m-contact,
+  .m-contact *,
+  .m-case__finale,
+  .m-case__finale * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
   .curtain,
   .grain,
   .studio-cursor,
