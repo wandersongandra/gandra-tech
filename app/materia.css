@@ -2550,8 +2550,10 @@ body {
   scale: 0.3;
   transition: opacity 0.25s ease, scale 0.45s var(--m-ease-out);
   animation: m-lens-morph 5s ease-in-out infinite alternate;
+  animation-play-state: paused;
 }
 .has-lens .m-lens {
+  animation-play-state: running;
   opacity: 1;
   scale: 1;
 }

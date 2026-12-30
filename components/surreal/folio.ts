@@ -283,8 +283,8 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
     lift[i] = Math.abs(l - k) < 0.002 ? k : l
     const own = set.get(i)
     // parado e sem letra: nada a repintar
-    if (!own && prev === lift[i]) return prev > 0
-    const alive = lift[i] > 0 || lift[i] !== k
+    if (!own && prev === lift[i]) return false
+    const alive = lift[i] !== k
     ctx.clearRect(x * cw, y * ch, cw, ch)
     if (own) {
       const age = (now - own[1]) / 1000
