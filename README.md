@@ -126,8 +126,9 @@ exigem configuração no GitHub, Cloudflare, registrador ou provedor de email:
 Headers de segurança vivem em `public/_headers`. Políticas, procedimentos
 de contenção, análise de eventos, rollback e revisão mensal estão em
 [docs/SECURITY.md](docs/SECURITY.md), [docs/security/configuration.md](docs/security/configuration.md),
-[docs/security/incident-response.md](docs/security/incident-response.md) e
-[docs/security/checklist.md](docs/security/checklist.md). Não versione segredos,
+[docs/security/incident-response.md](docs/security/incident-response.md),
+[docs/security/checklist.md](docs/security/checklist.md) e o runbook de blindagem de painel
+[docs/security/hardening-2026-12-30.md](docs/security/hardening-2026-12-30.md). Não versione segredos,
 tokens ou arquivos de ambiente. O push protection do GitHub bloqueia credenciais
 conhecidas.
 
