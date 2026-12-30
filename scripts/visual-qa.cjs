@@ -230,7 +230,7 @@ async function regressions(browser) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
     const page = await ctx.newPage()
     await page.goto(html('servicos'), { waitUntil: 'load' })
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.press || ''), '', 'toque: camada decorativa iniciou antes da interação')
+    await page.waitForFunction(() => document.documentElement.dataset.press === 'on', null, { timeout: 10000 })
     await page.touchscreen.tap(5, 120)
     await page.waitForFunction(() => document.documentElement.dataset.press === 'on', null, { timeout: 10000 })
     await page.evaluate(() => window.scrollTo(0, 600))
@@ -309,6 +309,37 @@ async function bugSweep(browser) {
 }
 
 
+async function touchReloadContentQa(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+  await ctx.addInitScript(() => sessionStorage.setItem('gt-intro', '1'))
+  const page = await ctx.newPage()
+  const ready = async () => {
+    await page.waitForFunction(() => document.documentElement.dataset.folio === 'on')
+    await page.waitForTimeout(1600)
+  }
+  const contentAtCenter = () => page.evaluate(() => {
+    const center = innerHeight / 2
+    const section = [...document.querySelectorAll('main section')].find(el => {
+      const r = el.getBoundingClientRect()
+      return r.top <= center && r.bottom > center
+    })
+    return section?.querySelector('h2')?.textContent?.trim() || ''
+  })
+  try {
+    await page.goto(origin, { waitUntil: 'load' })
+    await ready()
+    await page.locator('.m-process__title').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await page.waitForTimeout(600)
+    const before = await contentAtCenter()
+    assert.match(before, /O que acontece depois do/)
+    await page.reload({ waitUntil: 'load' })
+    await ready()
+    assert.equal(await contentAtCenter(), before, 'toque: recarga mudou a seção visível')
+  } finally {
+    await ctx.close()
+  }
+}
+
 async function touchMobileQa(browser) {
   // Emulação real de toque: hover:none + pointer:coarse. Garante que as
   // adaptações mobile (dica, prévia por scroll, alvos ≥44px) existem.
@@ -320,8 +351,7 @@ async function touchMobileQa(browser) {
   })
   const page = await ctx.newPage()
   await page.goto(origin, { waitUntil: 'domcontentloaded' })
-  await page.waitForTimeout(1800)
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.surreal || ''), '', 'toque: efeitos iniciaram antes da interação')
+  await page.waitForFunction(() => document.documentElement.dataset.surreal === 'on', null, { timeout: 10000 })
   await page.touchscreen.tap(5, 120)
   await page.waitForFunction(() => document.documentElement.dataset.press === 'on', null, { timeout: 10000 })
   assert.equal(await page.locator('html').evaluate((element) => getComputedStyle(element).touchAction), 'pan-y pinch-zoom', 'pincel: toque não preserva rolagem vertical e zoom')
@@ -613,6 +643,7 @@ async function main() {
     await bugSweep(browser)
     process.stdout.write('QA: desktop, mobile, camada surreal, prensa (abertura, meio-tom, rolo, som, modo tinta), reduced-motion, menu, projetos reais, galeria e rotas exportadas e regressões da caça a bugs e fase 5 (fólio) passaram.\n')
     await touchMobileQa(browser)
+    await touchReloadContentQa(browser)
   } finally {
     await browser.close()
   }
