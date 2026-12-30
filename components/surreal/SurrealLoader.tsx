@@ -90,7 +90,7 @@ export default function SurrealLoader() {
         // Fluido de tinta no hero (home): chunk separado.
         // Só após interação com o hero; não inicia por temporizador.
         let cancelFluidSchedule = () => {}
-        if (fine && (pathname === '/' || pathname === '')) {
+        if (pathname === '/' || pathname === '') {
           const hero = document.querySelector('.m-hero')
           const onHero = () => bootFluid()
           cancelFluidSchedule = () => {
