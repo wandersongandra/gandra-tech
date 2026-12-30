@@ -61,16 +61,21 @@ function validateCsp(csp, route) {
   )
 
   const scriptSrc = directives.get('script-src') || []
+  const styleSrc = directives.get('style-src') || []
   const imageSrc = directives.get('img-src') || []
 
   if (scriptSrc.includes("'unsafe-inline'")) failures.push(`${route}: script-src contém unsafe-inline`)
+  if (styleSrc.includes("'unsafe-inline'")) failures.push(`${route}: style-src contém unsafe-inline`)
+  if ((directives.get('style-src-attr') || []).join(' ') !== "'unsafe-inline'") {
+    failures.push(`${route}: style-src-attr deve liberar apenas 'unsafe-inline'`)
+  }
   if (scriptSrc.includes("'unsafe-eval'")) failures.push(`${route}: script-src contém unsafe-eval`)
   if (!scriptSrc.some((value) => value.startsWith("'sha256-"))) {
     failures.push(`${route}: script-src sem hashes SHA-256`)
   }
-  if ((directives.get('script-src-attr') || []).join(' ') !== "'none'") {
-    failures.push(`${route}: script-src-attr não bloqueia handlers inline`)
-  }
+  // Handlers inline já ficam bloqueados por script-src sem 'unsafe-inline'
+  // (asserção acima); script-src-attr explícito é omitido para caber no limite
+  // de 2.000 caracteres por linha do Cloudflare Pages.
   if (imageSrc.includes('https:') || imageSrc.includes('*')) {
     failures.push(`${route}: img-src permissivo demais`)
   }

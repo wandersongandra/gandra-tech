@@ -158,10 +158,17 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
   } else {
     const csp = cspMatch[1]
     const scriptSrc = getDirective(csp, 'script-src') || ''
+    const styleSrc = getDirective(csp, 'style-src') || ''
     const imageSrc = getDirective(csp, 'img-src') || ''
 
     if (scriptSrc.includes("'unsafe-inline'")) {
       failures.push("script-src não pode conter 'unsafe-inline' no artefato final")
+    }
+    if (styleSrc.includes("'unsafe-inline'")) {
+      failures.push("style-src não pode conter 'unsafe-inline': blocos <style> devem ser hasheados")
+    }
+    if (!csp.includes("style-src-attr 'unsafe-inline'")) {
+      failures.push("CSP deve manter style-src-attr 'unsafe-inline' para os atributos style inline e o GSAP")
     }
     if (scriptSrc.includes("'unsafe-eval'")) {
       failures.push("script-src não pode conter 'unsafe-eval'")
@@ -169,9 +176,10 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
     if (!scriptSrc.includes("'sha256-")) {
       failures.push('script-src deve conter hashes SHA-256 gerados no pós-build')
     }
-    if (!csp.includes("script-src-attr 'none'")) {
-      failures.push("CSP deve bloquear handlers inline com script-src-attr 'none'")
-    }
+    // Handlers inline (onclick=) já ficam bloqueados porque script-src não tem
+    // 'unsafe-inline' (asserção acima) e script-src-attr herda script-src.
+    // script-src-attr explícito é omitido para caber no limite de 2.000
+    // caracteres por linha do Cloudflare Pages com a style-src estrita + Turnstile.
     if (imageSrc.includes('https:') || imageSrc.includes('*')) {
       failures.push('img-src está permissivo demais')
     }
@@ -199,20 +207,44 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
     const policy = line.match(/^\s+Content-Security-Policy:\s*(.+)$/)
     if (policy && currentRule) routePolicies.set(currentRule, policy[1])
   }
+
+  // Toda rota precisa manter style-src estrita (sem 'unsafe-inline') e liberar
+  // apenas os atributos style inline via style-src-attr.
+  for (const [rule, policy] of routePolicies) {
+    const ruleStyleSrc = getDirective(policy, 'style-src') || ''
+    if (ruleStyleSrc.includes("'unsafe-inline'")) {
+      failures.push(`${rule}: style-src contém 'unsafe-inline'`)
+    }
+    if (!policy.includes("style-src-attr 'unsafe-inline'")) {
+      failures.push(`${rule}: falta style-src-attr 'unsafe-inline'`)
+    }
+  }
+
   for (const file of htmlFiles) {
     const relative = path.relative(outDir, file).split(path.sep).join('/')
-    if (relative === 'offline.html') continue
+    const isOffline = relative === 'offline.html'
     const route = relative === 'index.html' ? '/' : `/${relative.replace(/(?:\/index)?\.html$/i, '')}`
-    const policy = route === '/404' ? routePolicies.get('/*') : routePolicies.get(route)
+    // offline.html não tem bloco próprio: o service worker a serve sob a CSP de
+    // fallback (/*), onde o hash do seu <style> precisa estar.
+    const policy = isOffline || route === '/404' ? routePolicies.get('/*') : routePolicies.get(route)
     if (!policy) {
-      failures.push(`rota ${route} sem CSP própria no _headers`)
+      if (!isOffline) failures.push(`rota ${route} sem CSP própria no _headers`)
       continue
     }
     const html = fs.readFileSync(file, 'utf8')
-    for (const match of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi)) {
-      if (/type\s*=\s*["']?application\/ld\+json/i.test(match[1]) || !match[2].trim()) continue
-      const digest = crypto.createHash('sha256').update(match[2], 'utf8').digest('base64')
-      if (!policy.includes(`'sha256-${digest}'`)) failures.push(`rota ${route}: script inline sem hash na CSP`)
+    if (!isOffline) {
+      for (const match of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi)) {
+        if (/type\s*=\s*["']?application\/ld\+json/i.test(match[1]) || !match[2].trim()) continue
+        const digest = crypto.createHash('sha256').update(match[2], 'utf8').digest('base64')
+        if (!policy.includes(`'sha256-${digest}'`)) failures.push(`rota ${route}: script inline sem hash na CSP`)
+      }
+    }
+    for (const match of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+      if (!match[1].trim()) continue
+      const digest = crypto.createHash('sha256').update(match[1], 'utf8').digest('base64')
+      if (!policy.includes(`'sha256-${digest}'`)) {
+        failures.push(`${isOffline ? 'offline.html' : `rota ${route}`}: bloco <style> sem hash na CSP`)
+      }
     }
   }
 
