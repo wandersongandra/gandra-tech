@@ -92,14 +92,60 @@ export async function checkDns(resolver) {
   return failures
 }
 
+// Endurecimento operacional que depende do runbook de DNS (docs/security/
+// hardening-2026-12-30.md): DMARC saindo de p=none e registros CAA travando a
+// emissão de certificados. Enquanto o runbook não é aplicado, estes itens são
+// AVISOS (não falham o healthcheck). Depois de aplicados, defina a variável de
+// repositório SECURITY_ENFORCE_HARDENING=1 para que regressões voltem a falhar.
+export async function checkDnsHardening(resolver) {
+  const warnings = []
+
+  try {
+    const answers = (await resolver.resolveTxt('_dmarc.gandra.tech')).map((chunks) => chunks.join(''))
+    const policy = answers.find((txt) => /^v=DMARC1(?:;|\s|$)/i.test(txt))
+    const match = policy && policy.match(/(?:^|;)\s*p\s*=\s*(none|quarantine|reject)/i)
+    if (match && match[1].toLowerCase() === 'none') {
+      warnings.push('_dmarc.gandra.tech: DMARC ainda em p=none (meta do runbook B1: quarantine e depois reject, com rua= para relatórios)')
+    }
+  } catch (error) {
+    warnings.push(`_dmarc.gandra.tech: DMARC indisponível para checagem de endurecimento (${error?.code || String(error)})`)
+  }
+
+  try {
+    const records = (await resolver.resolveCaa('gandra.tech')) || []
+    if (!records.some((record) => typeof record?.issue === 'string' && record.issue.split(';')[0].trim())) {
+      warnings.push('gandra.tech: sem registro CAA issue para certificados comuns (runbook B2 trava a emissão às CAs realmente usadas)')
+    }
+  } catch (error) {
+    const code = error?.code || String(error)
+    if (code === 'ENODATA' || code === 'ENOTFOUND') {
+      warnings.push('gandra.tech: sem registros CAA (runbook B2 trava a emissão às CAs realmente usadas)')
+    } else {
+      warnings.push(`gandra.tech: CAA indisponível para checagem de endurecimento (${code})`)
+    }
+  }
+
+  return warnings
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const failures = await checkDns(dns)
+  const warnings = await checkDnsHardening(dns)
+  const enforceHardening = process.env.SECURITY_ENFORCE_HARDENING === '1'
+  if (enforceHardening) {
+    failures.push(...warnings)
+    warnings.length = 0
+  }
+
   if (failures.length) {
     console.error('DNS de produção falhou:')
     for (const failure of failures) console.error(`- ${failure}`)
     process.exitCode = 1
   } else {
+    if (warnings.length) {
+      console.warn('Avisos de endurecimento de DNS (não bloqueantes; defina SECURITY_ENFORCE_HARDENING=1 após aplicar o runbook):')
+      for (const warning of warnings) console.warn(`- ${warning}`)
+    }
     console.log(`DNS de produção validado: ${cnameTargets.size} CNAMEs, MX Hostinger, SPF, DMARC e DKIM Resend.`)
-    console.log('Observação: DMARC em p=none e DNSSEC dependem de validação operacional separada.')
   }
 }
