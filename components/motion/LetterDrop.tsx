@@ -32,6 +32,7 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
   const stageRef = useRef<HTMLDivElement | null>(null)
   const bodiesRef = useRef<Body[]>([])
   const rafRef = useRef(0)
+  const stageCleanups = useRef(new Map<HTMLElement, () => void>())
   const returns = useRef(new Set<Animation | { kill: () => void }>())
 
   const stop = useCallback(() => {
@@ -72,6 +73,33 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
       return { el, x, y, vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 6, r: 0, vr: (Math.random() - 0.5) * 6, w: r.width, h: r.height, home: { x, y }, drag: null }
     })
     bodiesRef.current = bodies
+    let oldW = Math.max(1, fr.width)
+    let oldH = Math.max(1, fr.height)
+    const onResize = () => {
+      if (stageRef.current !== stage) return
+      const next = footer.getBoundingClientRect()
+      const sx = next.width / oldW
+      const sy = next.height / oldH
+      bodies.forEach((b, i) => {
+        const rect = letters[i].getBoundingClientRect()
+        const cs = getComputedStyle(letters[i])
+        b.x *= sx
+        b.y *= sy
+        b.vx *= sx
+        b.vy *= sy
+        b.w = rect.width
+        b.h = rect.height
+        b.el.style.fontSize = cs.fontSize
+        b.el.style.fontVariationSettings = cs.fontVariationSettings
+        b.el.style.lineHeight = cs.lineHeight
+        b.el.style.setProperty('--sx', String(rect.width / Math.max(1, b.el.offsetWidth)))
+        b.home = { x: rect.left - next.left, y: rect.top - next.top }
+      })
+      oldW = Math.max(1, next.width)
+      oldH = Math.max(1, next.height)
+    }
+    window.addEventListener('resize', onResize)
+    stageCleanups.current.set(stage, () => window.removeEventListener('resize', onResize))
     mark.style.visibility = 'hidden'
 
     // O chão é o topo da barra final: as letras não cobrem links nem o botão.
@@ -159,6 +187,8 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
     const mark = document.querySelector<HTMLElement>(targetSelector)
     if (!stage) return
     const finish = () => {
+      stageCleanups.current.get(stage)?.()
+      stageCleanups.current.delete(stage)
       stage.remove()
       if (stageRef.current !== stage) return
       mark?.style.removeProperty('visibility')
@@ -211,6 +241,11 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
         else item.kill()
       }
       returns.current.clear()
+      for (const [stage, clean] of stageCleanups.current) {
+        clean()
+        stage.remove()
+      }
+      stageCleanups.current.clear()
       stageRef.current?.remove()
       const mark = document.querySelector<HTMLElement>(targetSelector)
       if (mark) mark.style.removeProperty('visibility')
