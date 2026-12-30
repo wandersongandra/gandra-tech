@@ -8,6 +8,7 @@ export function createFixedStep() {
       update()
       remaining -= FRAME_MS
     }
+    return Math.max(0, Math.min(1, remaining / FRAME_MS))
   }
 }
 export function frameEase(amount: number, elapsed: number) {

@@ -19,6 +19,7 @@ type Body = {
   vx: number
   vy: number
   r: number
+  previous: { x: number; y: number; r: number }
   vr: number
   w: number
   h: number
@@ -70,7 +71,7 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
       el.style.setProperty('--sx', sx.toFixed(3))
       const x = r.left - fr.left
       const y = r.top - fr.top
-      return { el, x, y, vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 6, r: 0, vr: (Math.random() - 0.5) * 6, w: r.width, h: r.height, home: { x, y }, drag: null }
+      return { el, x, y, previous: { x, y, r: 0 }, vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 6, r: 0, vr: (Math.random() - 0.5) * 6, w: r.width, h: r.height, home: { x, y }, drag: null }
     })
     bodiesRef.current = bodies
     let oldW = Math.max(1, fr.width)
@@ -85,6 +86,7 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
         const cs = getComputedStyle(letters[i])
         b.x *= sx
         b.y *= sy
+        b.previous = { x: b.x, y: b.y, r: b.r }
         b.vx *= sx
         b.vy *= sy
         b.w = rect.width
@@ -129,10 +131,11 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
       rafRef.current = 0
       const elapsed = last ? now - last : FRAME_MS
       last = now
-      step(elapsed, () => {
+      const alpha = step(elapsed, () => {
       const W = footer.clientWidth
       const H = floor()
       for (const b of bodies) {
+        b.previous = { x: b.x, y: b.y, r: b.r }
         if (!b.drag) {
           b.vy += 0.6
           b.vx *= 0.99
@@ -155,11 +158,17 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
             b.vx *= -0.6
           }
         }
-        b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.r.toFixed(1)}deg) scaleX(var(--sx))`
       }
       })
       settled = bodies.every((b) => !b.drag && b.y + b.h >= floor() - 0.5 &&
         Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr) < 0.05)
+      for (const b of bodies) {
+        const a = b.drag || settled ? 1 : alpha
+        const x = b.previous.x + (b.x - b.previous.x) * a
+        const y = b.previous.y + (b.y - b.previous.y) * a
+        const r = b.previous.r + (b.r - b.previous.r) * a
+        b.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${r.toFixed(1)}deg) scaleX(var(--sx))`
+      }
       if (!settled && visible) rafRef.current = requestAnimationFrame(tick)
     }
 
