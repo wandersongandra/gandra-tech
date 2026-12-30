@@ -22,7 +22,15 @@ const requiredHeaders = [
   'content-security-policy',
 ]
 const failures = []
+const warnings = []
+// Endurecimento operacional que depende do runbook (valor do HSTS controlado no
+// painel Cloudflare — runbook B3). Vira AVISO até o runbook ser aplicado; depois
+// defina a variável de repositório SECURITY_ENFORCE_HARDENING=1 para que
+// regressões voltem a falhar o healthcheck.
+const enforceHardening = process.env.SECURITY_ENFORCE_HARDENING === '1'
+const hardening = (message) => (enforceHardening ? failures : warnings).push(message)
 let routes = []
+let hstsValue = null
 
 try {
   const sitemapResponse = await fetch(`${baseUrl}/sitemap.xml`, {
@@ -93,6 +101,20 @@ function validateCsp(csp, route) {
   }
 }
 
+// A presença do HSTS já é exigida em requiredHeaders; aqui validamos o VALOR.
+// É endurecimento (warn→enforce) porque em produção o header é controlado pelo
+// painel Cloudflare (runbook B3), que pode divergir do public/_headers.
+const HSTS_MIN_MAX_AGE = 63072000 // 2 anos; alinhado a public/_headers
+function validateHsts(value) {
+  if (!value) return // ausência já é falha via requiredHeaders
+  const maxAge = Number(value.match(/max-age\s*=\s*(\d+)/i)?.[1] || 0)
+  if (maxAge < HSTS_MIN_MAX_AGE) {
+    hardening(`HSTS max-age ${maxAge} abaixo do alvo ${HSTS_MIN_MAX_AGE} (ajustar no painel Cloudflare — runbook B3)`)
+  }
+  if (!/;\s*includesubdomains\b/i.test(value)) hardening('HSTS sem includeSubDomains (runbook B3)')
+  if (!/;\s*preload\b/i.test(value)) hardening('HSTS sem preload (runbook B3)')
+}
+
 for (const route of routes) {
   const url = `${baseUrl}${route}`
   try {
@@ -102,6 +124,8 @@ for (const route of routes) {
     })
 
     if (response.status !== 200) failures.push(`${route}: HTTP ${response.status}`)
+
+    if (!hstsValue) hstsValue = response.headers.get('strict-transport-security')
 
     for (const header of requiredHeaders) {
       if (!response.headers.has(header)) failures.push(`${route}: header ausente ${header}`)
@@ -178,11 +202,17 @@ try {
 
 failures.push(...await checkLeadOriginBarrier())
 
+validateHsts(hstsValue)
+
 if (failures.length) {
   console.error('Healthcheck de produção falhou:')
   for (const failure of failures) console.error(`- ${failure}`)
   process.exitCode = 1
 } else {
+  if (warnings.length) {
+    console.warn('Avisos de endurecimento pendentes (não bloqueantes; defina SECURITY_ENFORCE_HARDENING=1 após aplicar o runbook):')
+    for (const warning of warnings) console.warn(`- ${warning}`)
+  }
   console.log(
     `Healthcheck de produção passou: ${routes.length} URLs, CSP estrita, headers, security.txt, service worker e duas canaries de origem da API validados.`
   )

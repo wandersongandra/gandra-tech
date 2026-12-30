@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { checkDns } from './check-dns.mjs'
+import { checkDns, checkDnsHardening } from './check-dns.mjs'
 
 const cnames = new Map([
   ['autoconfig.gandra.tech', 'autoconfig.mail.hostinger.com.'],
@@ -77,4 +77,33 @@ assert.ok(
   'SPF com mecanismos all contraditórios também deve ser recusado',
 )
 
-console.log('DNS monitor: contratos e falhas de CNAME proxied, SPF duplicado/permissivo e DMARC inválido testados.')
+// Endurecimento (warn→enforce): p=none e ausência de CAA viram avisos, nunca
+// falhas de checkDns — o contrato base acima (p=none → []) continua válido.
+const hardeningBaseline = { ...resolver, async resolveCaa() { return [] } }
+const baseWarnings = await checkDnsHardening(hardeningBaseline)
+assert.ok(baseWarnings.some((msg) => msg.includes('p=none')), 'DMARC p=none deve gerar aviso de endurecimento')
+assert.ok(baseWarnings.some((msg) => msg.includes('CAA')), 'ausência de CAA deve gerar aviso de endurecimento')
+
+const hardened = {
+  ...resolver,
+  async resolveTxt(name) {
+    if (name === '_dmarc.gandra.tech') return [['v=DMARC1; p=quarantine; rua=mailto:dmarc@gandra.tech']]
+    return resolver.resolveTxt(name)
+  },
+  async resolveCaa() { return [{ critical: 0, issue: 'pki.goog' }] },
+}
+assert.deepEqual(await checkDnsHardening(hardened), [], 'DMARC quarantine + CAA presente não devem gerar avisos')
+
+const missingCaaOnly = {
+  ...resolver,
+  async resolveTxt(name) {
+    if (name === '_dmarc.gandra.tech') return [['v=DMARC1; p=reject']]
+    return resolver.resolveTxt(name)
+  },
+  async resolveCaa() { throw Object.assign(new Error('no data'), { code: 'ENODATA' }) },
+}
+const caaWarnings = await checkDnsHardening(missingCaaOnly)
+assert.ok(!caaWarnings.some((msg) => msg.includes('DMARC')), 'DMARC p=reject não deve gerar aviso')
+assert.ok(caaWarnings.some((msg) => msg.includes('CAA')), 'CAA ausente (ENODATA) deve gerar aviso')
+
+console.log('DNS monitor: contratos e falhas de CNAME proxied, SPF duplicado/permissivo, DMARC inválido e endurecimento DMARC/CAA testados.')

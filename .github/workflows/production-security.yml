@@ -16,6 +16,12 @@ jobs:
   production-security:
     name: production-security
     runs-on: ubuntu-latest
+    # Defina a variável de repositório SECURITY_ENFORCE_HARDENING=1 (Settings →
+    # Secrets and variables → Actions → Variables) depois de aplicar o runbook
+    # de DNS/Cloudflare para que DMARC p!=none, CAA e o valor do HSTS passem de
+    # aviso a falha. Ausente/"" mantém esses itens como avisos não bloqueantes.
+    env:
+      SECURITY_ENFORCE_HARDENING: ${{ vars.SECURITY_ENFORCE_HARDENING }}
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c
