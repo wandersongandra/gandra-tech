@@ -97,6 +97,9 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
       })
       oldW = Math.max(1, next.width)
       oldH = Math.max(1, next.height)
+      settled = false
+      last = 0
+      wake()
     }
     window.addEventListener('resize', onResize)
     stageCleanups.current.set(stage, () => window.removeEventListener('resize', onResize))
