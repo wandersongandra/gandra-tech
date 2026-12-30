@@ -44,6 +44,7 @@ export class Sfx {
     if (!this.ctx) {
       const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
       if (!AC) return null
+      try {
       this.ctx = new AC()
       this.master = this.ctx.createGain()
       this.master.gain.value = 0.5
@@ -57,6 +58,14 @@ export class Sfx {
         b = (b + 0.02 * (Math.random() * 2 - 1)) / 1.02
         d[i] = b * 3.5
       }
+      } catch {
+        if (this.ctx) void this.ctx.close().catch(() => {})
+        this.ctx = null
+        this.master = null
+        this.noise = null
+        this.unlocked = false
+        return null
+      }
     }
     if (gesture) {
       this.unlocked = true
@@ -66,6 +75,10 @@ export class Sfx {
   }
 
   set(on: boolean) {
+    if (!on && this.on) {
+      this.roll(0)
+      this.brush(0)
+    }
     this.on = on
     try {
       localStorage.setItem(KEY, on ? '1' : '0')
@@ -74,9 +87,7 @@ export class Sfx {
       this.ensure(true)
       this.stamp()
     } else {
-      this.roll(0)
-      this.brush(0)
-      void this.ctx?.suspend()
+      void this.ctx?.suspend().catch(() => {})
     }
   }
 

@@ -323,7 +323,13 @@ async function touchReloadContentQa(browser) {
       const r = el.getBoundingClientRect()
       return r.top <= center && r.bottom > center
     })
-    return section?.querySelector('h2')?.textContent?.trim() || ''
+    let title = section?.querySelector('h2')?.textContent?.trim() || ''
+    // A animação mantém cópias decorativas do título junto ao texto original.
+    for (let copies = 4; copies >= 2; copies--) {
+      const part = title.slice(0, title.length / copies)
+      if (part && part.repeat(copies) === title) { title = part; break }
+    }
+    return title
   })
   try {
     await page.goto(origin, { waitUntil: 'load' })
