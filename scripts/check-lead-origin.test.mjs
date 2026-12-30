@@ -49,4 +49,31 @@ const outage = await checkLeadOriginBarrier(async () => { throw new Error('rede 
 assert.equal(outage.length, 2)
 assert.ok(outage.every((error) => error.includes('rede indisponível')))
 
-console.log('Canary de origem: bloqueio no domínio oficial e no pages.dev, bypass, HTML e indisponibilidade testados.')
+// Cloudflare Access na frente do pages.dev, sem service token: um redirect para
+// o login já é barreira de origem válida e não deve gerar falha.
+const accessRedirect = await checkLeadOriginBarrier(async (url) =>
+  url.includes('pages.dev')
+    ? new Response(null, { status: 302, headers: { location: 'https://equipe.cloudflareaccess.com/cdn-cgi/access/login/x' } })
+    : response(403, 'forbidden_origin'))
+assert.deepEqual(accessRedirect, [], 'redirect do Access no pages.dev conta como barreira')
+
+// Um redirect que NÃO é do Access continua sendo falha (não mascarar bypass).
+const strayRedirect = await checkLeadOriginBarrier(async (url) =>
+  url.includes('pages.dev')
+    ? new Response(null, { status: 302, headers: { location: 'https://site-aleatorio.invalid/' } })
+    : response(403, 'forbidden_origin'))
+assert.ok(strayRedirect.some((error) => error.includes('pages.dev') && error.includes('HTTP 302')))
+
+// Com credenciais, o monitor autentica cada camada: X-Monitor-Token no apex e
+// o service token do Access no pages.dev.
+const authed = []
+await checkLeadOriginBarrier(
+  async (url, opts) => { authed.push({ url, opts }); return response(403, 'forbidden_origin') },
+  { monitorToken: 'MT', accessClientId: 'ID', accessClientSecret: 'SE' })
+assert.equal(authed[0].opts.headers['X-Monitor-Token'], 'MT')
+assert.equal(authed[0].opts.headers['CF-Access-Client-Id'], undefined, 'apex não usa service token do Access')
+assert.equal(authed[1].opts.headers['CF-Access-Client-Id'], 'ID')
+assert.equal(authed[1].opts.headers['CF-Access-Client-Secret'], 'SE')
+assert.equal(authed[1].opts.headers['X-Monitor-Token'], undefined, 'pages.dev não usa o token do apex')
+
+console.log('Canary de origem: bloqueio no domínio oficial e no pages.dev, bypass, HTML, indisponibilidade, Access e tokens testados.')

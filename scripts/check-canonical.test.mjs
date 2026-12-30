@@ -39,4 +39,28 @@ const loop = await checkCanonical(async (address, opts) => {
 })
 assert.ok(loop.some((msg) => msg.includes('ciclo')))
 
-console.log('Canonical monitor: redirects válidos, temporários, perda de parâmetros, destino externo e loop testados.')
+const seen = []
+const valid = await checkCanonical(async (address, opts) => {
+  seen.push([new URL(address).origin, opts.headers])
+  return goodFetch(address, opts)
+}, { monitorToken: 'MT' })
+assert.deepEqual(valid, [])
+assert.deepEqual(new Set(seen.map(([origin]) => origin)), new Set([
+  'http://gandra.tech', 'http://www.gandra.tech', 'https://www.gandra.tech', 'https://gandra.tech',
+]))
+for (const [origin, headers] of seen) {
+  assert.deepEqual(headers, origin === 'https://gandra.tech' ? { 'X-Monitor-Token': 'MT' } : undefined,
+    `o token só pode ser enviado ao apex por HTTPS (origem observada: ${origin})`)
+}
+
+const otherPort = []
+await checkCanonical(async (address, opts) => {
+  if (new URL(address).port === '8443') {
+    otherPort.push(opts.headers)
+    return response(200)
+  }
+  return response(301, 'https://gandra.tech:8443/servicos')
+}, { monitorToken: 'MT' })
+assert.deepEqual(otherPort, [undefined, undefined, undefined], 'outra porta não recebe o token')
+
+console.log('Canonical monitor: redirects válidos, temporários, perda de parâmetros, destino externo, loop e token testados.')

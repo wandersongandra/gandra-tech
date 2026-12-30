@@ -22,6 +22,12 @@ jobs:
     # aviso a falha. Ausente/"" mantém esses itens como avisos não bloqueantes.
     env:
       SECURITY_ENFORCE_HARDENING: ${{ vars.SECURITY_ENFORCE_HARDENING }}
+      # Autenticação first-party do monitor. Sem o token, o Bot Fight Mode/SBFM
+      # desafia o runner (403) e o healthcheck lê a página de desafio em vez do
+      # site real. O CF_ACCESS_* é opcional e só reforça a canary do pages.dev.
+      PRODUCTION_MONITOR_TOKEN: ${{ secrets.PRODUCTION_MONITOR_TOKEN }}
+      CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+      CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c

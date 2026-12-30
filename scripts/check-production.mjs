@@ -33,11 +33,44 @@ const hardening = (message) => (enforceHardening ? failures : warnings).push(mes
 let routes = []
 let hstsValue = null
 
+// Autenticação first-party do monitor. Sem ela, o Bot Fight Mode/SBFM devolve um
+// desafio 403 (HTML) ao runner e TODA rota + CSP "falha" lendo a página de
+// desafio em vez do site real. O valor vive no secret PRODUCTION_MONITOR_TOKEN
+// (GitHub Actions) e numa regra WAF de "skip" que casa exatamente esse header —
+// o tráfego público continua 100% protegido. O pages.dev (fora da zona) usa um
+// service token do Cloudflare Access (opcional; sem ele, um redirect do Access
+// já conta como barreira — ver check-lead-origin.mjs).
+const monitorToken = process.env.PRODUCTION_MONITOR_TOKEN
+const monitorHeaders = monitorToken ? { 'X-Monitor-Token': monitorToken } : undefined
+const accessClientId = process.env.CF_ACCESS_CLIENT_ID
+const accessClientSecret = process.env.CF_ACCESS_CLIENT_SECRET
+
+// Distingue a resposta real (sempre traz Content-Security-Policy) do interstício
+// do Cloudflare (HTML sem os nossos headers, ou cabeçalho cf-mitigated).
+function looksLikeChallenge(response) {
+  if ((response.headers.get('cf-mitigated') || '').toLowerCase().includes('challenge')) return true
+  const type = response.headers.get('content-type') || ''
+  return (
+    (response.status === 403 || response.status === 503) &&
+    type.includes('text/html') &&
+    !response.headers.has('content-security-policy')
+  )
+}
+
 try {
   const sitemapResponse = await fetch(`${baseUrl}/sitemap.xml`, {
     redirect: 'manual',
+    headers: monitorHeaders,
     signal: AbortSignal.timeout(15_000),
   })
+  if (looksLikeChallenge(sitemapResponse)) {
+    console.error('Healthcheck de produção falhou:')
+    console.error('- Monitor bloqueado por Bot Fight Mode/SBFM — não leu a resposta real do site.')
+    console.error('  Defina o secret PRODUCTION_MONITOR_TOKEN e crie a regra WAF que faz "skip" do')
+    console.error('  Super Bot Fight Mode para esse header (runbook: "Monitor vs. Bot Fight/Access").')
+    console.error('  Sem isso, cada rota retorna o desafio 403 e o CSP real não pode ser validado.')
+    process.exit(1)
+  }
   if (sitemapResponse.status !== 200) throw new Error(`sitemap.xml: HTTP ${sitemapResponse.status}`)
   const sitemap = await sitemapResponse.text()
   const sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].flatMap((match) => {
@@ -125,6 +158,7 @@ for (const route of routes) {
   try {
     const response = await fetch(url, {
       redirect: 'manual',
+      headers: monitorHeaders,
       signal: AbortSignal.timeout(15_000),
     })
 
@@ -178,6 +212,7 @@ for (const route of routes) {
 try {
   const missing = await fetch(`${baseUrl}/__seo-verificacao-404`, {
     redirect: 'manual',
+    headers: monitorHeaders,
     signal: AbortSignal.timeout(15_000),
   })
   if (missing.status !== 404) failures.push(`404: retornou HTTP ${missing.status}`)
@@ -188,6 +223,7 @@ try {
 try {
   const sw = await fetch(`${baseUrl}/sw.js`, {
     redirect: 'manual',
+    headers: monitorHeaders,
     signal: AbortSignal.timeout(15_000),
   })
 
@@ -205,7 +241,7 @@ try {
   failures.push(`/sw.js: ${message}`)
 }
 
-failures.push(...await checkLeadOriginBarrier())
+failures.push(...await checkLeadOriginBarrier(fetch, { monitorToken, accessClientId, accessClientSecret }))
 
 validateHsts(hstsValue)
 

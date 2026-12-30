@@ -9,7 +9,10 @@ const cases = [
 ]
 const permanentRedirects = new Set([301, 308])
 
-export async function checkCanonical(fetchImpl = fetch) {
+export async function checkCanonical(fetchImpl = fetch, options = {}) {
+  const { monitorToken } = options
+  // Reavaliar a origem a cada salto. HTTP, www e portas alternativas não recebem o token.
+  const monitorHeaders = monitorToken ? { 'X-Monitor-Token': monitorToken } : undefined
   const failures = []
 
   for (const start of cases) {
@@ -30,6 +33,7 @@ export async function checkCanonical(fetchImpl = fetch) {
       try {
         const response = await fetchImpl(current, {
           redirect: 'manual',
+          headers: new URL(current).origin === canonicalOrigin ? monitorHeaders : undefined,
           signal: AbortSignal.timeout(15_000),
         })
         if (permanentRedirects.has(response.status)) {
@@ -72,7 +76,7 @@ export async function checkCanonical(fetchImpl = fetch) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const failures = await checkCanonical()
+  const failures = await checkCanonical(fetch, { monitorToken: process.env.PRODUCTION_MONITOR_TOKEN })
   if (failures.length) {
     console.error('Canonical/HTTPS: falha de redirecionamento:')
     for (const failure of failures) console.error(`- ${failure}`)

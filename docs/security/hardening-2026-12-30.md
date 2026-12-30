@@ -236,3 +236,55 @@ e-mails/identidades suas. (Requer Cloudflare Zero Trust habilitado na conta — 
 4. **A3 (HSTS apex-only)**: ligar no painel com Max Age 2 anos, sem includeSubDomains/preload.
 5. Avise quando A1/A2 estiverem aplicados: habilito as asserções de DMARC/CAA no healthcheck de 6h
    (PR 3), fechando o loop para pegar regressão automaticamente.
+6. **Compatibilizar o monitor (Parte C)** e só então ligar o `enforce` — última chave.
+
+---
+
+## PARTE C — Monitor vs. Bot Fight Mode / Access + enforce (última chave)
+
+Ao ligar `SECURITY_ENFORCE_HARDENING=1`, o healthcheck de 6h ficou **vermelho** — mas não por
+regressão do site: o **Bot Fight Mode desafiou o próprio runner** do GitHub Actions (IP Azure),
+devolvendo um **403 (HTML de desafio)** a cada requisição. Resultado: ~40 falhas em cascata
+(todas as rotas em 403 + todas as asserções de CSP lendo a página de desafio em vez do site) e a
+canary do pages.dev recebendo **302 do Cloudflare Access**. O site está correto (`curl` externo dá
+200 + headers certos); o que precisa mudar é **deixar a sonda first-party passar**, sem afrouxar a
+proteção do público.
+
+A solução no código (já no repo): o monitor se autentica e, se for barrado, aborta com **uma linha
+acionável** em vez da cascata. Falta o par no painel + os secrets.
+
+### C1. 🔴 Token do monitor + regra WAF de "skip" (obrigatório para o apex)
+
+1. Gere um token aleatório forte (ex.: `openssl rand -hex 32`). **Não** coloque no código.
+2. GitHub → Settings → Secrets and variables → Actions → **Secrets** → New: `PRODUCTION_MONITOR_TOKEN`
+   = esse valor.
+3. Cloudflare → zona `gandra.tech` → Security → WAF → **Custom rules** → Create:
+   - **If** `http.request.headers["x-monitor-token"][0] eq "<MESMO_VALOR>"`
+   - **Then** → **Skip** → marque **Super Bot Fight Mode** (e, se existir e estiver desafiando,
+     **Browser Integrity Check**). Deixe o restante das proteções ativo.
+   - Só requisições com o header exato pulam o desafio; o público continua 100% protegido.
+
+> Se a zona só tiver **Bot Fight Mode** (plano free, não permite exceção por WAF): troque para
+> **Super Bot Fight Mode** (Pro+) e crie a regra acima. Não desligue a proteção para resolver isto.
+
+**Verificar:** rode o workflow "Production Security Check" manualmente → o passo
+`check-production` deve ler os headers reais e passar. Se ainda vier o desafio, o monitor imprime:
+`Monitor bloqueado por Bot Fight Mode/SBFM…` — reveja o valor do secret e a expressão da regra.
+
+### C2. 🟡 Service token do Access para o pages.dev (opcional, reforça a canary)
+
+Sem isto, a canary aceita o **redirect do Access** no `pages.dev` como barreira válida (já passa).
+Com isto, ela também confirma que a **Function** rejeita Origin falsificado por trás do Access:
+
+1. Cloudflare → Zero Trust → Access → **Service Auth → Service Tokens** → Create (nome
+   `monitor-gandra-tech`). Guarde **Client ID** e **Client Secret**.
+2. Na aplicação de Access que cobre `*.pages.dev`, adicione uma policy **Service Auth** que
+   permita esse service token.
+3. GitHub → Actions → Secrets: `CF_ACCESS_CLIENT_ID` e `CF_ACCESS_CLIENT_SECRET`.
+
+### C3. 🔴 Ligar o enforce — somente depois de C1 verde
+
+Hoje a variável `SECURITY_ENFORCE_HARDENING` está em `1` e deixa o check de 6h vermelho com ruído
+(mascarando regressões reais). **Enquanto C1 não estiver aplicado**, volte a variável para warn
+(Actions → Variables → `SECURITY_ENFORCE_HARDENING` = `0`, ou remova). Depois de C1 verde, defina
+de novo `=1` e rode o workflow para confirmar verde — essa é a última chave da blindagem.
