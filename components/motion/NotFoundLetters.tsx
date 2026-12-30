@@ -1,5 +1,6 @@
 'use client'
 import { useRef, useEffect } from 'react'
+import { createFixedStep, FRAME_MS } from '@/lib/fixed-step'
 
 /**
  * Playground do 404: os dígitos caem do céu, quicam no chão e fogem do
@@ -70,10 +71,18 @@ export default function NotFoundLetters() {
       vr: (Math.random() - 0.5) * 4,
     }))
 
-    function tick() {
+    const step = createFixedStep()
+    let last = 0
+    function tick(now: number) {
       raf = 0
-      const floor = boxH - sizes[0].h
+      const elapsed = last ? now - last : FRAME_MS
+      last = now
       let energy = 0
+      let updated = false
+      step(elapsed, () => {
+      updated = true
+      const floor = boxH - sizes[0].h
+      energy = 0
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i]
         const size = sizes[i]
@@ -118,7 +127,9 @@ export default function NotFoundLetters() {
         energy += Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr)
         b.el.style.transform = `translate(${b.x}px, ${b.y}px) rotate(${b.r}deg)`
       }
-      if (energy < 0.05 && mouse.x < -9000) {
+      })
+      if (updated && energy < 0.05 && mouse.x < -9000) {
+        last = 0
         sleeping = true
         return
       }

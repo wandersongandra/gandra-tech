@@ -1,4 +1,5 @@
 'use client'
+import { frameEase } from '@/lib/fixed-step'
 import { useEffect, useRef } from 'react'
 import { useMotionPrefs } from './useMotion'
 
@@ -136,8 +137,8 @@ export default function KineticWordmark({ text, className }: Props) {
         const targetW = (62 + f * 63) * (1 - squeeze * 0.35)
         const targetG = 260 + f * 640 - squeeze * 120
         const s = state[i]
-        s.wdth += (targetW - s.wdth) * 0.14
-        s.wght += (targetG - s.wght) * 0.14
+        s.wdth += (targetW - s.wdth) * frameEase(0.14, dt)
+        s.wght += (targetG - s.wght) * frameEase(0.14, dt)
         if (Math.abs(targetW - s.wdth) > 0.2 || Math.abs(targetG - s.wght) > 1) moving = true
         el.style.fontVariationSettings = `"wdth" ${s.wdth.toFixed(1)}, "wght" ${Math.round(s.wght)}`
       })

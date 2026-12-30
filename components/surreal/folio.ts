@@ -1,3 +1,4 @@
+import { frameEase, FRAME_MS } from '@/lib/fixed-step'
 /**
  * Fase 5 — "O fólio". Terceiro módulo da camada surreal: carregado depois
  * do engine e da prensa (load + ocioso), nunca no JS inicial. Diferente dos
@@ -264,7 +265,7 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
   // levantados perto do cursor e as letras compostas (WebKit agradece).
   const bg = document.createElement('canvas')
   let active: number[] = []
-  const cell = (i: number, now: number) => {
+  const cell = (i: number, now: number, dt: number) => {
     const x = i % cols
     const y = (i / cols) | 0
     const px = x * cw + cw / 2
@@ -276,7 +277,7 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
     }
     // o tipo sobe e desce com inércia (não salta)
     const prev = lift[i]
-    const l = prev + (k - prev) * 0.18
+    const l = prev + (k - prev) * frameEase(0.18, dt)
     lift[i] = Math.abs(l - k) < 0.002 ? k : l
     const own = set.get(i)
     // parado e sem letra: nada a repintar
@@ -313,7 +314,10 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
     b.fillStyle = color
     for (let i = 0; i < base.length; i++) b.fillText(SORTS[base[i]], (i % cols) * cw + cw / 2, ((i / cols) | 0) * ch + ch / 2)
   }
+  let lastDraw = 0
   const draw = (now: number, full = false) => {
+    const dt = lastDraw ? Math.min(64, now - lastDraw) : FRAME_MS
+    lastDraw = now
     if (full) {
       paintBase()
       active = []
@@ -340,7 +344,7 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
       const y = ((i / cols) | 0) * ch
       const before = lift[i]
       const owned = set.has(i)
-      const live = cell(i, now)
+      const live = cell(i, now, dt)
       if (!set.has(i) && lift[i] === 0 && (before !== 0 || owned)) {
         ctx.clearRect(x, y, cw, ch)
         ctx.globalAlpha = 1

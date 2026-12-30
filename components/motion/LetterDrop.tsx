@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useMotionPrefs } from './useMotion'
 import { loadGsap } from '@/lib/gsap'
+import { createFixedStep, FRAME_MS } from '@/lib/fixed-step'
 
 /**
  * Easter egg do rodapé: "Soltar as letras". A assinatura Gandra.tech
@@ -77,7 +78,12 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
     const bar = footer.querySelector<HTMLElement>('.m-footer__bar')
     const floor = () => (bar ? bar.getBoundingClientRect().top - footer.getBoundingClientRect().top : footer.clientHeight)
 
-    const tick = () => {
+    const step = createFixedStep()
+    let last = 0
+    const tick = (now: number) => {
+      const elapsed = last ? now - last : FRAME_MS
+      last = now
+      step(elapsed, () => {
       const W = footer.clientWidth
       const H = floor()
       for (const b of bodies) {
@@ -105,6 +111,7 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
         }
         b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0) rotate(${b.r.toFixed(1)}deg) scaleX(var(--sx))`
       }
+      })
       rafRef.current = requestAnimationFrame(tick)
     }
     rafRef.current = requestAnimationFrame(tick)
