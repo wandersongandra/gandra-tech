@@ -3098,6 +3098,17 @@ html[data-tinta='on'] .m-press__wet {
    som, lupa, meio-tom) e sem o header grudado em cada folha; os cases saem
    em pilha em vez do trilho horizontal cortado. */
 @media print {
+  .kinetic.is-free {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .kinetic.is-free .kinetic__inner,
+  .kinetic.is-free .kinetic__mask {
+    position: static !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+  .kinetic.is-free .kinetic__inner { display: inline-flex !important; }
   [data-motion-hidden],
   .m-services__row,
   .work-row__cell,
