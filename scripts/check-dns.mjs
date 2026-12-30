@@ -113,8 +113,8 @@ export async function checkDnsHardening(resolver) {
 
   try {
     const records = (await resolver.resolveCaa('gandra.tech')) || []
-    if (!records.some((record) => record && (record.issue || record.issuewild))) {
-      warnings.push('gandra.tech: sem registros CAA issue/issuewild (runbook B2 trava a emissão às CAs realmente usadas)')
+    if (!records.some((record) => typeof record?.issue === 'string' && record.issue.split(';')[0].trim())) {
+      warnings.push('gandra.tech: sem registro CAA issue para certificados comuns (runbook B2 trava a emissão às CAs realmente usadas)')
     }
   } catch (error) {
     const code = error?.code || String(error)

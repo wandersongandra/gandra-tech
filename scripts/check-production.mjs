@@ -1,3 +1,4 @@
+import { parseHstsPolicy } from './hsts-policy.mjs'
 import { checkLeadOriginBarrier } from './check-lead-origin.mjs'
 
 const baseUrl = 'https://gandra.tech'
@@ -107,12 +108,12 @@ function validateCsp(csp, route) {
 const HSTS_MIN_MAX_AGE = 63072000 // 2 anos; alinhado a public/_headers
 function validateHsts(value) {
   if (!value) return // ausência já é falha via requiredHeaders
-  const maxAge = Number(value.match(/max-age\s*=\s*(\d+)/i)?.[1] || 0)
+  const { maxAge, includeSubDomains, preload } = parseHstsPolicy(value)
   if (maxAge < HSTS_MIN_MAX_AGE) {
     hardening(`HSTS max-age ${maxAge} abaixo do alvo ${HSTS_MIN_MAX_AGE} (ajustar no painel Cloudflare — runbook B3)`)
   }
-  if (!/;\s*includesubdomains\b/i.test(value)) hardening('HSTS sem includeSubDomains (runbook B3)')
-  if (!/;\s*preload\b/i.test(value)) hardening('HSTS sem preload (runbook B3)')
+  if (!includeSubDomains) hardening('HSTS sem includeSubDomains (runbook B3)')
+  if (!preload) hardening('HSTS sem preload (runbook B3)')
 }
 
 for (const route of routes) {

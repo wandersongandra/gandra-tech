@@ -106,4 +106,7 @@ const caaWarnings = await checkDnsHardening(missingCaaOnly)
 assert.ok(!caaWarnings.some((msg) => msg.includes('DMARC')), 'DMARC p=reject não deve gerar aviso')
 assert.ok(caaWarnings.some((msg) => msg.includes('CAA')), 'CAA ausente (ENODATA) deve gerar aviso')
 
+const wildcardOnly = { ...hardened, async resolveCaa() { return [{ critical: 0, issuewild: 'pki.goog' }] } }
+assert.ok((await checkDnsHardening(wildcardOnly)).some((msg) => msg.includes('CAA')), 'issuewild sozinho não restringe certificados comuns')
+
 console.log('DNS monitor: contratos e falhas de CNAME proxied, SPF duplicado/permissivo, DMARC inválido e endurecimento DMARC/CAA testados.')

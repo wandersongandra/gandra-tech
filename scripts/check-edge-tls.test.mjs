@@ -13,3 +13,13 @@ assert.ok(validateEdgeTls({ authorized: true, protocol: 'TLSv1.3', certificate: 
 assert.ok(validateEdgeTls({ authorized: true, protocol: 'TLSv1.3', certificate: { valid_to: new Date(now + 3 * 24 * 60 * 60 * 1000).toUTCString() } }, now).some((v) => v.includes('menos de 14 dias')))
 
 console.log('TLS monitor: cadeia autenticada, protocolos, certificado vencido/iminente e ausência de data testados.')
+
+import { parseHstsPolicy } from './hsts-policy.mjs'
+for (const header of [
+  'includeSubDomains; max-age=63072000; preload',
+  'preload; max-age=63072000; includeSubDomains',
+  'max-age=63072000; includeSubDomains; preload',
+]) {
+  assert.deepEqual(parseHstsPolicy(header), { maxAge: 63072000, includeSubDomains: true, preload: true })
+}
+assert.deepEqual(parseHstsPolicy('max-age=31536000'), { maxAge: 31536000, includeSubDomains: false, preload: false })
