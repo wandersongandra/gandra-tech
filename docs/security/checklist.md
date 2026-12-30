@@ -12,7 +12,7 @@ Checklist operacional do site `gandra.tech`. Marque cada item somente depois de 
 - [ ] Revisar cache, TTL e invalidação após o último deploy.
 - [ ] Confirmar que o deploy de produção corresponde ao commit aprovado.
 - [ ] Verificar que o certificado HTTPS está válido e repetir o teste no [SSL Labs](https://www.ssllabs.com/ssltest/).
-- [ ] Confirmar CAA publicado e HSTS com `includeSubDomains; preload` ativo na borda.
+- [ ] Confirmar CAA publicado e HSTS apex-only (`max-age` >= 2 anos, sem `includeSubDomains`/`preload`) ativo na borda.
 - [ ] Revisar o Page Shield: scripts monitorados sem origem desconhecida e sem violação de CSP nova.
 
 ## DNS e email

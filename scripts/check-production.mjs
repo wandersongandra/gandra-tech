@@ -105,15 +105,19 @@ function validateCsp(csp, route) {
 // A presença do HSTS já é exigida em requiredHeaders; aqui validamos o VALOR.
 // É endurecimento (warn→enforce) porque em produção o header é controlado pelo
 // painel Cloudflare (runbook B3), que pode divergir do public/_headers.
+//
+// Postura apex-only (decisão de 2026-12-30): NÃO exigimos includeSubDomains nem
+// preload. autoconfig/autodiscover.gandra.tech são CNAME da Hostinger e servem
+// certificado *.mail.hostinger.com (não cobre esses nomes); forçar HTTPS neles via
+// includeSubDomains/preload quebraria a auto-config de e-mail. Validamos só o
+// max-age mínimo no apex (gandra.tech + www).
 const HSTS_MIN_MAX_AGE = 63072000 // 2 anos; alinhado a public/_headers
 function validateHsts(value) {
   if (!value) return // ausência já é falha via requiredHeaders
-  const { maxAge, includeSubDomains, preload } = parseHstsPolicy(value)
+  const { maxAge } = parseHstsPolicy(value)
   if (maxAge < HSTS_MIN_MAX_AGE) {
     hardening(`HSTS max-age ${maxAge} abaixo do alvo ${HSTS_MIN_MAX_AGE} (ajustar no painel Cloudflare — runbook B3)`)
   }
-  if (!includeSubDomains) hardening('HSTS sem includeSubDomains (runbook B3)')
-  if (!preload) hardening('HSTS sem preload (runbook B3)')
 }
 
 for (const route of routes) {
