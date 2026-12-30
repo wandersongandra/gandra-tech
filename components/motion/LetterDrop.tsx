@@ -198,7 +198,7 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
     }
     stage.addEventListener('pointerup', end)
     stage.addEventListener('pointercancel', end)
-  }, [targetSelector])
+  }, [stop, targetSelector])
 
   const tidy = useCallback(() => {
     stop()
@@ -254,23 +254,45 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
 
   // Ao sair da página (ou se o sistema pedir menos movimento), arruma tudo.
   useEffect(() => {
+    const activeReturns = returns.current
+    const cleanups = stageCleanups.current
     return () => {
+      stop()
+      for (const item of activeReturns) {
+        if ('cancel' in item) item.cancel()
+        else item.kill()
+      }
+      activeReturns.clear()
+      for (const [stage, clean] of cleanups) {
+        clean()
+        stage.remove()
+      }
+      cleanups.clear()
+      stageRef.current?.remove()
+      const mark = document.querySelector<HTMLElement>(targetSelector)
+      if (mark) mark.style.removeProperty('visibility')
+    }
+  }, [stop, targetSelector])
+
+  useEffect(() => {
+    if (reduced) {
       stop()
       for (const item of returns.current) {
         if ('cancel' in item) item.cancel()
         else item.kill()
       }
       returns.current.clear()
-      for (const [stage, clean] of stageCleanups.current) {
-        clean()
-        stage.remove()
-      }
+      for (const [stage, clean] of stageCleanups.current) { clean(); stage.remove() }
       stageCleanups.current.clear()
-      stageRef.current?.remove()
+      stageRef.current = null
+      bodiesRef.current = []
       const mark = document.querySelector<HTMLElement>(targetSelector)
-      if (mark) mark.style.removeProperty('visibility')
+      mark?.style.removeProperty('visibility')
+      let active = true
+      queueMicrotask(() => { if (active) setLoose(false) })
+      return () => { active = false }
     }
-  }, [stop, targetSelector])
+  }, [reduced, stop, targetSelector])
 
   if (!ready || reduced) return null
 
