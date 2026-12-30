@@ -143,9 +143,9 @@ export default function SurrealLoader() {
     }
     triggers.forEach((t) => window.addEventListener(t, start, { once: true, passive: true }))
     // no 404 os dígitos caem já na chegada: a tinta precisa estar pronta
-    if (loading === 'idle' || loading === 'static') {
-      if (document.querySelector('.nf-play')) start()
-      else if (document.readyState === 'complete') schedule()
+    if (document.querySelector('.nf-play')) start()
+    else if (loading === 'idle' || loading === 'static') {
+      if (document.readyState === 'complete') schedule()
       else window.addEventListener('load', schedule, { once: true })
     }
 
