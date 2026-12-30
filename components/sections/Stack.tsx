@@ -75,6 +75,7 @@ export default function Stack() {
 
     return () => {
       st.kill()
+      settle.forEach((fn) => fn.tween.kill())
       tweens.forEach((tween) => tween.kill())
       viewport.removeEventListener('mouseenter', pause)
       viewport.removeEventListener('mouseleave', resume)

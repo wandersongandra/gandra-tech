@@ -69,6 +69,9 @@ export default function Services() {
       list.addEventListener('pointerover', onOver)
       list.addEventListener('pointerleave', onLeave)
       return () => {
+        xTo.tween.kill()
+        yTo.tween.kill()
+        rTo.tween.kill()
         list.removeEventListener('pointermove', onMove)
         list.removeEventListener('pointerover', onOver)
         list.removeEventListener('pointerleave', onLeave)
@@ -121,6 +124,9 @@ export default function Services() {
     window.addEventListener('resize', onScroll)
     return () => {
       cancelAnimationFrame(raf)
+      xTo.tween.kill()
+      yTo.tween.kill()
+      scaleTo.tween.kill()
       preview.classList.remove('is-touch', 'is-visible')
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)

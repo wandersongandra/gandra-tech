@@ -54,6 +54,8 @@ export default function ClientMarquee() {
     })
     return () => {
       st.kill()
+      rateTo.tween.kill()
+      skewTo.tween.kill()
       animation.playbackRate = 1
     }
   }), [ready, reduced])
