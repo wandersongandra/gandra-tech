@@ -2164,6 +2164,8 @@ body {
 }
 
 .m-footer__bar {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
