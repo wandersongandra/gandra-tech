@@ -30,7 +30,7 @@ export default function Services() {
           opacity: 0,
           duration: 0.9,
           ease: 'expo.out',
-          scrollTrigger: { trigger: row, start: 'top 92%', once: true },
+          scrollTrigger: { trigger: row, start: 'top 92%' },
         })
       })
     }, section)

@@ -23,7 +23,7 @@ export default function Contact() {
         duration: 1.2,
         stagger: 0.1,
         ease: 'expo.out',
-        scrollTrigger: { trigger: section, start: 'top 70%', once: true },
+        scrollTrigger: { trigger: section, start: 'top 70%' },
       })
       gsap.from('.m-contact__col', {
         y: 24,
@@ -31,7 +31,7 @@ export default function Contact() {
         duration: 0.9,
         stagger: 0.08,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '.m-contact__grid', start: 'top 90%', once: true },
+        scrollTrigger: { trigger: '.m-contact__grid', start: 'top 90%' },
       })
     }, section)
     return () => ctx.revert()
