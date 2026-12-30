@@ -353,7 +353,7 @@ function brush(sfx: Sfx, wake: () => void): Fx & { painted: () => boolean } {
   let paintedFlag = false
 
   const onTouchMove = (e: TouchEvent) => {
-    if (cur) e.preventDefault()
+    if (cur && e.cancelable) e.preventDefault()
   }
   const armTouchLock = () => {
     window.addEventListener('touchmove', onTouchMove, { passive: false })
