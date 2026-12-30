@@ -94,11 +94,13 @@ export default function SurrealLoader() {
           const hero = document.querySelector('.m-hero')
           const onHero = () => bootFluid()
           cancelFluidSchedule = () => {
+            window.clearTimeout(fluidTimer)
             hero?.removeEventListener('pointerdown', onHero)
             hero?.removeEventListener('pointermove', onHero)
           }
           keep(cancelFluidSchedule)
           let fluidStarted = false
+          let fluidTimer = 0
           const bootFluid = () => {
             if (cancelled || fluidStarted) return
             fluidStarted = true
@@ -110,6 +112,7 @@ export default function SurrealLoader() {
           }
           hero?.addEventListener('pointerdown', onHero, { once: true, passive: true })
           hero?.addEventListener('pointermove', onHero, { once: true, passive: true })
+          fluidTimer = window.setTimeout(bootFluid, 8000)
         }
         // fase 4: a prensa (meio-tom, rolo, pincel, som, modo tinta)
         import('./press').then((press) => {
