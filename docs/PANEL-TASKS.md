@@ -9,7 +9,7 @@ Situação verificada em 09/11/2026: a PR de segurança #63 foi incorporada à
 amplas baseadas em `User-Agent` foram desabilitadas, a regra de rate limit
 existente para `/api/lead` permaneceu ativa, cinco CNAMEs de e-mail passaram
 para **Somente DNS** e o TLS mínimo foi elevado para **1.2**. Os detalhes e
-as limitações estão em [`docs/security/audit-2026-11-09.md`](docs/security/audit-2026-11-09.md).
+as limitações estão em [`docs/security/audit-2026-11-09.md`](security/audit-2026-11-09.md).
 
 ## DNS e infraestrutura
 
