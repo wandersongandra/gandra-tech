@@ -39,4 +39,12 @@ const loop = await checkCanonical(async (address, opts) => {
 })
 assert.ok(loop.some((msg) => msg.includes('ciclo')))
 
-console.log('Canonical monitor: redirects válidos, temporários, perda de parâmetros, destino externo e loop testados.')
+const seenHeaders = []
+await checkCanonical(async (address, opts) => {
+  seenHeaders.push(opts.headers)
+  return goodFetch(address, opts)
+}, { monitorToken: 'MT' })
+assert.ok(seenHeaders.length > 0 && seenHeaders.every((h) => h && h['X-Monitor-Token'] === 'MT'),
+  'o monitor envia X-Monitor-Token em cada requisição quando configurado')
+
+console.log('Canonical monitor: redirects válidos, temporários, perda de parâmetros, destino externo, loop e token testados.')
