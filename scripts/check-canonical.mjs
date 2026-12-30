@@ -11,8 +11,7 @@ const permanentRedirects = new Set([301, 308])
 
 export async function checkCanonical(fetchImpl = fetch, options = {}) {
   const { monitorToken } = options
-  // Sonda first-party: sem este header o Bot Fight Mode/SBFM devolve um desafio
-  // 403 ao runner antes do redirect real. Só o monitor conhece o valor.
+  // Reavaliar a origem a cada salto. HTTP, www e portas alternativas não recebem o token.
   const monitorHeaders = monitorToken ? { 'X-Monitor-Token': monitorToken } : undefined
   const failures = []
 
@@ -34,7 +33,7 @@ export async function checkCanonical(fetchImpl = fetch, options = {}) {
       try {
         const response = await fetchImpl(current, {
           redirect: 'manual',
-          headers: monitorHeaders,
+          headers: new URL(current).origin === canonicalOrigin ? monitorHeaders : undefined,
           signal: AbortSignal.timeout(15_000),
         })
         if (permanentRedirects.has(response.status)) {
