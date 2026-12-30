@@ -131,6 +131,24 @@ function hashInlineScripts(html) {
   return hashes
 }
 
+// Blocos <style> inline recebem hash igual aos scripts. O navegador aceita o
+// estilo pela política e qualquer <style> injetado (defacement ou exfiltração
+// via seletor CSS) é bloqueado por não casar nenhum hash. O HTML trata <style>
+// como raw text: o primeiro </style> sempre fecha o bloco, então o match
+// não-guloso corresponde ao que o parser do navegador faz.
+function hashInlineStyles(html) {
+  const hashes = new Set()
+
+  for (const match of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) {
+    const body = match[1]
+    if (!body.trim()) continue
+    const digest = crypto.createHash('sha256').update(body, 'utf8').digest('base64')
+    hashes.add(`'sha256-${digest}'`)
+  }
+
+  return hashes
+}
+
 if (!fs.existsSync(outDir)) {
   throw new Error('out/ não existe. Execute o build do Next.js antes de gerar a CSP.')
 }
@@ -152,8 +170,9 @@ const MAX_HEADER_LINE = 2000
 const leadSubmissionEnabled = process.env.NEXT_PUBLIC_LEADS_ENABLED === '1' &&
   Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY)
 
-function buildCsp(hashes) {
+function buildCsp(hashes, styleHashes = new Set()) {
   const sortedHashes = [...hashes].sort()
+  const sortedStyleHashes = [...styleHashes].sort()
   // Next Link e a cortina navegam sem recarregar o documento. A CSP ativa
   // continua sendo a da página de origem; a allowlist precisa valer para
   // todas as rotas enquanto o formulário direto estiver habilitado.
@@ -163,7 +182,8 @@ function buildCsp(hashes) {
     "default-src 'self'",
     `script-src 'self' ${sortedHashes.join(' ')} https://static.cloudflareinsights.com${turnstile ? ' https://challenges.cloudflare.com' : ''}`.replace(/\s+/g, ' '),
     "script-src-attr 'none'",
-    "style-src 'self' 'unsafe-inline'",
+    ["style-src", "'self'", ...sortedStyleHashes].join(' '),
+    "style-src-attr 'unsafe-inline'",
     "img-src 'self' data:",
     "font-src 'self'",
     `connect-src 'self' https://cloudflareinsights.com${turnstile ? ' https://challenges.cloudflare.com' : ''}`,
@@ -195,7 +215,7 @@ function assertLine(line, label) {
 const pages = []
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8')
-  pages.push({ route: routeForHtml(file), hashes: hashInlineScripts(html) })
+  pages.push({ route: routeForHtml(file), hashes: hashInlineScripts(html), styleHashes: hashInlineStyles(html) })
 }
 
 const executablePages = pages.filter((page) => page.hashes.size)
@@ -203,9 +223,16 @@ if (!executablePages.length) {
   throw new Error('nenhum script inline foi encontrado; a CSP não pode ser gerada com segurança')
 }
 
-// A política global cobre o 404 (servido para qualquer rota desconhecida).
+// A política global cobre o 404 e qualquer página sem bloco próprio (como a
+// offline.html, servida pelo service worker). Reúne os hashes de <style> dessas
+// páginas para que a offline mantenha o estilo mesmo sem rede.
 const fallback = pages.find((page) => page.route === '/404')
-const fallbackCsp = buildCsp(fallback ? fallback.hashes : new Set())
+const fallbackStyleHashes = new Set(
+  pages
+    .filter((page) => page.hashes.size === 0 || page.route === '/404')
+    .flatMap((page) => [...page.styleHashes]),
+)
+const fallbackCsp = buildCsp(fallback ? fallback.hashes : new Set(), fallbackStyleHashes)
 
 const marker = '# CSP por rota (gerado por scripts/generate-csp.mjs)'
 // Idempotente: remove blocos gerados numa execução anterior.
@@ -245,7 +272,7 @@ const routeBlocks = executablePages
     return [
       page.route,
       '  ! Content-Security-Policy',
-      assertLine(`  Content-Security-Policy: ${buildCsp(page.hashes)}`, page.route),
+      assertLine(`  Content-Security-Policy: ${buildCsp(page.hashes, page.styleHashes)}`, page.route),
       ...overrides,
     ].join('\n')
   })

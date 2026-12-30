@@ -61,9 +61,14 @@ function validateCsp(csp, route) {
   )
 
   const scriptSrc = directives.get('script-src') || []
+  const styleSrc = directives.get('style-src') || []
   const imageSrc = directives.get('img-src') || []
 
   if (scriptSrc.includes("'unsafe-inline'")) failures.push(`${route}: script-src contém unsafe-inline`)
+  if (styleSrc.includes("'unsafe-inline'")) failures.push(`${route}: style-src contém unsafe-inline`)
+  if ((directives.get('style-src-attr') || []).join(' ') !== "'unsafe-inline'") {
+    failures.push(`${route}: style-src-attr deve liberar apenas 'unsafe-inline'`)
+  }
   if (scriptSrc.includes("'unsafe-eval'")) failures.push(`${route}: script-src contém unsafe-eval`)
   if (!scriptSrc.some((value) => value.startsWith("'sha256-"))) {
     failures.push(`${route}: script-src sem hashes SHA-256`)
