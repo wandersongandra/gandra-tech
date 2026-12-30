@@ -103,8 +103,8 @@ export default function KineticWordmark({ text, className }: Props) {
     let lastFrame = 0
     const tick = (now: number) => {
       raf = 0
-      if (!active()) return
-      if (!fine && now - lastFrame < 32) {
+      if (!active()) { lastFrame = 0; return }
+      if (!fine && lastFrame && now - lastFrame < 32) {
         raf = requestAnimationFrame(tick)
         return
       }
@@ -137,8 +137,8 @@ export default function KineticWordmark({ text, className }: Props) {
         const targetW = (62 + f * 63) * (1 - squeeze * 0.35)
         const targetG = 260 + f * 640 - squeeze * 120
         const s = state[i]
-        s.wdth += (targetW - s.wdth) * frameEase(0.14, dt)
-        s.wght += (targetG - s.wght) * frameEase(0.14, dt)
+        s.wdth += (targetW - s.wdth) * frameEase(0.14, fine ? dt : dt / 2)
+        s.wght += (targetG - s.wght) * frameEase(0.14, fine ? dt : dt / 2)
         if (Math.abs(targetW - s.wdth) > 0.2 || Math.abs(targetG - s.wght) > 1) moving = true
         el.style.fontVariationSettings = `"wdth" ${s.wdth.toFixed(1)}, "wght" ${Math.round(s.wght)}`
       })
@@ -146,6 +146,7 @@ export default function KineticWordmark({ text, className }: Props) {
       // Desktop: ponteiro parado + letras convergidas → dorme; onMove acorda de novo.
       const keepGoing = moving || (!fine && background)
       if (keepGoing) raf = requestAnimationFrame(tick)
+      else lastFrame = 0
     }
     let armed = fine
     const wake = () => {
@@ -214,7 +215,7 @@ export default function KineticWordmark({ text, className }: Props) {
         cached = centers()
         if (!fine) idleUntil = performance.now() + 3600
         wake()
-      }
+      } else lastFrame = 0
     })
     io.observe(root)
 
@@ -226,6 +227,7 @@ export default function KineticWordmark({ text, className }: Props) {
     const onVisibility = () => {
       tabVisible = document.visibilityState === 'visible'
       if (active()) wake()
+      else lastFrame = 0
     }
     document.addEventListener('visibilitychange', onVisibility)
     wake()
