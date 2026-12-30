@@ -123,6 +123,7 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
     stageCleanups.current.set(stage, () => { cleanResize?.(); visibility.disconnect() })
     let last = 0
     const tick = (now: number) => {
+      rafRef.current = 0
       const elapsed = last ? now - last : FRAME_MS
       last = now
       step(elapsed, () => {
@@ -158,7 +159,6 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
         Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vr) < 0.05)
       if (!settled && visible) rafRef.current = requestAnimationFrame(tick)
     }
-    rafRef.current = 0
 
     // Arrastar e arremessar com Pointer Events (mouse, caneta e toque).
     stage.addEventListener('pointerdown', (e) => {

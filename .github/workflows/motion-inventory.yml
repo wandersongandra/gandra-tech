@@ -45,7 +45,8 @@ jobs:
           trap 'kill $proxy $server' EXIT
           sleep 2
           if [ "$QA_ENGINE" = "firefox" ]; then
-            LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a node scripts/engine-inventory.cjs
+            LIBGL_ALWAYS_SOFTWARE=1 QA_NO_WEBGL=1 xvfb-run -a sh -c 'node scripts/engine-inventory.cjs && node scripts/motion-interactions/qa.cjs'
           else
             node scripts/engine-inventory.cjs
+            QA_NO_WEBGL=1 node scripts/motion-interactions/qa.cjs
           fi
