@@ -183,8 +183,10 @@ export function dive(el: HTMLElement): Off {
     } else window.removeEventListener('scroll', onScroll)
   })
   io.observe(el)
+  window.addEventListener('resize', onScroll)
   return () => {
     io.disconnect()
+    window.removeEventListener('resize', onScroll)
     window.removeEventListener('scroll', onScroll)
     cancelAnimationFrame(raf)
     dot.style.transform = ''
