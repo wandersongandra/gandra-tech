@@ -161,8 +161,9 @@ export default function LetterDrop({ targetSelector }: { targetSelector: string 
         for (const b of bodies) b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.r}deg) scaleX(var(--sx))`
       },
       onComplete: () => {
-        if (mark) mark.style.removeProperty('visibility')
         stage.remove()
+        if (stageRef.current !== stage) return
+        if (mark) mark.style.removeProperty('visibility')
         stageRef.current = null
         bodiesRef.current = []
       },
