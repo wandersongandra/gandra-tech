@@ -4,8 +4,9 @@ Ações de painel (Cloudflare e GitHub) que **não** podem ser feitas por códig
 Execute na ordem indicada e registre a evidência de cada item. Não cole tokens, cookies, e-mails
 pessoais ou dados de visitantes neste arquivo.
 
-O código que acompanha este runbook (HSTS máximo no `_headers`, `harden-runner`, OpenSSF Scorecard)
-vai por Pull Request separado. **A ativação do HSTS preload (A3) é o último passo de tudo.**
+O código que acompanha este runbook (HSTS no `_headers`, `harden-runner`, OpenSSF Scorecard)
+vai por Pull Request separado. **Decisão de 2026-12-30: HSTS é apex-only, SEM `includeSubDomains`
+e SEM preload (ver A3). O último passo é ligar `SECURITY_ENFORCE_HARDENING=1`, após o HSTS vivo na borda.**
 
 Legenda: 🟢 baixo risco · 🟡 exige atenção · 🔴 compromisso difícil de reverter.
 
@@ -79,34 +80,32 @@ dig +short TXT _dmarc.gandra.tech
 
 ---
 
-### A3. 🔴 HSTS preload (FAZER POR ÚLTIMO)
+### A3. 🟡 HSTS apex-only (decisão de 2026-12-30 — SEM preload)
 
-**Por quê:** força HTTPS em todo o domínio e subdomínios, antes mesmo do primeiro acesso, direto no
-navegador. **Compromisso quase irreversível:** sair da lista de preload leva meses e todo subdomínio
-precisa servir HTTPS para sempre.
-
-**Pré-requisitos (confirme TODOS antes):**
-- O PR de código com `max-age=63072000; includeSubDomains; preload` no `_headers` está em produção.
-- **Todo** subdomínio de `gandra.tech` serve HTTPS válido (inclusive os de e-mail que tenham host web).
-- Você aceita o compromisso de manter tudo em HTTPS indefinidamente.
+**Decisão:** HSTS forte apenas no apex (`gandra.tech`) e `www`, **sem** `includeSubDomains` e **sem**
+preload. Verificação externa (SSL Labs) mostrou que `autoconfig.gandra.tech` e
+`autodiscover.gandra.tech` (CNAME da Hostinger) servem certificado `*.mail.hostinger.com`, que **não
+cobre** esses nomes (grade T, name mismatch). `includeSubDomains`/`preload` forçariam HTTPS neles e
+**quebrariam a auto-configuração de e-mail** (Outlook Autodiscover / Thunderbird), de forma quase
+irreversível. Não dá para contornar proxyando esses subdomínios: o contrato de DNS exige que fiquem
+DNS-only (ver `scripts/check-dns.mjs`).
 
 **Onde:** SSL/TLS → **Edge Certificates → HTTP Strict Transport Security (HSTS) → Enable**:
-- Max Age: **12 months** (ou mais)
-- Include subdomains: **On**
-- Preload: **On**
+- Max Age: **2 anos (63072000)** — o healthcheck exige `max-age` ≥ 63072000
+- Include subdomains: **Off**
+- Preload: **Off**
 - No-Sniff header: **On**
 
-**Submeter:** depois de confirmar o header em produção, submeta `gandra.tech` em
-<https://hstspreload.org/>.
+**NÃO** submeter `gandra.tech` em hstspreload.org.
 
 **Verificar:**
 ```bash
 curl -sI https://gandra.tech | grep -i strict-transport-security
-# Esperado: max-age=63072000; includeSubDomains; preload
+# Esperado: max-age=63072000
 ```
 
-> Nota: a produção já mostrou valores diferentes (`15552000` em 29/12). O painel é a fonte-da-verdade;
-> alinhe o Max Age do painel ao do `_headers`.
+> Nota: a produção já mostrou valores diferentes (`15552000`, depois `31536000`). O painel é a
+> fonte-da-verdade; ajuste o Max Age para 63072000. O `_headers` do código também é apex-only.
 
 ---
 
@@ -234,6 +233,6 @@ e-mails/identidades suas. (Requer Cloudflare Zero Trust habilitado na conta — 
 1. Merge do PR de código (HSTS no `_headers` + `harden-runner` + Scorecard).
 2. A1 (CAA) → A2 (DMARC rampa) → A4 (TLS 1.2 + 1.3) → A5/A6/A7 (WAF/Bots/Page Shield) → A8/A9.
 3. B1–B3 (GitHub) a qualquer momento.
-4. **A3 (HSTS preload) por último**, com o header já vivo em produção.
+4. **A3 (HSTS apex-only)**: ligar no painel com Max Age 2 anos, sem includeSubDomains/preload.
 5. Avise quando A1/A2 estiverem aplicados: habilito as asserções de DMARC/CAA no healthcheck de 6h
    (PR 3), fechando o loop para pegar regressão automaticamente.
