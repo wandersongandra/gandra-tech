@@ -352,10 +352,8 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
         ctx.globalAlpha = 1
         ctx.drawImage(bg, x * dpr, y * dpr, cw * dpr, ch * dpr, x, y, cw, ch)
       }
-      if (live || set.has(i)) {
-        next.push(i)
-        busy = true
-      }
+      if (live || set.has(i) || lift[i] > 0) next.push(i)
+      if (live || set.has(i)) busy = true
     })
     active = next
     ctx.globalAlpha = 1
@@ -366,6 +364,7 @@ export function glyphField(host: HTMLElement, opts: Opts): Off {
     raf = 0
     if (disposed || !W || !H) return
     if (draw(now) && visible) raf = requestAnimationFrame(loop)
+    else lastDraw = 0
   }
   const wake = () => {
     if (!raf && visible && !opts.reduced) raf = requestAnimationFrame(loop)
