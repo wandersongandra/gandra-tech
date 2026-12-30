@@ -15,6 +15,12 @@ Ao identificar uma possível falha de segurança, utilize um canal privado de co
 - evidências sem dados sensíveis;
 - sugestão de correção, quando houver.
 
+## Prazos de resposta
+
+- Confirmamos o recebimento do relato em até 2 dias úteis.
+- Enviamos uma avaliação inicial de impacto em até 5 dias úteis.
+- Falhas de severidade alta ou crítica são corrigidas ou mitigadas em até 30 dias.
+
 ## Segredos e credenciais
 
 Credenciais reais, arquivos `.env`, tokens, chaves privadas, cookies, dumps de banco e dados de produção não devem ser versionados.
@@ -31,4 +37,4 @@ O estado de headers, CSP, crawlers, validação do export, limites de Cloudflare
 
 ## Divulgação
 
-Detalhes técnicos de uma vulnerabilidade devem permanecer privados até que exista correção ou mitigação adequada.
+Praticamos divulgação coordenada. Os detalhes técnicos de uma vulnerabilidade permanecem privados até que exista correção ou mitigação adequada, por um período de até 90 dias a partir do relato, o que ocorrer primeiro.
