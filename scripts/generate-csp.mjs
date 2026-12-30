@@ -181,7 +181,14 @@ function buildCsp(hashes, styleHashes = new Set()) {
   return [
     "default-src 'self'",
     `script-src 'self' ${sortedHashes.join(' ')} https://static.cloudflareinsights.com${turnstile ? ' https://challenges.cloudflare.com' : ''}`.replace(/\s+/g, ' '),
-    "script-src-attr 'none'",
+    // script-src-attr é omitido de propósito. Sem diretiva própria ele herda
+    // script-src, que nunca contém 'unsafe-inline' — então handlers inline
+    // (onclick=, etc.) já ficam bloqueados. A diretiva explícita 'none' custava
+    // ~24 caracteres por linha e, somada à style-src estrita e às URLs do
+    // Turnstile, estourava o limite de 2.000 caracteres por linha do Cloudflare
+    // Pages nas rotas com mais scripts inline (o build falhava em assertLine). A
+    // garantia equivalente é verificada por "script-src sem 'unsafe-inline'" em
+    // validate-build-security.mjs e check-production.mjs.
     ["style-src", "'self'", ...sortedStyleHashes].join(' '),
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data:",

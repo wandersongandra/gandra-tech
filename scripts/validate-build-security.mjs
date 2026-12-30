@@ -176,9 +176,10 @@ if (!fs.existsSync(outDir) || !fs.statSync(outDir).isDirectory()) {
     if (!scriptSrc.includes("'sha256-")) {
       failures.push('script-src deve conter hashes SHA-256 gerados no pós-build')
     }
-    if (!csp.includes("script-src-attr 'none'")) {
-      failures.push("CSP deve bloquear handlers inline com script-src-attr 'none'")
-    }
+    // Handlers inline (onclick=) já ficam bloqueados porque script-src não tem
+    // 'unsafe-inline' (asserção acima) e script-src-attr herda script-src.
+    // script-src-attr explícito é omitido para caber no limite de 2.000
+    // caracteres por linha do Cloudflare Pages com a style-src estrita + Turnstile.
     if (imageSrc.includes('https:') || imageSrc.includes('*')) {
       failures.push('img-src está permissivo demais')
     }

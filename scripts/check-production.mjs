@@ -73,9 +73,9 @@ function validateCsp(csp, route) {
   if (!scriptSrc.some((value) => value.startsWith("'sha256-"))) {
     failures.push(`${route}: script-src sem hashes SHA-256`)
   }
-  if ((directives.get('script-src-attr') || []).join(' ') !== "'none'") {
-    failures.push(`${route}: script-src-attr não bloqueia handlers inline`)
-  }
+  // Handlers inline já ficam bloqueados por script-src sem 'unsafe-inline'
+  // (asserção acima); script-src-attr explícito é omitido para caber no limite
+  // de 2.000 caracteres por linha do Cloudflare Pages.
   if (imageSrc.includes('https:') || imageSrc.includes('*')) {
     failures.push(`${route}: img-src permissivo demais`)
   }
