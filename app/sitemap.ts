@@ -1,3 +1,4 @@
+import { guides, guidePath } from '@/lib/guides'
 import type { MetadataRoute } from 'next'
 import { projects } from '@/lib/projects'
 import { services } from '@/lib/services'
@@ -26,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/precos`, lastModified: siteLastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/trabalhos`, lastModified: siteLastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/contato`, lastModified: '2026-12-29', changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${siteUrl}/guias`, lastModified: siteLastModified },
+    ...guides.map((guide) => ({ url: siteUrl + guidePath(guide), lastModified: guide.date })),
     ...serviceUrls,
     ...projectUrls,
   ]

@@ -1,3 +1,4 @@
+import { guides, guidePath } from './guides.ts'
 import { projects } from './projects.ts'
 import { services } from './services.ts'
 
@@ -13,6 +14,8 @@ export const commercialRoutes = [
   '/precos',
   '/trabalhos',
   ...siteCatalog.projects.map((project) => `/trabalhos/${project.slug}`),
+  '/guias',
+  ...guides.map(guidePath),
   '/contato',
 ]
 

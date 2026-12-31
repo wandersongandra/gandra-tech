@@ -1,3 +1,4 @@
+import { guides, guidePath } from '@/lib/guides'
 import Link from 'next/link'
 import { formatPrice, getPlan } from '@/lib/pricing'
 import { getProject, projects } from '@/lib/projects'
@@ -138,6 +139,11 @@ export default function ServiceDetail({ service }: { service: Service }) {
             {relatedServices.map((item) => (
               <Link key={item.slug} href={`/servicos/${item.slug}`} prefetch={false} data-curtain={item.title}>
                 {item.title} ↗
+              </Link>
+            ))}
+            {guides.filter((guide) => guide.services.some((slug) => slug === service.slug)).map((guide) => (
+              <Link key={guide.slug} href={guidePath(guide)} prefetch={false}>
+                Guia · {guide.heading} ↗
               </Link>
             ))}
             <Link href="/servicos" prefetch={false}>

@@ -1,3 +1,4 @@
+import { guides, guidePath } from '../lib/guides.ts'
 import fs from 'node:fs'
 import path from 'node:path'
 import { siteDescription, siteName, siteUrl, contactEmail } from '../lib/site.ts'
@@ -44,6 +45,10 @@ const lines = [
   '## Projetos públicos',
   '',
   ...siteCatalog.projects.map((project) => `- [${oneLine(project.name)}](${siteUrl}/trabalhos/${project.slug}) — ${project.category}; ${project.year}. ${oneLine(project.overview)}`),
+  '',
+  '## Guias',
+  '',
+  ...guides.map((guide) => `- [${guide.heading}](${siteUrl}${guidePath(guide)}): ${guide.summary}`),
   '',
   '## Páginas principais',
   '',

@@ -237,6 +237,7 @@ jobs:
           trap 'kill $motion_server 2>/dev/null' EXIT
           sleep 1
           QA_ORIGIN=http://127.0.0.1:4174 node scripts/motion-interactions/qa.cjs
+          QA_ORIGIN=http://127.0.0.1:4174 node scripts/guides-qa.cjs
 
       - name: Project logos on desktop, mobile and reduced motion
         run: QA_SCREENSHOTS=1 npm run qa:logos
