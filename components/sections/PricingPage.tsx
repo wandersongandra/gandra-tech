@@ -135,6 +135,9 @@ export default function PricingPage() {
           ))}
         </dl>
 
+        <Link href="/guias/custo-site-primeiro-ano" className="m-link" prefetch={false}>
+          Calcule o custo do site no primeiro ano ↗
+        </Link>
         <div className="m-pricing__custom">
           <div>
             <h2 className="m-pricing__custom-title">Sistema, loja virtual ou automação?</h2>

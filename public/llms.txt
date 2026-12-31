@@ -47,6 +47,12 @@ Tabela de https://gandra.tech/precos, atualizada em 2026-12-28. Valores em reais
 - [AJN Consultoria e Engenharia](https://gandra.tech/trabalhos/ajn-consultoria-engenharia) — Site institucional; 2026. Reconstrução do site da AJN: saiu do WordPress e foi para páginas estáticas em Astro, com serviços, conteúdo técnico e blog.
 - [Laboratório Dental Araújo](https://gandra.tech/trabalhos/laboratorio-dental-araujo) — Site institucional e SEO; 2026. Site institucional do Laboratório Dental Araújo, em Belo Horizonte, criado para apresentar serviços de prótese dentária a cirurgiões-dentistas e clínicas, com conteúdo técnico, trabalhos e canais de contato.
 
+## Guias
+
+- [Como seu site pode aparecer nas buscas da Grande BH?](https://gandra.tech/guias/seo-local-vespasiano-bh): O que escrever quando o cliente procura um serviço na sua cidade e ainda não conhece o nome da sua empresa.
+- [Quanto custa um site no primeiro ano?](https://gandra.tech/guias/custo-site-primeiro-ano): Três contas para comparar o custo de criação, as mensalidades e as despesas que ficam fora da proposta.
+- [Planilha, automação ou sistema sob medida?](https://gandra.tech/guias/planilha-automacao-ou-sistema): Um exemplo de aprovação de pedidos mostra quando basta ajustar uma planilha e quando vale investir em software.
+
 ## Páginas principais
 
 - Início: https://gandra.tech/

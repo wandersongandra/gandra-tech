@@ -86,6 +86,11 @@ export default function ServicesPage() {
             Primeiro eu entendo o objetivo, o público e o momento do negócio. Depois fecho o escopo,
             as etapas e o jeito de construir.
           </p>
+          <p>
+            <Link href="/guias" className="service-page__case" prefetch={false}>
+              Guias de custos, SEO local e sistemas de gestão ↗
+            </Link>
+          </p>
           <Link href="/contato#orcamento" prefetch={false} className="link-arrow service-page__cta">
             Falar sobre um projeto ↗
           </Link>

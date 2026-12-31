@@ -77,7 +77,7 @@ for (const url of urls) {
   for (const property of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type', 'og:locale']) {
     assert.ok(html.includes(`property="${property}"`), `${route}: ${property} ausente`)
   }
-  const expectedOgType = route.startsWith('/trabalhos/') ? 'article' : 'website'
+  const expectedOgType = (route.startsWith('/trabalhos/') || route.startsWith('/guias/')) ? 'article' : 'website'
   assert.ok(html.includes(`property="og:type" content="${expectedOgType}"`), `${route}: og:type incorreto`)
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/, `${route}: Twitter Card ausente`)
 
@@ -93,6 +93,30 @@ for (const url of urls) {
     assert.match(image, /\bwidth="\d+"/, `${route}: imagem sem width`)
     assert.match(image, /\bheight="\d+"/, `${route}: imagem sem height`)
   }
+}
+
+const guides = sitemapRoutes.filter((route) => route.startsWith('/guias/'))
+assert.ok(guides.length > 0 && sitemapRoutes.includes('/guias'), 'sitemap sem guias')
+const guideIndex = getHtml('/guias')
+assert.ok(getHtml('/servicos').includes('href="/guias"'), 'o índice de guias deve ser acessível pelos serviços')
+for (const route of guides) {
+  assert.ok(guideIndex.includes(`href="${route}"`), `${route}: guia ausente no índice`)
+  const html = getHtml(route)
+  const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1]
+  assert.ok(article, `${route}: artigo precisa estar no HTML estático`)
+  const node = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, data]) => JSON.parse(data)).find((item) => item['@type'] === 'Article')
+  assert.equal(node?.mainEntityOfPage, origin + route, `${route}: artigo sem URL canônica`)
+  assert.ok(article.replace(/<[^>]+>/g, '').includes(node.headline), `${route}: título divergente`)
+  assert.ok(article.includes(`dateTime="${node.datePublished}"`) || article.includes(`datetime="${node.datePublished}"`),
+    `${route}: data editorial divergente`)
+  for (const prefix of ['/servicos/', '/trabalhos/', '/contato?servico=']) {
+    assert.ok(article.includes(`href="${prefix}`), `${route}: faltou link para ${prefix}`)
+  }
+  for (const [, href] of article.matchAll(/<a\b[^>]* href="(\/[^"]*)"/g)) {
+    assert.ok(sitemapRoutes.includes(new URL(href, origin).pathname), `${route}: link inválido para ${href}`)
+  }
+  assert.ok(serviceRoutes.some((path) => getHtml(path).includes(`href="${route}"`)), `${route}: guia órfão nos serviços`)
 }
 
 const servicesIndexHtml = getHtml('/servicos')
