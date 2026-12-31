@@ -107,7 +107,10 @@ for (const route of guides) {
   const node = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap(([, data]) => JSON.parse(data)).find((item) => item['@type'] === 'Article')
   assert.equal(node?.mainEntityOfPage, origin + route, `${route}: artigo sem URL canônica`)
-  assert.ok(article.replace(/<[^>]+>/g, '').includes(node.headline), `${route}: título divergente`)
+  const h1 = article.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+  assert.ok(h1, `${route}: H1 do artigo ausente`)
+  const words = [...h1.matchAll(/>([^<>]+)</g)].map((match) => match[1]).join('')
+  assert.equal(words, node.headline, `${route}: H1 divergente do título estruturado`)
   assert.ok(article.includes(`dateTime="${node.datePublished}"`) || article.includes(`datetime="${node.datePublished}"`),
     `${route}: data editorial divergente`)
   for (const prefix of ['/servicos/', '/trabalhos/', '/contato?servico=']) {
