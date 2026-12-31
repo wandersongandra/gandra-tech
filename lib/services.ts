@@ -22,6 +22,7 @@ export type Service = {
   seoDescription: string
   headline: string
   lead: string
+  scenarioTitle: string
   painPoints: string[]
   process: ServiceProcessStep[]
   faq: ServiceFaq[]
@@ -45,12 +46,13 @@ export const services: Service[] = [
     ],
     relatedProjectSlug: 'laboratorio-dental-araujo',
     relatedServiceSlugs: ['portfolios-profissionais', 'aplicacoes-web'],
-    seoTitle: 'Criação de Sites Institucionais em BH',
+    seoTitle: 'Criação de Site Institucional para Empresas em BH',
     seoDescription:
-      'Crio sites institucionais para empresas de Vespasiano, BH e de todo o Brasil. Páginas claras, leitura no celular e base para o Google. Peça um orçamento.',
-    headline: 'Site institucional para explicar o negócio e facilitar o contato.',
+      'Criação de site institucional em Belo Horizonte e Vespasiano. Veja exemplos de SEO local e páginas de serviços para empresas. Compare planos e prazos.',
+    headline: 'Site institucional para empresas em BH e região.',
     lead:
-      'O visitante precisa entender o que a empresa faz, para quem faz e como falar com vocês. Eu monto o texto, o visual e o código para o site ficar rápido e fácil de manter.',
+      'Quem procura uma empresa no Google quer saber se ela atende sua cidade, que serviço oferece e como pedir um orçamento. Organizo essas respostas em páginas que funcionam bem no celular.',
+    scenarioTitle: 'Quando vale a pena refazer o site da empresa?',
     painPoints: [
       'Site antigo, lento ou ruim de usar no celular.',
       'Serviços e diferenciais espalhados, sem uma mensagem clara.',
@@ -75,9 +77,14 @@ export const services: Service[] = [
     ],
     faq: [
       {
+        question: 'Qual a diferença entre um site de uma página e um site com várias páginas?',
+        answer:
+          'Uma página pode bastar para apresentar um único serviço. Se a empresa trabalha com projetos, laudos e consultoria, por exemplo, cada área pode ter uma página própria com exemplos, dúvidas e um pedido de orçamento. Assim você também pode enviar ao cliente o link do serviço certo.',
+      },
+      {
         question: 'Quanto tempo leva para fazer um site institucional?',
         answer:
-          'Depende do número de páginas, do material que vocês já têm e do quanto o visual foge do padrão. Os prazos dos planos de site estão em gandra.tech/precos. Fora disso, o cronograma vai na proposta.',
+          'Depende do número de páginas, do material que vocês já têm e do quanto o visual foge do padrão. A tabela de preços mostra o prazo de cada plano, contado a partir da entrega do material. Para projetos personalizados, o cronograma vai na proposta.',
       },
       {
         question: 'O site fica preparado para aparecer no Google?',
@@ -108,12 +115,13 @@ export const services: Service[] = [
     ],
     relatedProjectSlug: 'telma-santos',
     relatedServiceSlugs: ['sites-institucionais', 'aplicacoes-web'],
-    seoTitle: 'Criação de Portfólio Profissional Online',
+    seoTitle: 'Criação de Portfólio Online com Domínio Próprio',
     seoDescription:
-      'Crio portfólios profissionais com visual próprio, leitura no celular e espaço para serviços e projetos. Mostre o trabalho e peça uma proposta de orçamento.',
-    headline: 'Portfólio para mostrar o trabalho e abrir conversa.',
+      'Crio seu site de portfólio com galeria de projetos, serviços e contato por WhatsApp. Veja um exemplo, o preço do plano de uma página e o prazo de entrega.',
+    headline: 'Portfólio profissional online com domínio próprio.',
     lead:
-      'Um portfólio útil não é só uma galeria. Ele conta a trajetória, mostra os projetos e deixa claro como contratar. Quem chega entende o trabalho e acha o contato.',
+      'Um cliente pediu exemplos do seu trabalho. Em vez de procurar arquivos na conversa, você envia um link com os projetos certos, o que fez em cada um e um caminho para pedir orçamento.',
+    scenarioTitle: 'Quando juntar os trabalhos em um site próprio?',
     painPoints: [
       'Trabalhos espalhados entre rede social, PDF e link solto.',
       'Dificuldade de explicar experiência e serviço no mesmo lugar.',
@@ -137,6 +145,11 @@ export const services: Service[] = [
       },
     ],
     faq: [
+      {
+        question: 'Como escolher os trabalhos para o portfólio online?',
+        answer:
+          'Comece pelo serviço que você quer vender. Escolha trabalhos que mostrem problemas diferentes e conte em poucas linhas o pedido, sua participação e a entrega. Use fotos autorizadas e identifique a sua parte nos projetos em equipe.',
+      },
       {
         question: 'O portfólio pode ter domínio próprio?',
         answer:
@@ -171,12 +184,13 @@ export const services: Service[] = [
     ],
     relatedProjectSlug: 'sgs',
     relatedServiceSlugs: ['aplicacoes-web', 'automacao-de-processos-e-integracoes'],
-    seoTitle: 'Desenvolvimento de Sistemas Sob Medida',
+    seoTitle: 'Desenvolvimento de Sistemas Sob Medida em BH',
     seoDescription:
-      'Desenvolvo sistemas sob medida para processo, permissão, painel e rotina da empresa. Organize a operação com software próprio. Peça uma proposta de projeto.',
-    headline: 'Sistema sob medida quando o software pronto não serve.',
+      'Desenvolvo sistemas de gestão para substituir planilhas, controlar aprovações e reunir documentos. Veja o projeto de segurança do trabalho e peça um orçamento.',
+    headline: 'Sistemas sob medida para a gestão da empresa.',
     lead:
-      'Quando a operação depende de regra, documento, aprovação ou indicador específico, adaptar o trabalho a uma ferramenta pronta costuma gerar improviso. Eu parto do processo real e avanço por etapas.',
+      'Quando duas pessoas atualizam versões diferentes da mesma planilha, qual delas vale? Desenvolvo software sob medida para reunir os registros, definir quem pode alterá-los e acompanhar cada aprovação.',
+    scenarioTitle: 'Quando trocar as planilhas por um sistema de gestão?',
     painPoints: [
       'A mesma operação controlada em planilha e em ferramenta solta.',
       'Conferência manual, retrabalho ou dado digitado duas vezes.',
@@ -200,6 +214,11 @@ export const services: Service[] = [
       },
     ],
     faq: [
+      {
+        question: 'Quanto custa desenvolver um sistema sob medida?',
+        answer:
+          'O orçamento depende de quantas etapas, perfis de acesso e integrações a primeira versão precisa cobrir. Para estimar, descreva um pedido do início ao fim, quem aprova e qual relatório precisa sair. Se houver dados antigos para migrar, informe o formato e o volume aproximado.',
+      },
       {
         question: 'Quando vale a pena fazer um sistema sob medida?',
         answer:
@@ -232,14 +251,15 @@ export const services: Service[] = [
       'Front-end e ligação com os serviços que o produto precisa.',
       'Código organizado para manutenção e próximas etapas.',
     ],
-    relatedProjectSlug: 'sgs',
+    relatedProjectSlug: 'gisley-nunes-imoveis',
     relatedServiceSlugs: ['sistemas-sob-medida', 'automacao-de-processos-e-integracoes'],
-    seoTitle: 'Desenvolvimento de Aplicações Web',
+    seoTitle: 'Desenvolvimento de Aplicações Web e Portais',
     seoDescription:
-      'Crio aplicações web para área de cliente, ferramenta interna e produto digital, com uso no celular e espaço para crescer. Conte o projeto e peça uma proposta.',
-    headline: 'Aplicação web para produto, área de cliente ou operação.',
+      'Crio aplicações web, portais de clientes e painéis administrativos para celular e computador. Veja um exemplo de catálogo com filtros e painel de gestão.',
+    headline: 'Aplicações web para clientes e equipes.',
     lead:
-      'Aplicação web junta tela, regra e integração no navegador. Pode atender cliente, equipe interna ou os dois. O ponto de partida é a tarefa que precisa ficar clara.',
+      'Imagine uma imobiliária que publica um imóvel uma vez e deixa o cliente filtrar as opções no celular. A equipe usa o painel administrativo e o visitante usa o catálogo. Os dois acessam a mesma informação pelo navegador.',
+    scenarioTitle: 'Quando criar um portal ou painel administrativo?',
     painPoints: [
       'Processo que ainda depende de planilha ou ferramenta improvisada.',
       'Produto que precisa funcionar em vários aparelhos, sem instalação.',
@@ -263,6 +283,11 @@ export const services: Service[] = [
       },
     ],
     faq: [
+      {
+        question: 'O que incluir na primeira versão de um portal do cliente?',
+        answer:
+          'Escolha uma tarefa que hoje exige uma ligação ou mensagem, como consultar o andamento de um pedido. Defina quais dados o cliente pode ver, quem atualiza a situação e o que acontece quando há uma pendência. Isso delimita o primeiro orçamento.',
+      },
       {
         question: 'Aplicação web é a mesma coisa que um site?',
         answer:
@@ -296,12 +321,13 @@ export const services: Service[] = [
       'Relatório ou envio de dado em horário combinado.',
     ],
     relatedServiceSlugs: ['sistemas-sob-medida', 'aplicacoes-web'],
-    seoTitle: 'Automação de Processos e Integrações',
+    seoTitle: 'Automação de Processos e Integração de Sistemas',
     seoDescription:
-      'Automatizo rotina e ligo API, sistema, planilha e ferramenta com integração sob medida. Menos tarefa manual no dia a dia. Conte o processo e peça uma proposta.',
-    headline: 'Automação para cortar tarefa manual e ligar ferramentas.',
+      'Integro formulários, planilhas e sistemas por API ou webhook. Veja como automatizar cadastros e avisos sem copiar dados à mão e o que preciso para orçar.',
+    headline: 'Automação de processos e integração por API.',
     lead:
-      'Automação faz sentido quando a equipe repete o mesmo passo, copia dado de um sistema para outro ou confere tudo na mão. O objetivo é tirar o atrito sem criar uma rotina mais difícil de manter do que a original.',
+      'Um pedido chega pelo site e alguém copia nome, telefone e serviço para uma planilha e um CRM. Posso ligar essas ferramentas para registrar o contato uma vez, avisar a equipe e sinalizar falhas.',
+    scenarioTitle: 'Quais tarefas repetitivas vale a pena automatizar?',
     painPoints: [
       'Dado copiado na mão entre planilha, sistema e plataforma.',
       'Rotina repetida que toma tempo e aumenta erro.',
@@ -325,6 +351,11 @@ export const services: Service[] = [
       },
     ],
     faq: [
+      {
+        question: 'Como saber se meu CRM pode receber os contatos do site?',
+        answer:
+          'Verifique se o plano do CRM permite criar contatos por API ou receber dados por webhook. Para avaliar a integração, basta informar os nomes das ferramentas, os campos do formulário e como tratar um contato que já existe. Não envie senhas ou chaves de acesso.',
+      },
       {
         question: 'Que tipo de processo pode ser automatizado?',
         answer:

@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/servicos`, lastModified: siteLastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/precos`, lastModified: siteLastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${siteUrl}/trabalhos`, lastModified: siteLastModified, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${siteUrl}/contato`, lastModified: siteLastModified, changeFrequency: 'yearly', priority: 0.7 },
+    { url: `${siteUrl}/contato`, lastModified: '2026-12-29', changeFrequency: 'yearly', priority: 0.7 },
     ...serviceUrls,
     ...projectUrls,
   ]

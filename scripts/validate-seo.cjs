@@ -40,6 +40,8 @@ function attr(html, tag, name) {
   return match?.[0].match(new RegExp(`${name}="([^"]*)"`))?.[1]
 }
 
+const titles = new Set()
+const descriptions = new Set()
 for (const url of urls) {
   const page = new URL(url)
   assert.equal(page.origin, origin, `sitemap de outro domínio: ${url}`)
@@ -53,6 +55,11 @@ for (const url of urls) {
 
   const description = attr(html, /<meta name="description"[^>]+>/, 'content')
   assert.ok(description?.length >= 140 && description.length <= 160, `${route}: descrição incompleta ou longa: ${description?.length}`)
+
+  assert.ok(!titles.has(title), `${route}: título duplicado`)
+  assert.ok(!descriptions.has(description), `${route}: descrição duplicada`)
+  titles.add(title)
+  descriptions.add(description)
 
   const canonical = attr(html, /<link rel="canonical"[^>]+>/, 'href')
   assert.ok(canonical, `${route}: canonical ausente`)
@@ -90,6 +97,36 @@ for (const url of urls) {
 
 const servicesIndexHtml = getHtml('/servicos')
 assert.match(servicesIndexHtml, /Vespasiano/, 'serviços: contexto local real ausente')
+// Os links devem estar no conteúdo exportado, sem depender do rodapé ou da hidratação.
+const linkedProjects = new Set()
+const scenarioTitles = new Set()
+for (const route of serviceRoutes) {
+  const html = getHtml(route)
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1]
+  assert.ok(main, `${route}: conteúdo principal ausente`)
+  const heading = main.match(/<h2 id="problemas-title">([^<]+)<\/h2>/)?.[1]
+  assert.ok(heading && !scenarioTitles.has(heading), `${route}: título de cenários ausente ou repetido`)
+  scenarioTitles.add(heading)
+  for (const [, href] of main.matchAll(/<a\b[^>]* href="(\/trabalhos\/[^"]+)"/g)) {
+    assert.ok(sitemapRoutes.includes(href), `${route}: projeto sem destino válido: ${href}`)
+    linkedProjects.add(href)
+  }
+  const entities = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(([, json]) => JSON.parse(json))
+  const faq = entities.find((item) => item['@type'] === 'FAQPage')
+  assert.ok(faq?.mainEntity?.length, `${route}: perguntas ausentes`)
+  for (const question of faq.mainEntity) {
+    assert.ok(main.includes(question.name) && main.includes(question.acceptedAnswer.text),
+      `${route}: pergunta ou resposta não corresponde ao conteúdo visível: ${question.name}`)
+  }
+  if (['/servicos/sites-institucionais', '/servicos/portfolios-profissionais'].includes(route)) {
+    assert.ok(main.includes('href="/precos"'), `${route}: falta caminho para a tabela de preços`)
+  }
+}
+for (const route of sitemapRoutes.filter((route) => route.startsWith('/trabalhos/'))) {
+  assert.ok(linkedProjects.has(route), `${route}: sem link contextual a partir de um serviço`)
+}
+
 let documentedCases = 0
 for (const serviceRoute of serviceRoutes) {
   const serviceHtml = getHtml(serviceRoute)

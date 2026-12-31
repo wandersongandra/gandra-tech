@@ -1,11 +1,16 @@
 import Link from 'next/link'
-import { getProject } from '@/lib/projects'
+import { formatPrice, getPlan } from '@/lib/pricing'
+import { getProject, projects } from '@/lib/projects'
 import { getService, type Service } from '@/lib/services'
 
 export default function ServiceDetail({ service }: { service: Service }) {
   const relatedProject = service.relatedProjectSlug
     ? getProject(service.relatedProjectSlug)
     : undefined
+
+  const otherProjects = projects.filter(
+    (project) => project.slug !== service.relatedProjectSlug && project.relatedServiceSlugs.includes(service.slug),
+  )
 
   const relatedServices = service.relatedServiceSlugs
     .map((slug) => getService(slug))
@@ -43,7 +48,7 @@ export default function ServiceDetail({ service }: { service: Service }) {
 
         <section className="service-detail__section" aria-labelledby="problemas-title">
           <p className="service-detail__label">CENÁRIOS COMUNS</p>
-          <h2 id="problemas-title">Problemas que este tipo de projeto pode resolver.</h2>
+          <h2 id="problemas-title">{service.scenarioTitle}</h2>
           <ul className="service-detail__plain-list">
             {service.painPoints.map((item) => (
               <li key={item}>{item}</li>
@@ -92,6 +97,15 @@ export default function ServiceDetail({ service }: { service: Service }) {
               </Link>
             </aside>
           )}
+          {otherProjects.length > 0 && (
+            <div className="service-detail__related-links">
+              {otherProjects.map((project) => (
+                <Link key={project.slug} href={`/trabalhos/${project.slug}`} prefetch={false} data-curtain={project.name}>
+                  {project.seoTitle} ↗
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="service-detail__section" aria-labelledby="faq-title">
@@ -105,6 +119,16 @@ export default function ServiceDetail({ service }: { service: Service }) {
               </article>
             ))}
           </div>
+          {service.slug === 'sites-institucionais' && (
+            <Link href="/precos" prefetch={false} className="service-detail__case-link">
+              Comparar os planos Essencial ({formatPrice(getPlan('essencial').price)}) e Institucional ({formatPrice(getPlan('institucional').price)}) ↗
+            </Link>
+          )}
+          {service.slug === 'portfolios-profissionais' && (
+            <Link href="/precos" prefetch={false} className="service-detail__case-link">
+              Ver o que inclui o portfólio de uma página por {formatPrice(getPlan('portfolio').price)} ↗
+            </Link>
+          )}
         </section>
 
         <section className="service-detail__related" aria-labelledby="relacionados-title">

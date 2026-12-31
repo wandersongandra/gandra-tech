@@ -9,12 +9,12 @@
 export const siteName = 'Gandra Tecnologia'
 export const brandName = 'Gandra Tech'
 export const siteUrl = 'https://gandra.tech'
-export const siteTitle = 'Criação de Sites em Vespasiano e BH | Gandra Tech'
+export const siteTitle = 'Criação de Sites em Vespasiano e Belo Horizonte | Gandra Tech'
 export const siteDescription =
-  'Crio sites, portfólios, sistemas sob medida e automações em Vespasiano, na Grande BH, com atendimento em todo o Brasil. Veja os trabalhos e peça um orçamento.'
+  'Crio sites profissionais, portfólios e sistemas sob medida em Vespasiano e BH. Veja projetos, compare preços e peça um orçamento. Atendo todo o Brasil.'
 // Atualizar somente quando o conteúdo público ou seus metadados mudarem.
 // Não usar a data do build: um deploy sem alteração editorial não é modificação.
-export const siteLastModified = '2026-12-29'
+export const siteLastModified = '2026-12-31'
 
 export const contactEmail = 'contato.gandratech@gmail.com'
 export const contactSubject = 'Novo projeto - Gandra Tecnologia'
