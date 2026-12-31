@@ -14,7 +14,7 @@ const description =
   `e institucional com blog por ${formatPrice(getPlan('institucional').price)}. Veja o que vem em cada plano, o prazo e como pagar.`
 
 export const metadata = createPageMetadata({
-  title: `Quanto Custa um Site? Planos a Partir de ${formatPrice(plans[0].price)}`,
+  title: `Quanto Custa um Site ou Portfólio? Preços e Prazos`,
   description,
   path,
 })

@@ -8,8 +8,8 @@ import { projects } from '@/lib/projects'
 import { siteUrl } from '@/lib/site'
 
 export const metadata = createPageMetadata({
-  title: 'Trabalhos: Sites e Sistemas Publicados',
-  description: 'Cases reais de sites institucionais, portfólios e sistemas feitos pela Gandra Tecnologia. Veja o contexto, as decisões e o endereço de cada projeto.',
+  title: 'Portfólio de Sites e Sistemas para Empresas',
+  description: 'Conheça o site de uma imobiliária, os projetos para engenharia e prótese dentária e o sistema de segurança do trabalho. Veja as decisões de cada projeto.',
   path: '/trabalhos',
 })
 

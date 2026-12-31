@@ -8,9 +8,9 @@ import { createPageMetadata, createServiceJsonLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 
 export const metadata = createPageMetadata({
-  title: 'Criação de Sites e Sistemas em Vespasiano',
+  title: 'Desenvolvimento Web e Automação para Empresas',
   description:
-    'Criação de sites, sistemas sob medida e automações com base em Vespasiano, na Grande BH, e atendimento em todo o Brasil. Veja os serviços e peça uma proposta.',
+    'Compare sites institucionais, portfólios, sistemas sob medida, aplicações web e integrações por API. Veja projetos e escolha o serviço ideal para sua empresa.',
   path: '/servicos',
 })
 
